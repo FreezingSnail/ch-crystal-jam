@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "ch_crystal_jam",
+  "project_id": "7d81e943-0e21-4a2e-b0ff-4d066eb5f626"
+}
