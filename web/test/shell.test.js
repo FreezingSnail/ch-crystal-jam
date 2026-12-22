@@ -11,7 +11,7 @@ const pub = path.join(root, 'public');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const PLAYER_URL = 'https://play.chgame.website/CHGame_Emulator.html';
 const indexHtml = read(path.join(pub, 'index.html'));
-const articles = ['compression.html', 'making.html'].map(file => read(path.join(pub, file)));
+const articles = ['generator.html', 'compression.html', 'making.html'].map(file => read(path.join(pub, file)));
 const solutionsHtml = read(path.join(pub, 'solutions.html'));
 const css = read(path.join(pub, 'site.css'));
 const playerJs = read(path.join(pub, 'player.js'));
@@ -32,9 +32,10 @@ function walk(dir) {
   return out;
 }
 
-test('semantic basics both pages', () => {
+test('semantic basics and latest release on every page', () => {
   for (const html of [indexHtml, solutionsHtml, ...articles]) {
     assert.match(html, /<!DOCTYPE html>/i);
+    assert.ok(extract(html, 'footer').includes(releaseUrl));
     assert.match(html, /<html lang="en">/);
     assert.match(html, /<header[\s>]/);
     assert.match(html, /<nav[\s>]/);
@@ -51,6 +52,7 @@ test('shared exact header nav footer', () => {
   for (const tag of ['header', 'footer']) {
     for (const html of [solutionsHtml, ...articles]) {
       assert.equal(extract(indexHtml, tag), extract(html, tag), tag + ' identical');
+      assert.ok(extract(html, tag).includes('./generator.html'));
       assert.ok(extract(html, tag).includes('./compression.html'));
       assert.ok(extract(html, tag).includes('./making.html'));
     }
@@ -63,6 +65,8 @@ test('shared exact header nav footer', () => {
 });
 
 test('index player iframe and fallbacks', () => {
+  assert.ok(indexHtml.includes('src="./assets/coreward-cover.png"'));
+  assert.ok(read(path.join(pub, 'making.html')).includes('src="./assets/coreward-cover.png"'));
   assert.match(indexHtml, /<iframe id="game-frame"[^>]*title="Coreward game player"[^>]*allowfullscreen/);
   assert.match(indexHtml, /Click the game to use the keyboard/);
   assert.match(indexHtml, /id="player-direct-link"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>Open player in new tab<\/a>/);

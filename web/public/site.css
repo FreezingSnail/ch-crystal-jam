@@ -177,3 +177,19 @@ a.is-disabled { opacity: 0.5; }
 .bit-row span { background: var(--cyan); letter-spacing: .2em; }
 .bit-row span:first-child { background: #cf88ff; }
 .bit-row span:last-child { background: var(--gold); }
+
+.play-intro { display: flex; gap: 1.25rem; align-items: center; }
+.play-intro h1 { margin: 0; }
+.play-intro p { margin: .5rem 0 0; }
+.cover-link { flex: 0 0 clamp(88px, 22vw, 160px); }
+.cover-link img { width: 100%; }
+.cover-link img, .cover-study img { display: block; height: auto; image-rendering: pixelated; }
+.cover-study img { max-width: 512px; margin: auto; }
+.build-story li + li { margin-top: .5rem; }
+#opening-demo { max-width: 30rem; margin: auto; }
+#opening-demo fieldset { border: 1px solid var(--panel-edge-light); min-width: 0; }
+#opening-demo label { display: inline-block; padding: .4rem; cursor: pointer; }
+#opening-demo .board-wrap { margin: 1rem auto; }
+.opening-controls { display: flex; align-items: center; gap: .75rem; }
+.opening-controls input { flex: 1; min-width: 0; accent-color: var(--cyan); }
+#opening-status { color: var(--gold); min-height: 3em; }

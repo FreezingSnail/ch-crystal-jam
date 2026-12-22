@@ -1,5 +1,5 @@
 "use strict";
-// Pages build: clear web/out, copy only web/public, verify cart, write maps.json.
+// Pages build: clear web/out, copy only web/public, verify cart, write replay data.
 // No sibling checkout, firmware toolchain, or network required.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -11,6 +11,9 @@ const REPO_ROOT = path.resolve(WEB_DIR, "..");
 const REQUIRED_PUBLIC = [
   "index.html",
   "solutions.html",
+  "generator.html",
+  "generator.js",
+  "assets/coreward-cover.png",
   "compression.html",
   "making.html",
   "site.css",
@@ -116,7 +119,14 @@ function buildProject(options = {}) {
     const verifyOut = verifyCart(repoRoot, cartOut, options);
     const mapsPath = path.join(outDir, "maps.json");
     const writeMaps = options.writeMaps || render.writeMaps;
-    writeMaps(mapsPath, options.mapsOptions || {});
+    const maps = writeMaps(mapsPath, options.mapsOptions || {});
+    // Puzzle 50's alternate route is only shown on the generator page.
+    const primary = maps.find(map => map.id === "bonus-050");
+    const example = require("../CHCrystalJam/tools/levels/approved/bonus-050.json");
+    // The approved board carries the conductive chain rules omitted from maps.json.
+    const { steps } = render.replayLevel(example, example.alternate);
+    const openings = [primary, { ...primary, route: example.alternate, steps }];
+    fs.writeFileSync(path.join(outDir, "openings.json"), JSON.stringify(openings));
     return { outDir, publicDir, repoRoot, files: files.map((f) => f.rel), mapsPath, cartPath: cartOut, verifyOutput: verifyOut };
   } catch (err) {
     // Remove partial output on failure.
@@ -128,7 +138,7 @@ function buildProject(options = {}) {
 if (require.main === module) {
   try {
     const result = buildProject({});
-    process.stdout.write(`build: wrote ${result.files.length} public files + maps.json to ${result.outDir}\n`);
+    process.stdout.write(`build: wrote ${result.files.length} public files + maps.json and openings.json to ${result.outDir}\n`);
     if (result.verifyOutput) process.stdout.write(`${result.verifyOutput}\n`);
   } catch (err) {
     process.stderr.write(`${err && err.message ? err.message : String(err)}\n`);

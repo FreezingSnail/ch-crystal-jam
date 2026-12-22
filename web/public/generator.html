@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coreward — Puzzle generator</title>
+<meta name="description" content="Follow puzzle 50 from a random seed to two verified solutions. Compare the openings and see how the solver proves the minimum energy.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+<script src="./tiles.js" defer></script>
+<script src="./solutions.js" defer></script>
+<script src="./generator.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="masthead" aria-hidden="true"></div>
+<p class="site-title">COREWARD</p>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./generator.html">Puzzle generator</a></li>
+<li><a href="./compression.html">Compression</a></li>
+<li><a href="./making.html">Making Coreward</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<article class="build-story">
+<h1>How Coreward builds a puzzle</h1>
+<p>On puzzle 50, the 39-move route costs less than the 35-move route. Both take seven cuts. What matters is which rocks you pay for and which crystals you set off for free.</p>
+<section class="panel">
+<h2>Try both openings</h2>
+<p>Drill left into the emerald to clear five tiles in a line. Drill down into the ruby and its blast catches the emerald, which fires downward instead. That clears ten tiles for the same one energy.</p>
+<div id="opening-demo" hidden>
+<fieldset>
+<legend>First cut</legend>
+<label><input type="radio" name="opening" value="0" checked> Left · Emerald</label>
+<label><input type="radio" name="opening" value="1"> Down · Ruby</label>
+</fieldset>
+<div class="board-wrap" id="opening-board"></div>
+<div class="opening-controls">
+<button type="button" id="previous-move">Back</button>
+<input id="opening-step" type="range" min="0" value="1" aria-label="Move number">
+<button type="button" id="next-move">Next</button>
+</div>
+<p id="opening-status" role="status"></p>
+</div>
+<p>The emerald route spends six energy on gems and three on basalt. The ruby route pays for two stone tiles and a topaz along the way. It spends all ten units of energy.</p>
+<p><a href="./solutions.html#50">See the full route map for puzzle 50</a></p>
+</section>
+<section class="panel">
+<h2>Start with a seed</h2>
+<p>The Rust generator runs on a desktop. It tries layouts until one passes the rules for the current slot. Different tiers have different rules. Puzzle 50 is the first Super Expert board.</p>
+<p>Its batch used seed <code>71100</code>. The generator mixes the seed with an attempt number to start its random sequence. Attempt <code>613</code> produced this board. Counting starts at zero, so 613 earlier layouts failed to earn the first slot.</p>
+<ol>
+<li>Pick one of six sizes from 9 × 8 to 13 × 10. Fill each cell with stone one time in three and basalt otherwise.</li>
+<li>Place the rig at least two tiles from each edge. Put the exit at least half a board width away, counting horizontal and vertical steps together.</li>
+<li>Shuffle the four neighbors of the rig. Give one a gem and another a gem or dirt. The player can always afford a first cut.</li>
+<li>Scatter the remaining gems, two open tunnels and two dirt tiles. The first ten Super Expert boards feature topaz, the next ten rose quartz, then ten aquamarine.</li>
+</ol>
+<p>The generator places two copies of the featured gem. It leaves the route between them for the solver to find.</p>
+</section>
+<section class="panel">
+<h2>Search the cuts</h2>
+<p>Walking costs nothing. The solver starts at the rig and follows every connected tunnel. From each reachable square it tries all four directions, skipping bedrock and cuts the player can’t afford. A pocket opened by a distant blast stays out of reach until a tunnel connects it.</p>
+<p>For each strike, the solver runs the chain reaction. Gems fire in the order they were hit. Each fires once, using the first direction that reached it. An emerald continues straight. An amethyst turns the beam clockwise.</p>
+<p>The solver records which cells are clear and how much energy remains. If another path reaches that same state, it reuses the answer. Two cuts from the same state count as one option if they clear the same cells at the same price.</p>
+<p>Each paid cut opens at least one new tile, so the search can’t loop. A branch wins when every gem is gone and the exit is reachable. Even at zero energy, the last walk is free.</p>
+</section>
+<section class="panel">
+<h2>Prove the minimum</h2>
+<p>The Super Expert generator alternates between targets of eight and nine energy. Most slots allow one extra. The solver counts winning cut sequences within that budget and records the cheapest one. If it finds a cheaper win than the target, the generator rejects the board. If the search exceeds 42,000 states, the generator skips the layout. An unfinished search proves nothing about the cost.</p>
+<p>For puzzle 50, the solver found <strong>28 winning plans</strong> within ten energy. The cheapest costs nine. A replay shows that nine works. Checking all affordable alternatives rules out eight.</p>
+</section>
+<section class="panel">
+<h2>Reject easy shortcuts</h2>
+<p>A solvable board can still have an obvious first move. Super Expert keeps boards with 2 to 160 winning plans and checks for choices along a minimum-cost route.</p>
+<ul>
+<li>Pay for at least five cuts. Trigger a featured gem through a chain.</li>
+<li>At least three times, the player must be able to afford two different gems. Puzzle 50 has four such decisions.</li>
+<li>At least twice, a gem must clear different tiles depending on the angle of approach.</li>
+</ul>
+<p>The generator compares the cheapest wins from different first cuts. Each route must drill a gem that the other collects through a chain. On puzzle 50 those gems are the starting emerald and a topaz.</p>
+</section>
+<section class="panel">
+<h2>Replay before packing</h2>
+<p>The generator puts the free walks back between cuts and replays the moves from a fresh board. The campaign checks replay all 250 boards in JavaScript and C++, including a second route for each of the 201 Super Expert puzzles.</p>
+<p>The C++ test undoes each paid cut and repeats it. The drill must land on the same square with the same energy, gem count and tiles. That catches bugs a check of the final score would miss.</p>
+<p>The handheld stores the boards and energy targets in flash. The search tables stay on the desktop. The website rebuilds each replay from the approved moves, and the cartridge check looks for the same packed boards in both firmware binaries.</p>
+<p><a href="./compression.html">How 250 boards fit in 6,589 bytes</a></p>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<p>Coreward</p>
+<nav aria-label="Footer">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./generator.html">Puzzle generator</a></li>
+<li><a href="./compression.html">Compression</a></li>
+<li><a href="./making.html">Making Coreward</a></li>
+</ul>
+</nav>
+<p><a href="https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame">Download the latest release (.chgame)</a></p>
+</footer>
+</body>
+</html>

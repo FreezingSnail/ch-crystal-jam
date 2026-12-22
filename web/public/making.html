@@ -17,6 +17,7 @@
 <ul>
 <li><a href="./index.html">Play</a></li>
 <li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./generator.html">Puzzle generator</a></li>
 <li><a href="./compression.html">Compression</a></li>
 <li><a href="./making.html">Making Coreward</a></li>
 </ul>
@@ -35,10 +36,15 @@
 <figcaption>Sapphire Seam before and after the first cut. The remaining six moves are free.</figcaption>
 </figure>
 <p>The route takes seven moves and costs one energy. The solver checks whether a cheaper route exists. The lowest possible cost sets the target for <strong>PERFECT</strong>.</p>
+<p><a href="./generator.html">How the generator finds and checks winning routes</a></p>
 <p>The browser and both CHGame revisions use the same 250 boards. The handheld saves one completion bit per puzzle, so 32 bytes cover the campaign.</p>
 </section>
 <section class="panel">
 <h2>From Lowpoly Modeler to the board</h2>
+<figure class="cover-study">
+<img src="./assets/coreward-cover.png" width="512" height="512" alt="The yellow drill rig surrounded by sapphire, ruby, amethyst and emerald">
+<figcaption>The box art uses the same rig and crystal models as the game. Dithering mixes light and dark pixels to shade the cab.</figcaption>
+</figure>
 <p>In <a href="https://github.com/FreezingSnail/lowpoly-modler">Lowpoly Modeler</a>, the camera moves around the rig in 22.5° steps. An orthographic camera keeps the wheels the same size at any distance. With antialiasing off, the edges keep their original paint colors.</p>
 <figure class="rig-stages">
 <span class="rig-render" role="img" aria-label="Side view of the original model"></span>
@@ -77,11 +83,12 @@
 <ul>
 <li><a href="./index.html">Play</a></li>
 <li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./generator.html">Puzzle generator</a></li>
 <li><a href="./compression.html">Compression</a></li>
 <li><a href="./making.html">Making Coreward</a></li>
 </ul>
 </nav>
-<p>An original crystal-drilling puzzle game for CHGame.</p>
+<p><a href="https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame">Download the latest release (.chgame)</a></p>
 </footer>
 </body>
 </html>

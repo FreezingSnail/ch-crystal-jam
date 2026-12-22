@@ -179,8 +179,13 @@ test('CI inputs exist in a clean checkout and need no host-only files', () => {
     'web/build.js',
     'web/render.js',
     'web/verify_cart.py',
+    'web/cart-image.png',
+    'CHCrystalJam/docs/cart.png',
     'web/test/fixtures/player.html',
     '.github/workflows/pages.yml',
+    'web/public/generator.html',
+    'web/public/generator.js',
+    'web/public/assets/coreward-cover.png',
     'web/public/index.html',
     'web/public/solutions.html',
     'web/public/site.css',
@@ -275,8 +280,8 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
     fs.readFileSync(path.join(out2Dir, 'maps.json')),
     'maps.json rebuild byte-identical');
 
-  // artifact = exactly public files + maps.json; no maps/zips/fixtures/runtime leftovers
-  const expected = [...listFiles(PUB), 'maps.json'].sort();
+  // artifact = exactly public files + replay data; no maps/zips/fixtures/runtime leftovers
+  const expected = [...listFiles(PUB), 'maps.json', 'openings.json'].sort();
   const actual = listFiles(outDir).sort();
   assert.deepEqual(actual, expected);
   for (const rel of actual) {
@@ -333,15 +338,15 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
   };
 
   for (const prefix of prefixes) {
-    const files = ['index.html', 'solutions.html', 'compression.html', 'making.html', 'site.css', 'player.js', 'solutions.js', 'tiles.js',
-      'maps.json', 'coreward.chgame', ...listFiles(path.join(outDir, 'assets')).map((a) => `assets/${a}`)];
+    const files = ['index.html', 'solutions.html', 'generator.html', 'compression.html', 'making.html', 'site.css', 'player.js', 'solutions.js', 'tiles.js',
+      'generator.js', 'openings.json', 'maps.json', 'coreward.chgame', ...listFiles(path.join(outDir, 'assets')).map((a) => `assets/${a}`)];
     for (const rel of files) {
       const res = await fetchOk(`${origin}${prefix}/${rel}`);
       const body = Buffer.from(await res.arrayBuffer());
       assert.deepEqual(body, fs.readFileSync(path.join(outDir, rel)), `${prefix}/${rel} bytes match artifact`);
     }
     // relative links in all documents resolve inside this prefix
-    for (const doc of ['index.html', 'solutions.html', 'compression.html', 'making.html']) {
+    for (const doc of ['index.html', 'solutions.html', 'generator.html', 'compression.html', 'making.html']) {
       const docUrl = `${origin}${prefix}/${doc}`;
       const html = await (await fetchOk(docUrl)).text();
       // no accidental root-relative references

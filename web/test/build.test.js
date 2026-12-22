@@ -19,6 +19,9 @@ function makePublic(dir, omit) {
   const pub = path.join(dir, 'public');
   fs.mkdirSync(path.join(pub, 'assets'), { recursive: true });
   const files = {
+    'generator.html': '<html>generator</html>',
+    'generator.js': '// generator',
+    'assets/coreward-cover.png': 'cover',
     'compression.html': '<html>compression</html>',
     'making.html': '<html>making</html>',
     'index.html': '<html>home</html>',
@@ -44,7 +47,7 @@ function listFiles(root, base = root, out = []) {
   return out;
 }
 
-test('buildProject copies only public files + maps.json, clears stale out', (t) => {
+test('buildProject copies only public files and replay data, clears stale out', (t) => {
   const dir = tmpDir(t);
   const pub = makePublic(dir);
   fs.writeFileSync(path.join(pub, 'player.js.map'), '{"mappings":""}'); // source map excluded
@@ -55,12 +58,20 @@ test('buildProject copies only public files + maps.json, clears stale out', (t) 
 
   const result = buildProject({ repoRoot: REPO, publicDir: pub, outDir });
   assert.deepEqual(listFiles(outDir).sort(), [
-    'assets/x.svg', 'compression.html', 'coreward.chgame', 'index.html', 'making.html', 'maps.json',
+    'assets/coreward-cover.png', 'assets/x.svg', 'compression.html', 'coreward.chgame',
+    'generator.html', 'generator.js', 'index.html', 'making.html', 'maps.json', 'openings.json',
     'player.js', 'site.css', 'solutions.html', 'solutions.js', 'tiles.js',
   ]);
   assert.deepEqual(fs.readFileSync(path.join(outDir, 'coreward.chgame')),
     fs.readFileSync(path.join(WEB, 'public', 'coreward.chgame')));
   assert.equal(fs.readFileSync(path.join(outDir, 'maps.json'), 'utf8'), serializeMaps(buildMaps()));
+  const openings = JSON.parse(fs.readFileSync(path.join(outDir, 'openings.json'), 'utf8'));
+  assert.deepEqual(openings[0], buildMaps()[49]);
+  // Keep the worked example in sync with the two approved solutions.
+  assert.deepEqual(openings.map(({ route, steps }) => [
+    route[0], route.length, steps[1].changes.length,
+    steps.filter(s => s.cost).length, steps.reduce((spent, s) => spent + s.cost, 0),
+  ]), [['L', 39, 5, 7, 9], ['D', 35, 10, 7, 10]]);
   assert.match(result.verifyOutput, /rev0 offset=\d+/);
 });
 
