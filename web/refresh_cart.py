@@ -9,7 +9,8 @@ Reads CHCrystalJam/dist/rev0/CHCrystalJam.ino.bin and
 CHCrystalJam/dist/rev1/CHCrystalJam.ino.bin, preserves the current
 dual-board manifest from web/public/coreward.chgame when it is valid
 (coreward game with rev0+rev1), otherwise falls back to a deterministic
-manifest. Writes a deterministic ZIP (fixed 1980-01-01 timestamps,
+manifest. Embeds the illustrated game box and puzzle splash.
+Writes a deterministic ZIP (fixed 1980-01-01 timestamps,
 stable entry order/external attrs) via atomic replacement.
 
 Options for tests/local overrides:
@@ -100,6 +101,12 @@ def write_cart(out_path, bin_dir, manifest):
         if not src.is_file() or src.stat().st_size == 0:
             raise FileNotFoundError(f"missing or empty firmware binary: {src}")
         data[device] = src.read_bytes()
+    box = (repo_root() / "CHCrystalJam/docs/cart.png").read_bytes()
+    picture = Path(__file__).with_name("cart-image.png").read_bytes()
+    game = next(g for g in manifest["games"] if g.get("id") == "coreward")
+    game["cartImage"] = "coreward/cart.png"
+    menu = manifest.setdefault("menu", {})
+    menu["cover"] = "menu/puzzle.png"
     info_bytes = json.dumps(manifest, separators=(", ", ": ")).encode("utf-8")
     # Preserve exact formatting of approved manifest when reusing it:
     # json.dumps with default separators matches the original bytes for
@@ -110,15 +117,14 @@ def write_cart(out_path, bin_dir, manifest):
     try:
         with os.fdopen(fd, "wb") as fh:
             with zipfile.ZipFile(fh, "w", zipfile.ZIP_DEFLATED) as z:
-                for device, filename in order:
+                entries = [(filename, data[device]) for device, filename in order]
+                entries.extend([(game["cartImage"], box), (menu["cover"], picture),
+                                ("info.json", info_bytes)])
+                for filename, payload in entries:
                     zi = zipfile.ZipInfo(filename, date_time=FIXED_DATE)
                     zi.compress_type = zipfile.ZIP_DEFLATED
                     zi.external_attr = EXTERNAL_ATTR
-                    z.writestr(zi, data[device])
-                zi = zipfile.ZipInfo("info.json", date_time=FIXED_DATE)
-                zi.compress_type = zipfile.ZIP_DEFLATED
-                zi.external_attr = EXTERNAL_ATTR
-                z.writestr(zi, info_bytes)
+                    z.writestr(zi, payload)
         os.replace(tmp_name, out_path)
     except BaseException:
         try:

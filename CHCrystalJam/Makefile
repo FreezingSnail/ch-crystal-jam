@@ -3,7 +3,7 @@
 # Defaults: sketch = the .ino in this folder, board = Rev1, arduino-cli menus at
 # their defaults. Override on the command line, e.g. `make build BOARD=rev0`.
 
-.PHONY: help build build-candidate size size-check size-candidate size-test test demo-test emu emu-check emu-baseline gif run upload clean fmt
+.PHONY: help cart build build-candidate size size-check size-candidate size-test test demo-test emu emu-check emu-baseline gif run upload clean fmt
 
 SKETCH        ?= $(basename $(notdir $(firstword $(wildcard *.ino))))
 BOARD         ?= rev1
@@ -48,6 +48,10 @@ build:
 	$(ARDUINO_CLI) compile --fqbn "$(FQBN)" \
 		--build-path "$(BUILD_DIR)/arduino-$(BOARD)" \
 		--output-dir "$(DIST_DIR)" "$(SKETCH).ino"
+
+cart:
+	python3 ../web/refresh_cart.py
+	python3 ../web/verify_cart.py ../web/public/coreward.chgame
 
 size: build
 	@sh "$(SIZE_CHECK)" --tool "$(SIZE_TOOL)" --elf "$(ELF)" --bin "$(BIN)" \
@@ -135,6 +139,7 @@ help:
 	@printf '%s\n' \
 		'Targets:' \
 		'  make build      compile the sketch (arduino-cli, BOARD=rev1)' \
+		'  make cart       package existing rev0 and rev1 builds with cover art and verify' \
 		'  make size       build and enforce flash/RAM/binary size gate' \
 		'  make size-check enforce the size gate on existing firmware artifacts' \
 		'  make size-test  boundary and missing-input checks for the size gate' \

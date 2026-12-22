@@ -29,8 +29,14 @@ src, dest, mode = sys.argv[1], sys.argv[2], sys.argv[3]
 with zipfile.ZipFile(src) as z:
     rev1 = z.read('coreward/rev1.bin'); rev0 = z.read('coreward/rev0.bin')
     info = json.loads(z.read('info.json'))
+    picture = z.read(info['games'][0]['cartImage'])
+    cover = z.read(info['menu']['cover'])
 game = info['games'][0]
-if mode == 'missing-rev0':
+if mode == 'wrong-picture':
+    picture = b'invalid'
+elif mode == 'oversize':
+    rev1 += bytes(50433 - len(rev1))
+elif mode == 'missing-rev0':
     game['binaries'] = [b for b in game['binaries'] if b['device'] != 'rev0']
 elif mode == 'unknown-rev':
     game['binaries'] = [dict(b, device='rev2') if b['device'] == 'rev0' else b for b in game['binaries']]
@@ -48,6 +54,10 @@ with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('coreward/rev0.bin', rev0)
     else:
         z.writestr('coreward/rev1.bin', rev1)
+    if mode != 'missing-cover':
+        z.writestr(info['menu']['cover'], cover)
+    if mode != 'missing-picture':
+        z.writestr(game['cartImage'], picture)
     z.writestr('info.json', '{invalid' if mode == 'bad-json' else json.dumps(info))
 `;
   const r = spawnSync('python3', ['-c', code, CART, dest, mode], { encoding: 'utf8' });
@@ -67,7 +77,7 @@ test('verify_cart.py accepts shipped cart from web cwd', () => {
   assert.match(r.stdout, /pack=6589 bytes/);
 });
 
-for (const mode of ['missing-rev0', 'missing-file', 'wrong-id', 'zeroed-rev1', 'dup-device', 'dup-game', 'unknown-rev', 'bad-json']) {
+for (const mode of ['missing-cover', 'missing-picture', 'wrong-picture', 'oversize', 'missing-rev0', 'missing-file', 'wrong-id', 'zeroed-rev1', 'dup-device', 'dup-game', 'unknown-rev', 'bad-json']) {
   test(`verify_cart.py rejects ${mode} cart`, (t) => {
     const dest = path.join(tmpDir(t), 'bad.chgame');
     makeCart(dest, mode);

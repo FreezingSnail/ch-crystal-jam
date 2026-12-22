@@ -118,7 +118,21 @@ def verify(cart_path, root=None):
             data = archive.read(filename)
             if not data:
                 return fail(f"declared binary for {device} is empty: {filename}")
+            if len(data) > 50432:
+                return fail(f"{device} exceeds the 50,432-byte limit for games with saves")
             contents[device] = data
+        menu = info.get("menu")
+        if not isinstance(menu, dict):
+            return fail("missing menu with puzzle cover")
+        pictures = [
+            (game.get("cartImage"), "coreward/cart.png", "CHCrystalJam/docs/cart.png"),
+            (menu.get("cover"), "menu/puzzle.png", "web/cart-image.png"),
+        ]
+        for declared_path, expected, source in pictures:
+            if declared_path != expected or names.count(expected) != 1:
+                return fail(f"expected one declared picture at {expected}")
+            if archive.read(expected) != (root / source).read_bytes():
+                return fail(f"{expected} differs from {source}")
     try:
         pack = expected_pack(root)
     except RuntimeError as exc:
