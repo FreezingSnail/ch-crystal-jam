@@ -135,6 +135,24 @@ a.is-disabled { opacity: 0.5; }
 .build-story { max-width: 72ch; margin: auto; }
 .build-story h2 { margin-top: 0; }
 .build-story h3, .build-story strong, .build-story code { color: var(--cyan); }
+.build-story table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.build-story caption { text-align: left; font-weight: bold; padding-bottom: .5rem; }
+.build-story th, .build-story td { padding: .5rem; border-bottom: 1px solid #424261; }
+.build-story th:first-child { text-align: left; }
+.build-story thead { background: #08081a; color: var(--cyan); }
+.build-story tbody th { font-weight: normal; }
+.build-story tfoot { font-weight: bold; color: var(--gold); }
+@media (max-width: 480px) {
+  .build-story .panel { padding: .75rem; }
+  .build-story table { font-size: .875rem; }
+  .build-story th, .build-story td { padding: .4rem .2rem; overflow-wrap: anywhere; }
+}
 .build-story figure { margin: 1rem 0; }
 .build-story img { display: block; width: 100%; image-rendering: pixelated; }
 .build-story figcaption { font-size: 0.875rem; text-align: center; }
@@ -163,20 +181,16 @@ a.is-disabled { opacity: 0.5; }
 .run-one { color: var(--cyan); }
 .run-two { color: #cf88ff; }
 .run-three { color: var(--gold); }
-.byte-count { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; }
-.byte-count dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.byte-count :nth-last-child(-n+2) { color: var(--gold); font-weight: bold; }
 .bit-row {
   display: grid;
-  grid-template-columns: 1fr 2fr 5fr;
+  grid-template-columns: 1fr 1fr 5fr 1fr;
   gap: .25rem;
   text-align: center;
   font: bold 1.25rem/2 monospace;
   color: #08081a;
 }
-.bit-row span { background: var(--cyan); letter-spacing: .2em; }
-.bit-row span:first-child { background: #cf88ff; }
-.bit-row span:last-child { background: var(--gold); }
+.bit-row span { background: #cf88ff; letter-spacing: .2em; }
+.bit-row span:nth-child(3) { background: var(--cyan); }
 
 .play-intro { display: flex; gap: 1.25rem; align-items: center; }
 .play-intro h1 { margin: 0; }

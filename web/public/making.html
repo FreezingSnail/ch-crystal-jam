@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coreward — Making Coreward</title>
-<meta name="description" content="How the browser puzzles, Lowpoly Modeler artwork and ATM soundtrack came together on CHGame.">
+<meta name="description" content="Coreward’s drilling costs, perfect clears, 3D artwork and four-channel soundtrack on CHGame.">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">
 </head>
@@ -26,53 +26,84 @@
 <main id="main">
 <article class="build-story">
 <h1>Making Coreward</h1>
-<p>Coreward started as a browser experiment about mining a circular world. In the puzzle version, walking is free and every cut costs energy.</p>
+<p>The original Coreward browser prototype used a circular map with 14 concentric layers of rock. Players mined crystals to finance drill upgrades and reach deeper layers. The puzzle version uses rectangular boards with a fixed energy budget for each puzzle.</p>
 <section class="panel">
-<h2>What counts as a perfect clear?</h2>
-<p>In the second puzzle, Sapphire Seam, six crystals touch edge to edge. Drill up once and the whole seam clears.</p>
+<h2>Drilling costs</h2>
+<p>Movement through open tunnels is free. Each cut consumes energy according to the tile directly in front of the drill. Crystals activated by the resulting chain reaction consume no additional energy.</p>
+<table>
+<caption>Energy per cut</caption>
+<thead><tr><th scope="col">Tile</th><th scope="col">Energy</th></tr></thead>
+<tbody>
+<tr><th scope="row">Dirt, sapphire, ruby, emerald, amethyst</th><td>1</td></tr>
+<tr><th scope="row">Stone, topaz, rose quartz, aquamarine</th><td>2</td></tr>
+<tr><th scope="row">Basalt</th><td>3</td></tr>
+</tbody>
+</table>
+<p>Bedrock blocks drilling and remains intact during chain reactions. A puzzle ends when the drill reaches the exit after collecting all crystals.</p>
+<h3>Perfect clears</h3>
+<p>The <a href="./generator.html">offline solver</a> determines the minimum energy required to complete each puzzle. A solution that matches this minimum earns a <strong>PERFECT</strong> rating regardless of the number of walking moves.</p>
 <figure class="seam-pair">
 <img src="./assets/seam-0.svg" alt="Six blue crystals form a bent path from the drill to the portal">
 <img src="./assets/seam-1.svg" alt="The drill has moved up one space. All six crystals are gone.">
-<figcaption>Sapphire Seam before and after the first cut. The remaining six moves are free.</figcaption>
+<figcaption>Puzzle 2, Sapphire Seam, before and after a single upward cut.</figcaption>
 </figure>
-<p>The route takes seven moves and costs one energy. The solver checks whether a cheaper route exists. The lowest possible cost sets the target for <strong>PERFECT</strong>.</p>
-<p><a href="./generator.html">How the generator finds and checks winning routes</a></p>
-<p>The browser and both CHGame revisions use the same 250 boards. The handheld saves one completion bit per puzzle, so 32 bytes cover the campaign.</p>
+<p>In <a href="./solutions.html#2">Sapphire Seam</a>, six sapphires share a continuous path of horizontal and vertical connections. Drilling the first sapphire clears all six for one unit of energy. The six remaining moves follow the open tunnel to the exit.</p>
+<p>The handheld records completion with one bit per puzzle. The 250 completion flags occupy 32 bytes of save data.</p>
 </section>
-<section class="panel">
-<h2>From Lowpoly Modeler to the board</h2>
+<section class="panel" id="artwork">
+<h2>Artwork and sprite production</h2>
+<p>The cover art and in-game sprites use the same 3D models of the drill rig and crystals. The cover scene uses dithering to represent intermediate shades with the available palette.</p>
 <figure class="cover-study">
 <img src="./assets/coreward-cover.png" width="512" height="512" alt="The yellow drill rig surrounded by sapphire, ruby, amethyst and emerald">
-<figcaption>The box art uses the same rig and crystal models as the game. Dithering mixes light and dark pixels to shade the cab.</figcaption>
+<figcaption>Coreward cover render with dithered shading on the cab.</figcaption>
 </figure>
-<p>In <a href="https://github.com/FreezingSnail/lowpoly-modler">Lowpoly Modeler</a>, the camera moves around the rig in 22.5° steps. An orthographic camera keeps the wheels the same size at any distance. With antialiasing off, the edges keep their original paint colors.</p>
+<p>The menu animation uses nine views of the rig rendered in <a href="https://github.com/FreezingSnail/lowpoly-modler">Lowpoly Modeler</a> at 22.5° intervals. Orthographic projection keeps the scale independent of camera distance. Disabling antialiasing preserves the original palette colors along the edges of the model.</p>
 <figure class="rig-stages">
 <span class="rig-render" role="img" aria-label="Side view of the original model"></span>
 <span class="rig-menu" role="img" aria-label="Side view reduced to the menu sprite"></span>
 <img src="./assets/rig.svg" alt="Board sprite with a larger, sharper drill tip">
-<figcaption>Side view · 20 × 14 menu sprite · 11 × 11 board sprite</figcaption>
+<figcaption>Side view of the rig, 20 × 14 menu sprite and 11 × 11 board sprite.</figcaption>
 </figure>
-<p>The board sprite starts with the fifth menu frame. The packer drops selected rows and columns, then replaces the tip with a hand-drawn, seven-row pattern. That sharp point tells you which tile you’ll cut.</p>
-<p><a href="./compression.html">How the sprites fit in flash</a></p>
+<p>The board sprite uses the fifth menu frame as its source. The packer samples 11 rows and 11 columns from the side view, then replaces the drill tip with a hand-drawn pattern seven pixels high to indicate the cutting direction.</p>
+<p><a href="./compression.html#sprites">Sprite compression and palette storage</a></p>
 </section>
 <section class="panel">
-<h2>The first puzzle sets the tune</h2>
-<p>The opening puzzle, Dirt First, supplies the notes for <em>Basalt</em>. The music script takes eight tiles from each of two rows and reads them as a 16-step bar.</p>
+<h2>Music generated from puzzle data</h2>
+<p>Two tracks use data from the tutorial boards. The music script reads the terrain in <a href="./solutions.html#1">Dirt First</a> to generate the melody for <em>Basalt</em> and the order of crystal activation in Sapphire Seam to generate the opening of <em>Cascade</em>.</p>
+<h3>Basalt</h3>
+<p>The script reads the first eight tiles from each of two consecutive rows to produce a 16-step bar. The energy cost of each terrain type determines the base pitch, volume and duration of its note. Other tiles produce rests.</p>
+<table>
+<caption>Terrain mapping for the melody</caption>
+<thead><tr><th scope="col">Terrain</th><th scope="col">Base note</th><th scope="col">Duration in ticks</th></tr></thead>
+<tbody>
+<tr><th scope="row">Dirt</th><td>C</td><td>3</td></tr>
+<tr><th scope="row">Stone</th><td>E-flat</td><td>4</td></tr>
+<tr><th scope="row">Basalt</th><td>G</td><td>5</td></tr>
+</tbody>
+</table>
+<p>Each pair of rows has a repeating four-step pitch pattern. In bar 3, the script reads the first two rows and raises every second note by seven semitones.</p>
 <figure>
 <img src="./assets/basalt-bar.svg" alt="Sixteen steps from the first two rows. Stone plays cyan notes and basalt plays longer gold notes. Pink kick hits land every four steps.">
-<figcaption>Bar 3 of Basalt. Higher marks mean higher notes. Pink marks the kick drum.</figcaption>
+<figcaption>Bar 3 of <em>Basalt</em>. Vertical position indicates pitch, and pink marks the kick drum.</figcaption>
 </figure>
-<p>Stone plays E-flat. Basalt plays a louder, longer G. Every other step rises another seven semitones, so even a stretch of identical rock has a melody.</p>
-<p>The ATMlib2 score gives the melody, bass, kick and noise percussion one channel each. Repeated bars share a single copy. <a href="https://github.com/FreezingSnail/CH-ATM/tree/main/CHAtm">CHAtm</a> reads the score from flash and synthesizes all four parts on the buzzer. The 24 bars of <em>Basalt</em> take 703 bytes.</p>
-<p>The <a href="https://github.com/FreezingSnail/CH-ATM">CH-ATM demo</a> shows the player running on CHGame. For Arduboy FX, see <a href="https://github.com/FreezingSnail/ATMlib2FX">ATMlib2FX</a>.</p>
+<h3>Cascade</h3>
+<p>The six sapphires in the second puzzle correspond to six successive notes of the G minor pentatonic scale. The melody rises from G through B-flat, C, D and F to the next G over two bars, then reverses the sequence over the following two bars.</p>
 </section>
 <section class="panel">
-<h2>Two tracks by DeepSeek</h2>
-<p>DeepSeek wrote two 24-bar tracks for the game. Pause and press Left or Right to switch songs.</p>
-<h3>Prism · 1,246 bytes</h3>
-<p>A minimal techno loop lasting 40.32 seconds.</p>
-<h3>Facet · 1,899 bytes</h3>
-<p>Over 47.23 seconds, the lead wavers in pitch while the chords swell in volume. Short bursts of repeated noise make the drum fills.</p>
+<h2>Soundtrack playback</h2>
+<p>The soundtrack includes a title theme and ten gameplay tracks. <a href="https://github.com/FreezingSnail/CH-ATM/tree/main/CHAtm">CHAtm</a> reads the compiled scores from flash and synthesizes four channels on the handheld. In <em>Basalt</em>, the channels carry the melody, bass, kick drum and noise percussion. Repeated patterns share a single copy in the score.</p>
+<table>
+<caption>Selected gameplay tracks</caption>
+<thead><tr><th scope="col">Track</th><th scope="col">Bars</th><th scope="col">Loop</th><th scope="col">Score bytes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Basalt</th><td>24</td><td>43.78 s</td><td>703</td></tr>
+<tr><th scope="row">Cascade</th><td>32</td><td>47.62 s</td><td>937</td></tr>
+<tr><th scope="row">Prism</th><td>24</td><td>40.32 s</td><td>1,246</td></tr>
+<tr><th scope="row">Facet</th><td>24</td><td>47.23 s</td><td>1,899</td></tr>
+</tbody>
+</table>
+<p>DeepSeek composed <em>Prism</em> and <em>Facet</em>. <em>Prism</em> uses a minimal techno arrangement. <em>Facet</em> uses vibrato on the lead, volume swells on the chords and repeated bursts of noise for drum fills.</p>
+<p>Press Left or Right in the pause menu to switch tracks. The <a href="https://github.com/FreezingSnail/CH-ATM">CH-ATM demo</a> includes a standalone player for CHGame. The Arduboy FX implementation is available in <a href="https://github.com/FreezingSnail/ATMlib2FX">ATMlib2FX</a>.</p>
 </section>
 <p><a href="./index.html">Play Coreward</a> · <a href="https://github.com/FreezingSnail/ch-crystal-jam">Coreward source on GitHub</a></p>
 </article>
