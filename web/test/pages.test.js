@@ -1,7 +1,7 @@
 'use strict';
 
 const makingLinks = [
-  'lowpoly-modler', 'CH-ATM2/tree/main/AtmFx', 'CH-ATM2', 'ATMlib2FX', 'ch-crystal-jam',
+  'lowpoly-modler', 'CH-ATM/tree/main/CHAtm', 'CH-ATM', 'ATMlib2FX', 'ch-crystal-jam',
 ].map(repo => 'https://github.com/FreezingSnail/' + repo);
 const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame';
 // Pages delivery acceptance: workflow contract, clean artifact build,
