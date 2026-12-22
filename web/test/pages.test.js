@@ -1,4 +1,6 @@
 'use strict';
+
+const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest';
 // Pages delivery acceptance: workflow contract, clean artifact build,
 // origin + nested-subpath serving, fixture-player decoding, and local
 // guide acceptance. No browser, no live external emulator, no remote host:
@@ -182,7 +184,7 @@ test('CI inputs exist in a clean checkout and need no host-only files', () => {
     'web/public/player.js',
     'web/public/solutions.js',
     'web/public/coreward.chgame',
-    'web/public/assets/crystal-masthead.svg',
+    'web/public/assets/driller.png',
     'web/public/assets/favicon.svg',
     'web/public/assets/starfield.svg',
   ];
@@ -342,6 +344,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
       const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1])
         .filter((r) => r && !r.startsWith('#') && r !== 'about:blank');
       for (const ref of refs) {
+        if (ref === releaseUrl) continue;
         const resolved = new URL(ref, docUrl);
         assert.equal(resolved.origin, origin, `${ref} stays local`);
         assert.ok(resolved.pathname.startsWith(`${prefix}/`), `${ref} resolves under ${prefix}: ${resolved.pathname}`);
@@ -397,7 +400,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
   // fallback links remain visible in index (direct / download / solutions)
   const indexHtml = read(path.join(PUB, 'index.html'));
   assert.match(indexHtml, /id="player-direct-link"[^>]*>Open player in new tab<\/a>/);
-  assert.match(indexHtml, /href="\.\/coreward\.chgame" download>/);
+  assert.ok(indexHtml.includes(`href="${releaseUrl}">Download Coreward</a>`));
   assert.match(indexHtml, /Stuck\? View solutions/);
   assert.doesNotMatch(indexHtml, /player-direct-link"[^>]*hidden/);
 

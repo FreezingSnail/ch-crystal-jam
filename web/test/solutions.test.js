@@ -1,4 +1,6 @@
 'use strict';
+
+const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -297,11 +299,11 @@ test('static solutions.html/CSS checks', () => {
   assert.match(html, /aria-label="Search puzzles/);
   assert.match(html, />Show hint</); assert.match(html, />Show full solution</); assert.match(html, />Hide solution</);
   assert.match(html, /maps-error-text/); assert.match(html, />Retry</);
-  assert.match(html, /href="\.\/coreward\.chgame" download/);
+  assert.ok(html.includes(`href="${releaseUrl}">download Coreward</a>`));
   assert.doesNotMatch(html, /player\.js|game-frame/);
   // CSS appended rules
   for (const needle of ['.directory', '.map-stack', '.route-badge', '.route-segment', '.route-traversed', '.route-current', '.route-upcoming', '.move-list', '.legend-list', '@media (max-width: 640px)', ':focus-visible', 'max-width: 100%']) assert.ok(css.includes(needle), 'css ' + needle);
-  assert.doesNotMatch(css, /@keyframes|animation\s*:/i);
+  assert.deepEqual([...css.matchAll(/([.\w-]+)\s*\{\s*animation\s*:/gi)].map(m => m[1]), ['.masthead']);
   // no emulator host / external in solutions.js
   assert.doesNotMatch(js, /https?:\/\//);
   assert.doesNotMatch(js, /play\.chgame|CHGame_Emulator|emulator/i);

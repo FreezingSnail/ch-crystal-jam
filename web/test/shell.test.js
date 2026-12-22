@@ -1,4 +1,6 @@
 'use strict';
+
+const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -57,23 +59,18 @@ test('shared exact header nav footer', () => {
 
 test('index player iframe and fallbacks', () => {
   assert.match(indexHtml, /<iframe id="game-frame"[^>]*title="Coreward game player"[^>]*allowfullscreen/);
-  assert.match(indexHtml, /Click the game frame to focus/);
-  assert.match(indexHtml, /Sound starts only after/);
+  assert.match(indexHtml, /Click the game to use the keyboard/);
   assert.match(indexHtml, /id="player-direct-link"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>Open player in new tab<\/a>/);
-  assert.match(indexHtml, /href="\.\/coreward\.chgame" download>Download Coreward<\/a>/);
+  assert.ok(indexHtml.includes(`href="${releaseUrl}">Download Coreward</a>`));
   assert.match(indexHtml, /href="\.\/solutions\.html" target="_blank" rel="noopener">Stuck\? View solutions/);
   // fallback visible: not hidden via css/js
   assert.doesNotMatch(indexHtml, /player-direct-link"[^>]*hidden|style="display:\s*none"/);
   assert.doesNotMatch(playerJs, /style\.display|\.hidden\s*=|classList\.add\(['"]hidden/);
   // controls
-  for (const s of ['A or Z', 'Drill (A button)', 'S or X', 'Undo (B button)', 'Enter / Space', 'Pause menu (START)', 'Either Shift', 'Zoom (SELECT)'])
+  for (const s of ['A or Z', 'Drill', 'S or X', 'Undo', 'Enter or Space', 'Pause menu', 'Shift', 'Zoom'])
     assert.ok(indexHtml.includes(s), s);
   assert.match(indexHtml, /Arrows[\s\S]*?Move/);
-  // saving caveat, no promises
-  assert.match(indexHtml, /saved by the upstream emulator when your browser storage permits/);
-  assert.match(indexHtml, /do not promise that a current attempt survives a reload/i);
-  assert.doesNotMatch(indexHtml, /progress is always saved|attempt survives reloads guaranteed/i);
-  assert.match(indexHtml, /stay.*loaded|stays loaded/i);
+  assert.doesNotMatch(indexHtml, /saving|browser storage|survives a reload/i);
 });
 
 test('solutions shell', () => {
@@ -163,7 +160,7 @@ test('initPlayer fake document captures equal src/href, fallback visible', () =>
 });
 
 test('local assets exist and referenced, no external/scripts in svg', () => {
-  for (const rel of ['assets/starfield.svg', 'assets/crystal-masthead.svg', 'assets/favicon.svg']) {
+  for (const rel of ['assets/starfield.svg', 'assets/favicon.svg']) {
     const p = path.join(pub, rel);
     assert.ok(fs.existsSync(p), rel);
     const svg = read(p);
@@ -171,21 +168,27 @@ test('local assets exist and referenced, no external/scripts in svg', () => {
     assert.doesNotMatch(svg, /<script|href="http|https?:\/\/(?!www\.w3\.org)/);
     // xmlns w3 is identifier only; strip before external check already handled
   }
-  assert.match(indexHtml, /\.\/assets\/crystal-masthead\.svg/);
+  for (const page of [indexHtml, solutionsHtml]) assert.match(page, /class="masthead"/);
+  assert.ok(css.includes('./assets/driller.png'));
+  const sheet = fs.readFileSync(path.join(pub, 'assets/driller.png'));
+  // PNG IHDR dimensions for nine full-resolution frames.
+  assert.equal(sheet.readUInt32BE(16), 9 * 120);
+  assert.equal(sheet.readUInt32BE(20), 120);
   assert.match(indexHtml, /\.\/assets\/favicon\.svg/);
   assert.match(css, /url\("\.\/assets\/starfield\.svg"\)/);
   // no external fonts/images/cdn in public html/css
   for (const f of [indexHtml, solutionsHtml, css]) {
-    assert.doesNotMatch(f, /https?:\/\//);
+    assert.doesNotMatch(f.replaceAll(`href="${releaseUrl}"`, ""), /https?:\/\//);
     assert.doesNotMatch(f, /@import|fonts\.googleapis|cdn\./i);
   }
 });
 
-test('css focus, responsive, constraints, no animation', () => {
+test('css focus, responsive, player height and reduced motion', () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(max-width: 640px\)/);
   assert.match(css, /max-width:\s*100%/);
-  assert.doesNotMatch(css, /@keyframes|animation\s*:|blink|flash/i);
+  assert.ok(css.includes('@media (prefers-reduced-motion: no-preference)'));
+  assert.doesNotMatch(css, /\.player-frame\s*\{[^}]*max-height/);
   assert.match(css, /flex-direction:\s*column/);
 });
 

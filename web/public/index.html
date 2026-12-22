@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coreward — Play</title>
-<meta name="description" content="Play Coreward in the hosted CHGame emulator and view puzzle solutions.">
+<meta name="description" content="Play Coreward online and view puzzle solutions.">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css">
 <script src="./player.js" defer></script>
@@ -12,7 +12,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-<img class="masthead" src="./assets/crystal-masthead.svg" alt="" width="320" height="96">
+<div class="masthead" aria-hidden="true"></div>
 <p class="site-title">COREWARD</p>
 <nav class="site-nav" aria-label="Main">
 <ul>
@@ -23,37 +23,29 @@
 </header>
 <main id="main">
 <h1>Play Coreward</h1>
-<p>Drill through dirt, collect crystals, and reach the exit. The game runs in the hosted CHGame emulator above — no download needed to play.</p>
-<section class="panel" aria-labelledby="player-heading">
-<h2 id="player-heading">Game player</h2>
+<p>Drill through dirt, collect crystals, and reach the exit.</p>
+<section class="panel" aria-label="Game">
 <div class="player-layout">
 <div class="player-frame-wrap">
 <iframe id="game-frame" class="player-frame" title="Coreward game player" allowfullscreen allow="autoplay; fullscreen" src="about:blank"></iframe>
-<p>Click the game frame to focus it before playing. Sound starts only after you interact with the page or frame. If the frame does not load, use the direct player or download links.</p>
 </div>
 <div class="player-actions">
 <ul>
 <li><a id="player-direct-link" href="#" target="_blank" rel="noopener">Open player in new tab</a></li>
-<li><a href="./coreward.chgame" download>Download Coreward</a></li>
-<li><a class="stuck-link" href="./solutions.html" target="_blank" rel="noopener">Stuck? View solutions (opens in a new tab)</a></li>
+<li><a href="https://github.com/FreezingSnail/ch-crystal-jam/releases/latest">Download Coreward</a></li>
+<li><a class="stuck-link" href="./solutions.html" target="_blank" rel="noopener">Stuck? View solutions</a></li>
 </ul>
-<h3>Controls</h3>
-<p>Click the game frame to focus it, then use the keyboard:</p>
+<h2>Controls</h2>
+<p>Click the game to use the keyboard.</p>
 <dl class="controls-list">
 <dt>Arrows</dt><dd>Move</dd>
-<dt>A or Z</dt><dd>Drill (A button)</dd>
-<dt>S or X</dt><dd>Undo (B button)</dd>
-<dt>Enter / Space</dt><dd>Pause menu (START)</dd>
-<dt>Either Shift</dt><dd>Zoom (SELECT)</dd>
+<dt>A or Z</dt><dd>Drill</dd>
+<dt>S or X</dt><dd>Undo</dd>
+<dt>Enter or Space</dt><dd>Pause menu</dd>
+<dt>Shift</dt><dd>Zoom</dd>
 </dl>
-<p>The hosted player may also show its own on-screen touch controls when enabled.</p>
 </div>
 </div>
-</section>
-<section class="panel" aria-labelledby="saving-heading">
-<h2 id="saving-heading">Saving</h2>
-<p>Completion is saved by the upstream emulator when your browser storage permits it. We do not promise that a current attempt survives a reload, and progress saved in the embedded player may not be shared with the standalone player.</p>
-<p>Stuck midway? <a href="./solutions.html" target="_blank" rel="noopener">Stuck? View solutions (opens in a new tab)</a> — the guide opens separately so this game stays loaded.</p>
 </section>
 </main>
 <footer class="site-footer">

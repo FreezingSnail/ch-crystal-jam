@@ -11,7 +11,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
-<img class="masthead" src="./assets/crystal-masthead.svg" alt="" width="320" height="96">
+<div class="masthead" aria-hidden="true"></div>
 <p class="site-title">COREWARD</p>
 <nav class="site-nav" aria-label="Main">
 <ul>
@@ -22,20 +22,20 @@
 </header>
 <main id="main">
 <h1>Solutions</h1>
-<p>Browse all 250 campaign puzzles, reveal hints step by step, and replay each route on its map.</p>
+<p>Get a hint or watch a step-by-step replay.</p>
 <div id="solutions-app" data-maps-url="./maps.json">
 <div id="maps-error" class="panel" role="alert" hidden>
 <h2>Maps could not be loaded</h2>
-<p id="maps-error-text">Could not load puzzle maps. The directory and download links remain available. Please retry.</p>
+<p id="maps-error-text">Try again or choose a puzzle below.</p>
 <button id="retry-button" type="button">Retry</button>
-<p><a href="./index.html">Play Coreward</a> · <a href="./coreward.chgame" download>Download Coreward</a></p>
+<p><a href="./index.html">Play Coreward</a> · <a href="https://github.com/FreezingSnail/ch-crystal-jam/releases/latest">Download Coreward</a></p>
 </div>
 <section class="panel" aria-labelledby="directory-heading">
 <h2 id="directory-heading">Puzzle directory</h2>
-<p id="directory-landing">Select a puzzle number to view its guide. Links use the global puzzle number, for example <a href="#42">42</a>.</p>
+<p id="directory-landing">Choose a puzzle below.</p>
 <div class="search-row">
 <label for="puzzle-search">Search puzzles by number or name</label>
-<input id="puzzle-search" type="search" aria-label="Search puzzles by number or name" placeholder="Number or name, e.g. 42 or dirt">
+<input id="puzzle-search" type="search" aria-label="Search puzzles by number or name" placeholder="42 or dirt">
 <span id="search-count" aria-live="polite">250 puzzles</span>
 </div>
 <p id="search-no-results" hidden>No puzzles match your search.</p>
@@ -74,7 +74,7 @@
 <div id="tile-legend"></div>
 </section>
 </section>
-<noscript><p>Solutions need JavaScript enabled to load puzzle maps. You can still <a href="./index.html">return to Play</a> or <a href="./coreward.chgame" download>download Coreward</a>.</p></noscript>
+<noscript><p>Solutions need JavaScript enabled to load puzzle maps. You can still <a href="./index.html">return to Play</a> or <a href="https://github.com/FreezingSnail/ch-crystal-jam/releases/latest">download Coreward</a>.</p></noscript>
 </div>
 </main>
 <footer class="site-footer">

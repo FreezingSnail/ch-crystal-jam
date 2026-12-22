@@ -694,7 +694,7 @@
       }).catch(function (err) {
         maps = null;
         if (els.errorBox) els.errorBox.hidden = false;
-        if (els.errorText) els.errorText.textContent = 'Could not load puzzle maps. The directory and download links remain available. Please retry.';
+        if (els.errorText) els.errorText.textContent = 'Try again or choose a puzzle below.';
         if (els.status) els.status.textContent = 'Could not load puzzle maps.';
         // Directory / Play / download links remain in the static page.
         if (timer) { clearInterval(timer); timer = null; }

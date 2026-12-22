@@ -28,8 +28,25 @@ a:focus-visible, button:focus-visible, iframe:focus-visible, input:focus-visible
 }
 .skip-link:focus-visible { left: 0; }
 .site-header, .site-footer, main { max-width: 1020px; margin: 0 auto; padding: 1rem; }
-.site-header { text-align: center; }
-.masthead { max-width: 100%; height: auto; border: 3px outset var(--panel-edge-light); }
+.site-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+.masthead {
+  width: 120px;
+  height: 120px;
+  background: url("./assets/driller.png") no-repeat 0 0 / 900% 100%;
+  image-rendering: pixelated;
+}
+/* The sheet covers half a turn. Mirror the return trip. */
+@media (prefers-reduced-motion: no-preference) {
+  .masthead { animation: turn 2.4s steps(8) infinite, mirror 2.4s step-end infinite; }
+}
+@keyframes turn {
+  0%, 100% { background-position-x: 0%; }
+  50% { background-position-x: 100%; }
+}
+@keyframes mirror {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+}
 .site-title { color: var(--gold); font-size: 2rem; margin: 0.5rem 0; letter-spacing: 0.08em; }
 .site-nav ul, .site-footer ul {
   display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center;
@@ -44,10 +61,14 @@ main h1, main h2 { color: var(--gold); }
   margin: 1rem 0;
 }
 .player-layout { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
-.player-frame-wrap { flex: 1 1 520px; min-width: 0; }
+.player-frame-wrap { container-type: inline-size; flex: 1 1 520px; min-width: 0; }
 .player-frame {
-  width: 100%; max-width: 100%; aspect-ratio: 4 / 3; max-height: 75vh;
+  width: 100%; max-width: 100%; height: 1280px;
   border: 4px inset var(--panel-edge-light); background: #000; display: block;
+}
+/* Allow for the emulator toolbar and instructions wrapping on narrow screens. */
+@container (max-width: 480px) {
+  .player-frame { height: 1500px; }
 }
 .player-actions { flex: 1 1 220px; min-width: 0; }
 .player-actions ul { list-style: none; padding: 0; }
@@ -60,7 +81,9 @@ img, svg, iframe { max-width: 100%; }
 @media (max-width: 640px) {
   .player-layout { flex-direction: column; }
   .player-frame-wrap, .player-actions { flex: 1 1 auto; width: 100%; }
-  .site-nav ul { flex-direction: column; align-items: center; }
+  .site-nav { width: 100%; }
+  .masthead { width: 80px; height: 80px; }
+  .site-title { font-size: 1.5rem; }
   body { font-size: 15px; }
 }
 /* Solutions guide */
