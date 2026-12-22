@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 193",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "+++oo+o++o",
+    "+o++wqa+o+",
+    "d+o++dot++",
+    "o++ooorw++",
+    "++oo+o@+r+",
+    ".++s+gso++",
+    "o+>ao+o+o+",
+    "+++o+o++o+",
+    "o+go+.o+++"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "UUULLRRRDDDDLLLDDDLLRRUULL",
+  "alternate": "DLDLLUUUUUURDRRDRRDDDLLDLLLL",
+  "choices": 4,
+  "plans": 5,
+  "seed": 71104,
+  "attempt": 19179
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 244",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "o+dwoo+++s",
+    "+s+otwo..o",
+    "+++@d+o++o",
+    "+o+gq+o++o",
+    "oo++o+ao++",
+    "+oo+++++rr",
+    ">+g++a+oo+",
+    "o+oo++od++"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "URRDDLRUULLLLRRRRDDRDLLLUDLDDLL",
+  "alternate": "DUUURDDDDRRLLDLLDURURRRDDLLLLLL",
+  "choices": 5,
+  "plans": 146,
+  "seed": 71106,
+  "attempt": 18897
+}

@@ -1,0 +1,25 @@
+# Coreward Expert generation
+
+The accepted difficulty references are Split signal, False dawn, Long circuit and Last turn in `shared/campaign/expert.js`. The target is the four-gem game as played in the HTML demo. The old binary format and existing campaigns impose no compatibility constraints. Device packaging is a separate step after playtesting.
+
+## Rules and exact search
+
+Implement `tools/puzzles/src/expert.rs` and expose it with `pub mod expert;` from lib.rs. Use the dependency-free Rust crate, existing direction helpers, and a cleared-cell mask. Restrict this first recipe to the approved dimensions 9×8, 10×8 and 12×9 (all fit in u128). Support rectangular boards up to 128 cells within the existing width and height limits, including smaller test fixtures. Parse one rig @, one exit >, air ., dirt d, stone o, basalt +, and gems s r g a. Reject malformed input. Charge 1/2/3 for terrain respectively and one per crystal strike. The exit is walkable at any time. Reach it after collecting every gem.
+
+Match `shared/campaign/rules.js` exactly. A FIFO queue fires each cell once per cut using the first incoming direction. Sapphire groups traverse up, down, left, right as in group(), then propagate to adjacent gems in U,R,D,L order. Rubies enqueue their 3×3 footprint in row order. Emeralds fire straight, amethysts fire clockwise, and rays stop upon reaching an amethyst. Open tunnels transmit beams. For a ray crossing a previously removed amethyst, treat that cell as air.
+
+Use the following public Rust interface shared with the generator.
+
+- `pub fn analyze(rows: &[String], state_limit: usize) -> Result<Proof, String>` searches all winning plans at or below nine energy. Unsolved boards return zero plans. Reject incomplete searches with an error. Block incomplete candidates from publication.
+- `Proof` has public fields `plans: u32` (saturating count of distinct winning sequences), `openings: usize` (winning first cut outcomes), `min_energy: u8` (zero if unsolved), `min_cuts: u8` (fewest paid actions across all wins), `route: String`, `miss: String`, `states: usize`. Route and miss use U,R,D,L, one letter per step including free walks. Miss is empty if absent. Otherwise start with a losing cut, spend all nine energy over at least six paid strikes and leave exactly one gem. Choose deterministically.
+- Flood only connected free cells, including reachable air pockets. Compare successor boards to merge equivalent strikes. Memoize by cleared mask and remaining energy. All cuts leave the rig connected to the start. Distinguish plans with different intermediate boards even when they reconverge. Traversal order must be stable. Cache counts and reconstruct paths without storing full strings at each node if needed for speed.
+
+## Generation and selection
+
+Implement `tools/puzzles/src/expert/generate.rs`, declared by `pub mod generate;` in expert.rs. Wire `puzzles expert --seed N --count N --max-attempts N` through main.rs. Write just the complete JavaScript artifact to stdout on success. Send diagnostics to stderr. Invalid arguments and exhausted attempts must fail without a partial batch. Use a bounded deterministic state limit and attempt limit. Derive per-attempt streams from Xorshift32 and stable seed mixing. Generate fresh layouts independently of the reference boards. Place an interior rig with four solid neighbors, distant exit, weighted terrain, small connected pockets, sapphire veins touching other gems, ruby clusters and directional crystals. Vary sizes and placements. Select four different layouts with all four gem types, one or more air pockets, and meaningful directional interactions. Include at least two sizes in the published batch.
+
+Accept only proofs with min_energy 9, min_cuts at least 7, openings 1, plans 1 through 5 and a nonempty miss. These are structural filters based on the four accepted puzzles. Human playtesting determines perceived difficulty. Tune the recipe and seed, keeping these filters fixed. The output file is `shared/campaign/generated-expert.js` defining `globalThis.CorewardGeneratedExpert=[...];`. Each item has a unique name, mode:2, profile:"Expert", gems:"srga", conductive:true, limit:9, rows, route, miss, plans, seed, attempt, hint and insight. Provide useful optional hints without exposing solutions on load.
+
+## Integration and validation
+
+Load generated boards first on `CHCrystalJam/prototypes/drill/index.html#play` and keep the four approved puzzles selectable for comparison. Separate completion by generated batch identity. Keep the full map, restart, undo, previews and collapsed proof controls. Check rendered-page control replays for all boards. Independently enumerate winning outcomes with the JS oracle in expert.test.js and replay both witnesses. Exercise malformed inputs, energy limits, determinism and exhaustion. Run the Rust analyzer on the actual four reference boards using their JS data and check 5, 3, 2, 1 winning plans respectively with one winning opening each. Compare generated artifacts byte-for-byte on regeneration. Document exact generation and test commands. No firmware flash or remote publication.

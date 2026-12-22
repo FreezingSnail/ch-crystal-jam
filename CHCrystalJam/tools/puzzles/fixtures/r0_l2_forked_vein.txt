@@ -1,0 +1,17 @@
+name=Forked vein
+region=0
+level=2
+budget=16
+spent=16
+route=RUUDDLLDLRUUULLRRDDRRRDULUUURRRU
+changed=0,1,10,14,15,16,17,19,20,21,23,30,32,39,41,42,47,48,51,52,56,60,65,66
+crystal_count=15
+rows=
+sso+ddoo>
+dsd+osssd
+osdo+s+od
+dd+dddo+d
+o#od@oood
+ddsdo#ssd
+o+sdddsod
+ddss+oddo

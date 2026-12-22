@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 235",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "+os+++oo+",
+    ">od.+.+++",
+    "d+++g+do+",
+    "+oa+++@qo",
+    "+++r++w++",
+    "oootgo+o+",
+    "w+++a+ro+",
+    "ooso+++oo"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "RLDDDULLLLURRDDUUULLLLUU",
+  "alternate": "DLLULLUULRDDRRUDDRRURDLLDLLLLLDRRDUUUUUULL",
+  "choices": 4,
+  "plans": 74,
+  "seed": 71106,
+  "attempt": 18051
+}

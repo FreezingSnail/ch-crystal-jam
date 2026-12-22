@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 213",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatq",
+  "rows": [
+    "oooo+a>++",
+    "++o++g+so",
+    "++++.r++o",
+    "o++qg+ro+",
+    "+s+d++++d",
+    "o+++d@ao+",
+    "o+o.+qto+",
+    "+++++o+oo"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "DDRUUUUUULLURRDRDDDLLLLLLRURRUUURR",
+  "alternate": "LUUUUURRDRDDLLLLDLLRURRUUURR",
+  "choices": 3,
+  "plans": 61,
+  "seed": 71105,
+  "attempt": 12817
+}

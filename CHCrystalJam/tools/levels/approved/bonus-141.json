@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 141",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatq",
+  "rows": [
+    "+++.+q+.o",
+    ">+o+adod+",
+    "oa++oor++",
+    "o++r@d++t",
+    "+o+sqo++o",
+    "+o++++go+",
+    "++++oo+++",
+    "++oog+o++"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "LULLRRURRUDDDLDDRRLLUUULLLUL",
+  "alternate": "DUULLLRRURRUDDDLDDRRLLUUULLLUL",
+  "choices": 5,
+  "plans": 89,
+  "seed": 71103,
+  "attempt": 9079
+}

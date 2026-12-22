@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 84",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgaq",
+  "rows": [
+    "o++oo++oo+",
+    ".+doog+++.",
+    "ao@q+oadr>",
+    "+sd++g++oo",
+    "++++oo++do",
+    "+o+oo++o++",
+    "++o++s+++o",
+    "+o+qr++++o"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "RLURRRRDLLLLLDURRRRDDDDDLURUUUURRRR",
+  "alternate": "DLLURRRRURDDDDDDLURUUUURRRR",
+  "choices": 5,
+  "plans": 12,
+  "seed": 71101,
+  "attempt": 12465
+}

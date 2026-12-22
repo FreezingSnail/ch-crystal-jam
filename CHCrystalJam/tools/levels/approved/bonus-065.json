@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 65",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatq",
+  "rows": [
+    "o+t+++ooo",
+    "qs++a+d>+",
+    "+qooo++++",
+    "o++rad++o",
+    "o++od@o++",
+    ".+osgg+o+",
+    "++oor+oo+",
+    "+.+od++oo"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "ULLULLRUULDRDRRDDDDUUUUURRR",
+  "alternate": "LULULLRULURRDRURRRD",
+  "choices": 6,
+  "plans": 13,
+  "seed": 71100,
+  "attempt": 15305
+}

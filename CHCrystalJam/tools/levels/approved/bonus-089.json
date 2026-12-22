@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 89",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "+.+o++++++",
+    "+++>++++o+",
+    "oo+++++s+g",
+    "++++o+d@r+",
+    "++dt+++o++",
+    "rooog+a+o+",
+    "+o+++ot.as",
+    "++doo+++++",
+    "+ooo+++o+o"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "URDRDDDLLLLURLLLUUUU",
+  "alternate": "RDDDLLLURLLLURDRRDRRRLLLULLUULUU",
+  "choices": 4,
+  "plans": 36,
+  "seed": 71101,
+  "attempt": 4571
+}

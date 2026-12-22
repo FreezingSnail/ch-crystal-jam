@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coreward · Crystal puzzles</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+    a { color: var(--accent); }
+    .choices { display: flex; gap: 14px; flex-wrap: wrap; margin: 20px 0 12px; }
+    .choices select { font: inherit; color: var(--accent); padding: 6px; background: var(--panel); border: 1px solid var(--line); }
+    .sequence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; margin: 24px 0; }
+    .sequence figure { margin: 0; }
+    .sequence img { display: block; width: min(100%, 256px); height: auto; margin: auto; image-rendering: pixelated; }
+    #actual:checked ~ .sequence img { width: 128px; }
+    .sequence strong { display: block; color: var(--accent); margin: 12px 0 5px; }
+    .gates li { margin-bottom: 8px; }
+    .gates b { color: var(--accent); }
+    #journey, #concepts, #prototype { margin-top: 36px; border-top: 1px solid var(--line); }
+    .studies {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: 24px;
+        margin-top: 24px;
+    }
+    .studies figure { margin: 0; }
+    .studies h2 { font-size: 14px; text-align: center; margin: 0 0 12px; }
+    .studies img { display: block; margin: auto; image-rendering: pixelated; }
+    .studies strong { display: block; color: var(--accent); margin: 14px 0 6px; }
+    #zoom:checked ~ .studies {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr));
+    }
+    #zoom:checked ~ .studies img { width: min(100%, 256px); height: auto; }
+</style>
+<link rel="stylesheet" href="../expedition/style.css">
+<style>
+#play #full-map {width:100%;margin-top:10px;color:var(--cyan)}
+#play .gem-key {font-size:13px;margin:4px 0 8px;color:var(--dim)}
+#play .sampler {margin-bottom:18px}
+#play .field-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+#play .field-list button {padding:7px 10px;text-align:left;font-size:13px;background:#151e30;line-height:1.4}
+#play .field-list button::before {content:attr(data-profile);display:block;color:var(--ore);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+#play .field-list button::after {content:attr(data-size);color:var(--dim);font-size:11px;margin-left:8px}
+#play #bonus-list {max-height:min(42vh,360px);overflow-y:auto;scrollbar-gutter:stable}
+#play #progression-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+#play .set-heading {color:var(--accent);font-size:12px;margin:14px 0 6px}
+#play .field-list :is([aria-pressed=true],button:hover,button:focus-visible) {border-color:var(--ore);background:#202e45}
+#play .field-list [aria-pressed=true] {box-shadow:inset 3px 0 var(--ore)}
+#play [data-ore="0"] {--ore:#6ce4ff}
+#play [data-ore="1"] {--ore:#ff9099}
+#play [data-ore="2"] {--ore:#55dda0}
+#play #sample-guide {margin-top:14px;font-size:13px;color:var(--dim)}
+#play #mine-view svg {display:block;width:100%;max-height:190px;margin:8px 0;background:#080e24}
+#play #sample-metrics {font:12px/1.65 ui-monospace,monospace;color:#bdc9dd}
+#play #sample-route {color:var(--gold);overflow-wrap:anywhere;letter-spacing:3px;font-size:17px}
+#play #proof, #play #hint, #play #generated-fields {margin:10px 0}
+#play #generated-fields summary {color:var(--dim);font-size:13px}
+#play #sample-insight {margin:8px 0}
+#play #lesson-prompt {padding:10px 12px;border-left:3px solid var(--gold);background:#151e30;color:var(--gold);font-size:15px;line-height:1.5}
+#play #hint summary {color:var(--gold)}
+@media(max-width:750px){
+ #play .field-list button {font-size:11px;padding:5px;letter-spacing:-.3px}
+ #play .field-list button::after {display:block;margin:0}
+ #play .field-list button::before {letter-spacing:0;font-size:9px}
+}
+@media(max-width:420px){#play .field-list {grid-template-columns:repeat(2,1fr)} #play #progression-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<section id="play">
+<header><h1><span>◆</span> Coreward</h1><small id="puzzle-count"></small></header>
+<div class="sampler">
+    <small>Coreward · 250 campaign mines</small>
+    <p class="gem-key">Choose a mine and work through its terrain and crystals. Collect every gem and reach the exit. X undoes a cut.</p>
+    <details>
+    <summary>Reaction lab · Try Topaz, Rose Quartz and Aquamarine</summary>
+    <p class="gem-key">Try the last four mines. 🟠 Topaz fires a three-ray fan · 🩷 Rose Quartz fires diagonally · 🔷 Aquamarine splits left and right. Each costs 2 to drill or 0 in a chain. Try saving energy in Prism relay.</p>
+    <p class="gem-key">🔵 Sapphire powers adjacent gems · 🔴 Ruby blasts · 🟢 Emerald fires straight · 🟣 Amethyst turns clockwise</p>
+    <div id="reaction-list" class="field-list" role="group" aria-label="Experimental gem combinations"></div>
+    </details>
+    <details>
+    <summary>Super Expert · 15 playtest mines</summary>
+    <p class="gem-key">Try four mines each for 🟠 Topaz, 🩷 Rose Quartz and 🔷 Aquamarine. Each costs 2 energy to drill or 0 in a chain. The first 12 mines give you 1 spare energy. Press M for the full map.</p>
+    <div id="super-expert-list" class="field-list" role="group" aria-label="Super Expert playtest"></div>
+    <h2 class="set-heading">Exact energy · No spare</h2>
+    <p class="gem-key">Every cut counts. Walk for free. Each mine has at least two winning openings.</p>
+    <div id="exact-list" class="field-list" role="group" aria-label="Super Expert exact energy"></div>
+    </details>
+    <h2 class="set-heading">Story campaign · 1–8</h2>
+    <div id="story-list" class="field-list" role="group" aria-label="Story campaign"></div>
+    <h2 class="set-heading">Bonus campaign · 9–250</h2>
+    <p class="gem-key">Super Expert starts at 50. Topaz appears at 50, Rose Quartz at 60 and Aquamarine at 70. Check the spare energy before your first cut.</p>
+    <div id="bonus-list" class="field-list" role="group" aria-label="Bonus campaign"></div>
+    <details><summary>Other generated and handcrafted comparisons</summary>
+    <h2 class="set-heading">Earlier Easy and Medium progression</h2><div id="progression-list" class="field-list" role="group" aria-label="Earlier generated progression"></div>
+    <p class="gem-key">The original Expert set uses all four gems. The generated campaign varies the gem combinations. The older labs and challenges remain available for comparison.</p>
+    <h2 class="set-heading">Generated Expert</h2>
+    <div id="expert-list" class="field-list" role="group" aria-label="Generated Expert puzzles"></div>
+    <h2 class="set-heading">Approved handcrafted Expert</h2>
+    <div id="approved-expert-list" class="field-list" role="group" aria-label="Approved Expert comparisons"></div>
+    <details>
+    <summary>Digging lab · Direct terrain cuts</summary>
+    <p class="gem-key">Approach changes the distance to the first gem. Bridges changes the gaps between veins. The last four mines add air pockets you can cross for free.</p>
+    <div id="dig-list" class="field-list" role="group" aria-label="Direct digging comparisons"></div>
+    </details>
+    <details>
+    <summary>Original handcrafted challenges</summary>
+    <div id="challenge-list" class="field-list" role="group" aria-label="Handcrafted challenges"></div>
+    </details>
+    <details id="generated-fields">
+        <summary>Generated puzzle samples</summary>
+        <div id="sample-list" class="field-list" role="group" aria-label="Generated puzzle samples"></div>
+    </details>
+    </details>
+</div>
+<div class="layout">
+    <section class="console">
+        <canvas id="puzzle" width="128" height="128" aria-label="Coreward crystal puzzle"></canvas>
+        <button id="full-map" aria-controls="puzzle" aria-keyshortcuts="M" hidden>Full map (M)</button>
+        <div class="pad" aria-label="Game controls">
+        <div class="arrows">
+            <button data-puzzle="up" aria-label="Up">▲</button>
+            <button data-puzzle="left" aria-label="Left">◀</button>
+            <button data-puzzle="down" aria-label="Down">▼</button>
+            <button data-puzzle="right" aria-label="Right">▶</button>
+        </div>
+        <div class="system">
+            <button data-puzzle="select">Select</button>
+            <button data-puzzle="start">Start</button>
+        </div>
+        <button data-puzzle="b">B</button>
+        <button data-puzzle="a">A</button>
+    </div>
+</section>
+    <aside>
+        <small id="puzzle-mode"></small>
+        <h2 id="puzzle-name"></h2>
+        <p id="puzzle-goal" aria-live="polite"></p>
+        <div id="sample-guide" hidden>
+            <div id="sample-metrics"></div>
+            <p id="lesson-prompt" hidden></p>
+            <div id="mine-view" aria-label="Full field with the current viewport outlined"></div>
+            <span id="mine-key">Orange rig · White exit · Gold preview</span>
+            <details id="hint" hidden><summary>Get a hint</summary><p id="hint-text"></p></details>
+            <details id="proof"><summary>Show solver notes</summary>
+                <p id="sample-proof"></p>
+                <p id="sample-insight" hidden></p>
+                <div id="sample-route"></div>
+                <p>From restart, follow each arrow. When facing a solid tile, press Z to drill before continuing.</p>
+            </details>
+        </div>
+        <section class="instructions">
+            <strong id="puzzle-action"></strong>
+            <p id="puzzle-help"></p>
+        </section>
+        <div id="drill-costs">
+            <strong id="drill-target"></strong>
+            <div class="materials">
+                <span>Dirt 1</span><span>Stone 2</span><span>Basalt 3</span><span>Crystal 1–2</span>
+            </div>
+        </div>
+        <div class="bindings"><b>Arrows</b> Move / aim · <b>Z</b> A · <b>X</b> Undo<br>
+            <b>C</b> Planet map · <b>Enter</b> Restart</div>
+        <div class="routes">
+            <small>ORIGINAL PUZZLES</small>
+            <div id="puzzle-list"></div>
+        </div>
+    </aside>
+</div>
+<script src="../expedition/pixels.js"></script>
+<script src="../../../shared/campaign/samples.js"></script>
+<script src="../../../shared/campaign/expert.js"></script>
+<script src="../../../shared/campaign/lessons.js"></script>
+<script src="../../../shared/campaign/generated-campaign.js"></script>
+<script src="../../../shared/campaign/generated-progression.js"></script>
+<script src="../../../shared/campaign/generated-expert.js"></script>
+<script src="../../../shared/campaign/excavation.js"></script>
+<script src="../../../shared/campaign/super-expert.js"></script>
+<script src="../../../shared/campaign/exact.js"></script>
+<script src="../../../shared/campaign/reactions.js"></script>
+<script src="../../../shared/campaign/challenges.js"></script>
+<script src="../../../shared/campaign/rules.js"></script>
+<script src="../../../shared/campaign/render.js"></script>
+<script src="../../../shared/campaign/catalog-state.js"></script>
+<script src="../../../shared/campaign/catalog.js"></script>
+<script src="../../../shared/campaign/main.js"></script>
+<details id="incremental">
+<summary>Earlier incremental expedition</summary>
+<div class="layout">
+<section class="console">
+    <canvas id="game" width="128" height="128" aria-label="Coreward game screen"></canvas>
+    <div class="pad" aria-label="Game controls">
+        <div class="arrows">
+            <button data-key="up" aria-label="Up">▲</button>
+            <button data-key="left" aria-label="Left">◀</button>
+            <button data-key="down" aria-label="Down">▼</button>
+            <button data-key="right" aria-label="Right">▶</button>
+        </div>
+        <div class="system">
+            <button data-key="select">Select</button>
+            <button data-key="start">Start</button>
+        </div>
+        <button data-key="b">B</button>
+        <button data-key="a">A</button>
+    </div>
+</section>
+<aside>
+    <small id="step"></small>
+    <h2 id="title"></h2>
+    <p id="guide"></p>
+    <div id="keys"></div>
+    <section class="log">
+        <small>EXPEDITION LOG</small>
+        <div id="resources"></div>
+        <p id="rig"></p>
+        <p class="gold" id="upgrade"></p>
+        <p id="output"></p>
+    </section>
+    <details open><summary>Field guide</summary>
+        <ul>
+            <li><b class="gold">✦ Beacon</b> Each new one adds 1 permanent energy. Light them all and drill the bottom chevron. The Shallows earn 1 crystal every four cuts. Deep raises that to 3.</li>
+            <li><b class="cyan">◆ Sapphire</b> Clear the entire connected blue vein in one cut.</li>
+            <li><b class="red">● Ruby</b> Blast a 3×3 pocket. Nearby rubies explode too.</li>
+            <li><b class="mint">+ Cell</b> Spend one energy to get four back, up to capacity.</li>
+            <li>Dirt costs 1. Striped purple rock starts at 4. Vertical bars are solid.</li>
+        </ul>
+    </details>
+    <footer><span id="status">Local save</span><button id="reset">New game</button></footer>
+</aside>
+</div>
+
+</details>
+    <nav><a href="../music/index.html">Listen to the soundtrack ♫</a> · <a href="#journey">Expedition storyboard ↓</a> · <a href="#prototype">Earlier arcade demo ↓</a></nav>
+</section>
+<script src="../expedition/rules.js"></script>
+<script src="../expedition/render.js"></script>
+<script src="../expedition/main.js"></script>
+    <section id="journey">
+        <h2>Expedition storyboard</h2>
+        <p><a href="#play">Back to the puzzle playtest ↑</a></p>
+        <p>Same rig, two ways to carve a path. Compare each cut at 96 m, then switch regions to see how the tunnel formed.</p>
+        <input type="checkbox" id="actual"> <label for="actual">Native size (128×128)</label>
+        <div class="sequence regions">
+            <figure>
+                <img src="concepts/sapphire-96.png" width="128" height="128" alt="A winding blue shaft follows a vein through slate">
+                <figcaption><strong>Sapphire Bay · Steer</strong>Follow a vein without breaking contact to save energy. Cut straight through the bends for a faster route that costs more energy.</figcaption>
+            </figure>
+            <figure>
+                <img src="concepts/ruby-96.png" width="128" height="128" alt="Two overlapping round blast chambers in red rock">
+                <figcaption><strong>Ruby Ridge · Detonate</strong>Tap A at a pocket’s centre to hollow it out. Aim the next blast so the chambers overlap and open a shortcut.</figcaption>
+            </figure>
+            <figure>
+                <img src="concepts/vault.png" width="128" height="128" alt="Three green crystal pillars hold up a cavern with gold between the pillars">
+                <figcaption><strong>Emerald Vault · Preserve</strong>Drill sideways for gold. You can sacrifice one of three pillars for a shortcut. Break a second and the roof collapses.</figcaption>
+            </figure>
+        </div>
+        <h2>Opening the next layer</h2>
+        <p>Both starting regions are open to 100 m. Earn each tool once, in either order. They stay on the rig.</p>
+        <ul class="gates">
+            <li>Link two blasts in <b>Ruby Ridge</b> to earn the blast bit. It breaks the 100 m basalt shelf in <b>Sapphire Bay</b>.</li>
+            <li>Ride a vein for 20 m without leaving it in <b>Sapphire Bay</b> to earn cooling fins. They let the rig survive below 100 m in <b>Ruby Ridge</b>.</li>
+            <li>Pass 100 m in both regions to open <b>Emerald Vault</b>. Its gold pays for permanent rig upgrades.</li>
+        </ul>
+        <h2>One expedition</h2>
+        <p>The view stays fixed from 74 to 96 m. Black space is cleared rock. The gold stop at 80 m and the full tunnel stay on the map.</p>
+        <div class="choices">
+            <label>Region
+                <select id="region">
+                    <option value="sapphire">Sapphire Bay · Speed</option>
+                    <option value="ruby">Ruby Ridge · Power</option>
+                </select>
+            </label>
+            <label>Next launch
+                <select id="restart">
+                    <option value="80">From the platform</option>
+                    <option value="96">From the deepest cut</option>
+                </select>
+            </label>
+        </div>
+        <div class="sequence">
+            <figure>
+                <img width="128" height="128" alt="A selected region on the planet rim with a short tunnel to the first platform">
+                <figcaption><strong>01 · Choose a region</strong><span id="reward"></span></figcaption>
+            </figure>
+            <figure>
+                <img width="128" height="128" alt="">
+                <figcaption id="approach"></figcaption>
+            </figure>
+            <figure>
+                <img width="128" height="128" alt="">
+                <figcaption id="crossing"></figcaption>
+            </figure>
+            <figure>
+                <img width="128" height="128" alt="The energy gauge is empty at 96 m with twelve crystals collected">
+                <figcaption><strong>04 · Run out of energy</strong>The rig stops 4 m above the 100 m shelf. You keep all 12 crystals and every metre of tunnel.</figcaption>
+            </figure>
+            <figure>
+                <img width="128" height="128" alt="The selected tunnel now extends past two platforms toward the core">
+                <figcaption><strong>05 · Back in orbit</strong>The longer tunnel stays on the planet. Spend the haul on an upgrade, revisit this region or fly to the other deposit.</figcaption>
+            </figure>
+            <figure>
+                <img width="128" height="128" alt="">
+                <figcaption aria-live="polite"><strong>06 · Restart at <span id="launch-depth"></span></strong><span id="reentry"></span></figcaption>
+            </figure>
+        </div>
+        <p class="note">Static mockups. Distances and unlocks are design examples. Change the region or next launch above to compare outcomes.</p>
+        <a href="#concepts">Five earlier concepts ↓</a> · <a href="#prototype">Playable prototype ↓</a>
+    </section>
+    <script src="concepts/journey.js"></script>
+    <section id="concepts">
+        <h2>Five earlier directions</h2>
+        <p>Each 128×128 screen shows one proposed move. These are still mockups. <a href="#prototype">Jump to the earlier playable demo ↓</a></p>
+        <input type="checkbox" id="zoom"> <label for="zoom">Enlarge screens to 2×</label>
+        <div class="studies">
+            <figure>
+                <h2>Crystal Burrow</h2>
+                <img src="concepts/burrow.png" width="128" height="128" alt="A tiny drill faces a thin wall beside an amethyst cavern. Turquoise gems trace a lower route.">
+                <figcaption><strong>Follow the glints</strong>Steer right and hold A to break into the geode, or dig down for the smaller gems. With four cargo slots free, what’s worth bringing back?</figcaption>
+            </figure>
+            <figure>
+                <h2>Crystal Cascade</h2>
+                <img src="concepts/cascade.png" width="128" height="128" alt="A white fracture bends through a blue cluster below a stack of red and violet crystals.">
+                <figcaption><strong>Set up a collapse</strong>Aim right and tap A to crack the connected blues. The red crystals above drop into the gap. Line them up for a second break.</figcaption>
+            </figure>
+            <figure>
+                <h2>Planetary Prospector</h2>
+                <img src="concepts/planet.png" width="128" height="128" alt="A drill on the upper right rim of a round planet faces buried teal crystals. Two branching tunnels approach the core.">
+                <figcaption><strong>Pick an entry point</strong>Move along the rim with left and right. Hold A to bore inward. Take the nearby gems or join an old tunnel for a shorter trip to the core.</figcaption>
+            </figure>
+            <figure>
+                <h2>Deep Bloom</h2>
+                <img src="concepts/bloom.png" width="128" height="128" alt="Pink and mint crystal flowers grow on terraces. Yellow brackets select a tall pink bloom beside the rig.">
+                <figcaption><strong>Harvest or propagate</strong>Move the brackets with the D-pad. Press A to harvest the pink bloom, or B to split it into two seedlings for the next day.</figcaption>
+            </figure>
+            <figure>
+                <h2>Core Dive</h2>
+                <img src="concepts/dive.png" width="128" height="128" alt="A falling drill approaches red spikes. A trail of blue shards curves through a gap on the left.">
+                <figcaption><strong>Choose a line</strong>The rig falls automatically. Steer left through the blue shards to refill boost, or spend it now by holding A to punch through the red ridge.</figcaption>
+            </figure>
+        </div>
+    </section>
+    <section id="prototype">
+    <header>
+        <h2>Earlier prototype <span class="tag">arcade drilling</span></h2>
+        <p class="sub">Dig, sell your haul, and upgrade for the next trip. <a href="#play">Back to puzzle playtest ↑</a></p>
+    </header>
+
+    <div class="stage">
+        <div class="screen-wrap">
+            <canvas id="screen" width="128" height="128" aria-label="Coreward drilling game screen"></canvas>
+        </div>
+
+        <aside class="panel">
+            <div class="readout">
+                <div><span class="k">seed</span> <span id="seed">-</span></div>
+                <div id="stats">-</div>
+            </div>
+
+            <h2>Controls</h2>
+            <dl class="controls">
+                <dt>Arrows / WASD</dt><dd>steer and aim. Up climbs. Hold toward a wall to use an upgraded grip.</dd>
+                <dt>Z</dt><dd>A — hold to drill the aimed tile</dd>
+                <dt>X</dt><dd>B — enter the shop above ground and drop off cargo; leave the shop to drop back in</dd>
+                <dt>C</dt><dd>SELECT — tap on a mined crystal tile to build an auto-drill</dd>
+                <dt>Enter</dt><dd>START — pause, resume, or replay after reaching the core</dd>
+            </dl>
+
+            <h2>Mining</h2>
+            <ul class="rules">
+                <li>The minimap in the top-left follows your rig (white). Explore to reveal terrain; cyan marks lifts and gold above ground marks the shop.</li>
+                <li>Fall through open shafts. Loose rock shakes before falling. Hits stun the rig and break your chain.</li>
+                <li>Crystals take one cargo slot each. A full hold blocks crystal cuts. Dirt and rock still clear.</li>
+                <li>Blocks get gradually harder with depth. Buy drill upgrades at the surface shop to cut faster.</li>
+                <li>Break tiles within 0.8 seconds to chain up to 4&times; crystal value. X-marked rocks reset it.</li>
+                <li>Climb out of the starting shaft and move right to the surface shop to sell cargo and buy upgrades. Buy 10 m shaft extensions to drop in at the last stop you built.</li>
+                <li>Auto-drills cost 100 shards and earn while you mine. At the dock, use Up/Down and Z to buy upgrades.</li>
+            </ul>
+
+            <h2>Block catalog</h2>
+            <div id="block-catalog" class="block-catalog"></div>
+
+            <h2>Palette</h2>
+            <div id="palette" class="palette"></div>
+
+            <div class="buttons">
+                <button id="new-seed" type="button">New seed</button>
+            </div>
+            <p class="note">Tester options outside the device design: <code>?seed=123</code>, <code>?t=600</code> pre-run ticks, <code>?drill=600</code> pre-runs holding drill-down. Sound and save are not modelled.</p>
+        </aside>
+    </div>
+    </section>
+</main>
+<script src="rules.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

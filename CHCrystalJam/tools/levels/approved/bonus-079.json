@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 79",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "o++o+o+++o",
+    "+++o++++oo",
+    "+d+@w+++og",
+    "+orso+awo+",
+    "+os+++qot+",
+    "o+r++aoo+>",
+    "+.oo+o+.++",
+    "+o+++++d+g"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "RDDRRURRRUDDD",
+  "alternate": "DRURDRDDRRR",
+  "choices": 3,
+  "plans": 154,
+  "seed": 71100,
+  "attempt": 20313
+}

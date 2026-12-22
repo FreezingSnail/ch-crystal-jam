@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CH Crystal Jam — prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <header>
+        <h1>Crystal Jam <span class="tag">prototype</span></h1>
+        <p class="sub">Hexic rotation &times; Lumines sweep. 128&times;128, 16 colours, RGB444, fixed 60 Hz.</p>
+    </header>
+
+    <div class="stage">
+        <div class="screen-wrap">
+            <canvas id="screen" width="128" height="128" aria-label="Crystal Jam game screen"></canvas>
+        </div>
+
+        <aside class="panel">
+            <div class="readout">
+                <div><span class="k">seed</span> <span id="seed">-</span></div>
+                <div><span class="k">mode</span> <span id="mode">-</span></div>
+                <div id="stats">-</div>
+            </div>
+
+            <h2>Controls</h2>
+            <dl class="controls">
+                <dt>Arrows / WASD</dt><dd>move cursor</dd>
+                <dt>Z</dt><dd>A — rotate clockwise</dd>
+                <dt>X</dt><dd>B — rotate counter-clockwise</dd>
+                <dt>Shift</dt><dd>SELECT — ring-6 / triad-3</dd>
+                <dt>Enter</dt><dd>START — pause; restart when jammed</dd>
+            </dl>
+
+            <h2>Rules (v0)</h2>
+            <ul class="rules">
+                <li>Rotate the six hexes around the cursor (ring) or the three around a vertex (triad).</li>
+                <li>A resonance line sweeps across. Connected groups of 3+ pop only when it crosses their column.</li>
+                <li>Clears are scored with a sweep combo. Holes refill when the sweep ends; clusters formed there wait for the next pass.</li>
+                <li>Each sweep has a clear target. Missing it adds a jam segment; a big clear removes one.</li>
+                <li>Eight jam segments jam the board and end the run. The board itself is never locked.</li>
+            </ul>
+
+            <h2>Palette</h2>
+            <div id="palette" class="palette"></div>
+
+            <div class="buttons">
+                <button id="new-seed" type="button">New seed</button>
+            </div>
+            <p class="note">Browser conveniences (seed URL, button) are not part of the device design. Palette cycling and sound are not modelled yet.</p>
+        </aside>
+    </div>
+</main>
+<script src="rules.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

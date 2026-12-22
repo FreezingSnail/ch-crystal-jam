@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 196",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgaqw",
+  "rows": [
+    "++o+++o++o",
+    "+++o+++o++",
+    "+do+.+g+o>",
+    "++++a+rsow",
+    "+ow++o@sgo",
+    "o+++a+do++",
+    "q++++++o+o",
+    "or+od.+o++",
+    "+++o++oo++"
+  ],
+  "minimum": 8,
+  "limit": 9,
+  "route": "UDLLUDDLLLLDURRRRUUURRRRR",
+  "alternate": "RLLLUDDLLLLDURRRRUUURRRRR",
+  "choices": 4,
+  "plans": 64,
+  "seed": 71104,
+  "attempt": 19230
+}

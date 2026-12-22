@@ -1,0 +1,17 @@
+name=Prism fault
+region=2
+level=2
+budget=19
+spent=19
+route=RUUURUUDDRRRRUUDDLDDDRLUUUURUUURR
+changed=6,7,10,11,14,15,16,17,20,24,25,26,29,32,33,34,37,38,39,40,41,42,43,44,46,50,55,59,61,64,68,69,70
+crystal_count=11
+rows=
+dooo+ood>
+dss++oord
+oos+##r+d
+ddo++ddoo
+o+g+og++d
+o+ood+ood
+dd+o+g+so
+@ddo+osso

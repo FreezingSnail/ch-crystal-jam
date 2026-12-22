@@ -1,0 +1,125 @@
+{
+  "format": "coreward-late-candidates",
+  "version": 1,
+  "candidates": [
+    {
+      "id": "late-80-7e2eea525caab011",
+      "name": "Late Master 80",
+      "campaign_level": 80,
+      "rows": [
+        ".doo..dooo++d+o..oododo+o+d..@",
+        "o#############################",
+        "do..od.d.dododdddswd.dddrd.odo",
+        "#############################t",
+        ">+d.ddad..o..d+.o+d.dddg.dqd.o",
+        "#.d##.#.#.#.###.###.#.#####.##",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################"
+      ],
+      "limit": 87,
+      "conductive": true,
+      "rules_version": 1,
+      "recipe_version": 1,
+      "solver_version": 3,
+      "provenance": {
+        "generator": "late-selection",
+        "recipe_version": 1,
+        "solver_version": 3,
+        "rules_version": 1,
+        "width": 30,
+        "height": 30,
+        "budget": 87,
+        "level": 80,
+        "digest": "7e2eea525caab011"
+      },
+      "analysis": {
+        "minimum": 86,
+        "primary_spend": 86,
+        "proof_limit": 60000,
+        "proof_states": 55,
+        "proof_expansions": 55,
+        "proof_reinsertions": 0,
+        "proof_bound_checks": 109,
+        "proof_bound_pruned": 1,
+        "strategy_status": "complete",
+        "recovery_status": "complete",
+        "within_budget_plans": 2,
+        "optimal_plans": 1,
+        "winning_openings": 1,
+        "optimal_openings": 1
+      },
+      "primary": {
+        "slot": 0,
+        "route": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+        "spend": 86,
+        "optimal": true,
+        "paid_cuts": 54
+      },
+      "alternatives": [
+        {"route": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDLLLLLLLLLLLLLLLLLLLLLLLLLLLDLUL", "spend": 87, "optimal": false, "paid_cuts": 55}
+      ],
+      "recovery": [
+        {"decision": 53, "total_spend": 87, "route": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDLLLLLLLLLLLLLLLLLLLLLLLLLLLDURRRRRRRRRRRRRRRRRRRRRRRRRRRUULLLLLLLLLLLLLLLLLLLLLLLLLLLLLUUDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDLLLLLLLLLLLLLLLLLLLLLLLLLLLDLUL"}
+      ],
+      "openings": {"winning_openings": 1, "optimal_openings": 1},
+      "strategy": {
+        "status": "complete",
+        "counts_incomplete": false,
+        "counts_saturated": false,
+        "within_budget_plans": 2,
+        "optimal_plans": 1,
+        "winning_openings": 1,
+        "optimal_openings": 1,
+        "states": 113,
+        "routes_saved": 2
+      },
+      "status": "qualified",
+      "limits": {
+        "proof_cap": 60000,
+        "strategy_cap": 200000,
+        "recovery_cap": 200000,
+        "analysis_cap": 60000,
+        "disabled_cap": 60000
+      },
+      "chain": {
+        "present": true,
+        "featured": "w",
+        "featured_tile": "w",
+        "trigger": "s",
+        "trigger_tile": "s",
+        "cost_saved": 1,
+        "route_step": 47,
+        "linked_cost": 1,
+        "linked_hits": 2,
+        "direct_cost": 2,
+        "direct_hits": 11,
+        "cascade_depth": 1
+      },
+      "criteria": ["multiple-strategies", "proven-recovery"],
+      "digest": "7e2eea525caab011",
+      "canonical_key": "1e1e000a0a020403040302030203030a0a0304020404030303020a0a0303020a0505050505050505050505050505050505050505050505050505050505030302030a02070202020a020d0602020202030203020a020a02030a0a03020b0505050505050505050505050505050505050505050505050505050505030a020c020a080202020a0204030a04020a0a030a0a020902020a02040105050a05050505050a050a0505050a0505050a050a050a050a0505020a05050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505050505"
+    }
+  ]
+}

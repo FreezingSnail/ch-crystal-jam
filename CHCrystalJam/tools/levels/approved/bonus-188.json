@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 188",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "+++++o++o",
+    "+o>o.oo++",
+    "+sr+odg++",
+    "+o+o+@r+o",
+    "o+osoo+oo",
+    "oaoodg+oo",
+    "o+++aot++",
+    "o+d+ot.++"
+  ],
+  "minimum": 8,
+  "limit": 9,
+  "route": "RDLDLDLLLURRUDRRDDRUUULLLUUUL",
+  "alternate": "UURDDDDLUUUULLDDDDRDULUUUUL",
+  "choices": 4,
+  "plans": 75,
+  "seed": 71104,
+  "attempt": 7352
+}

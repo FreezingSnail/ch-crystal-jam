@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 238",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatw",
+  "rows": [
+    "o+o++o++o+",
+    "++got.+o+o",
+    "+++d+++o++",
+    "o+r++ao+so",
+    "++w+d@++or",
+    "oo+oogo+++",
+    "w++oa.o++o",
+    "odo>oo++++"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "URRRRDULLLLDLDDRUUUUULLDDDDDD",
+  "alternate": "DUUDDDLUUUUUULLDDDDLLDDRRRD",
+  "choices": 3,
+  "plans": 81,
+  "seed": 71106,
+  "attempt": 18603
+}

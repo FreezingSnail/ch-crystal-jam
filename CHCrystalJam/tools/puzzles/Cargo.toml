@@ -1,0 +1,14 @@
+[package]
+name = "coreward-puzzles"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "coreward_puzzles"
+path = "src/lib.rs"
+
+[[bin]]
+name = "puzzles"
+path = "src/main.rs"
+
+[dependencies]

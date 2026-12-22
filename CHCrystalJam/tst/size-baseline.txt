@@ -1,0 +1,10 @@
+# CHCrystalJam starter firmware size baseline (measured before feature work).
+# Source: make size for Spark Rev0 and Rev1.
+# Limits enforced by make size / make size-check:
+#   flash text+data <= 50944 (report only; informational platform limit)
+#   binary extent   <= 50432 (two 256-byte save pages reserved; enforced)
+#   static RAM      <= 18416 (data+bss; enforced)
+board  flash_text_data  static_ram_data_bss  bin_extent  bin_growth_available  bin_headroom_below_50432
+-----  ---------------  -------------------  ----------  --------------------  -------------------------
+rev0   11488            11760                11748       38684                 38684
+rev1   11584            11760                11844       38588                 38588

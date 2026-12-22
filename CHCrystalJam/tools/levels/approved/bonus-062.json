@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 62",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatq",
+  "rows": [
+    "+s+++++o++++",
+    "+odqdo+.+odo",
+    "+d@a++r+++o+",
+    "+o+o++++ogto",
+    "o++ao++gr+g+",
+    "+++o+o++o++o",
+    "+o+o++o+>ooo",
+    "oo+o.oo+++r+",
+    "++++ooo++qo+"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "DRURRRRRRRDDLLDD",
+  "alternate": "RUDRRRRDDRURRDDDLL",
+  "choices": 3,
+  "plans": 21,
+  "seed": 71100,
+  "attempt": 12351
+}

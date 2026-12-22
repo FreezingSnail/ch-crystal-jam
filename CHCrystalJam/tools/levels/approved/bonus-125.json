@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 125",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "o++og+o+>+",
+    "+++o+++so+",
+    "to+do+da+o",
+    "ar+@t++o+o",
+    "o.od+++++o",
+    ".+rog++++o",
+    "+++++o++o+",
+    "+++do+o+++"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "DDLULLUURRRRRRURDDLLLLDDDRUUUURRURUR",
+  "alternate": "UUURRRRDDLLLLLLDURRRDURRRUUR",
+  "choices": 4,
+  "plans": 81,
+  "seed": 71102,
+  "attempt": 7951
+}

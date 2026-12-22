@@ -1,0 +1,1673 @@
+# coreward traces v1
+# Tokens are whitespace separated; lines starting with '#' are comments.
+# LEVEL <slot> <width> <height> <energy> selects a builtin pack slot.
+# SYNTH <name> <width> <height> <energy> defines a synthetic level.
+# BOARD <cells> is the source grid row-major with '@' marking the start.
+# I <pos> <aim> <energy> <won> <msg> <msgArg> <cuts> <board> is the loaded state.
+# S <action> ... is the state after one input, same fields as I after action.
+# action: U/R/D/L direction, A strike, B undo, S restart; aim code: 0=U 1=R 2=D 3=L.
+# won: 0/1; msg: 0 none 1 bedrock 2 need-energy 3 collect-all 4 no-cuts.
+# msgArg: missing energy cost for msg 2, otherwise 0; cuts: paid cut count.
+# board: one symbol per cell row-major, start cell already '.'.
+# Each winning LEVEL route unwinds with B steps until its history is empty.
+LEVEL 0 9 8 5
+BOARD o+oooo+ooooo+oooo++dooodooodddoddd+od@dds>ddodddodddooodo+odoo++oooo+ooo
+I 37 1 5 0 0 0 0 o+oooo+ooooo+oooo++dooodooodddoddd+od.dds>ddodddodddooodo+odoo++oooo+ooo
+S R 37 1 5 0 0 0 0 o+oooo+ooooo+oooo++dooodooodddoddd+od.dds>ddodddodddooodo+odoo++oooo+ooo
+S A 38 1 4 0 0 0 1 o+oooo+ooooo+oooo++dooodooodddoddd+od..ds>ddodddodddooodo+odoo++oooo+ooo
+S R 38 1 4 0 0 0 1 o+oooo+ooooo+oooo++dooodooodddoddd+od..ds>ddodddodddooodo+odoo++oooo+ooo
+S A 39 1 3 0 0 0 2 o+oooo+ooooo+oooo++dooodooodddoddd+od...s>ddodddodddooodo+odoo++oooo+ooo
+S R 39 1 3 0 0 0 2 o+oooo+ooooo+oooo++dooodooodddoddd+od...s>ddodddodddooodo+odoo++oooo+ooo
+S A 40 1 2 0 0 0 3 o+oooo+ooooo+oooo++dooodooodddoddd+od....>ddodddodddooodo+odoo++oooo+ooo
+S R 41 1 2 1 0 0 3 o+oooo+ooooo+oooo++dooodooodddoddd+od....>ddodddodddooodo+odoo++oooo+ooo
+S B 39 1 3 0 0 0 2 o+oooo+ooooo+oooo++dooodooodddoddd+od...s>ddodddodddooodo+odoo++oooo+ooo
+S B 38 1 4 0 0 0 1 o+oooo+ooooo+oooo++dooodooodddoddd+od..ds>ddodddodddooodo+odoo++oooo+ooo
+S B 37 1 5 0 0 0 0 o+oooo+ooooo+oooo++dooodooodddoddd+od.dds>ddodddodddooodo+odoo++oooo+ooo
+LEVEL 1 9 8 3
+BOARD o+oood+ooooo+dddo++oods>ddooo+osdd+ooosssdoooodsdoo+oodd@ddooo++dddo+ooo
+I 56 1 3 0 0 0 0 o+oood+ooooo+dddo++oods>ddooo+osdd+ooosssdoooodsdoo+oodd.ddooo++dddo+ooo
+S U 56 0 3 0 0 0 0 o+oood+ooooo+dddo++oods>ddooo+osdd+ooosssdoooodsdoo+oodd.ddooo++dddo+ooo
+S A 47 0 2 0 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S U 38 0 2 0 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S R 39 1 2 0 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S R 40 1 2 0 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S U 31 0 2 0 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S U 22 0 2 0 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S R 23 1 2 1 0 0 1 o+oood+ooooo+dddo++ood.>ddooo+o.dd+ooo...dooood.doo+oodd.ddooo++dddo+ooo
+S B 56 0 3 0 0 0 0 o+oood+ooooo+dddo++oods>ddooo+osdd+ooosssdoooodsdoo+oodd.ddooo++dddo+ooo
+LEVEL 2 9 8 3
+BOARD o+ooodddoooo+dd>dd+oooorddood+orod+odddr+ooood@rdoo+ooddd+oooo++dooo+ooo
+I 46 1 3 0 0 0 0 o+ooodddoooo+dd>dd+oooorddood+orod+odddr+ooood.rdoo+ooddd+oooo++dooo+ooo
+S R 46 1 3 0 0 0 0 o+ooodddoooo+dd>dd+oooorddood+orod+odddr+ooood.rdoo+ooddd+oooo++dooo+ooo
+S A 47 1 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S R 48 1 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S U 39 0 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S R 40 1 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S U 31 0 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S R 32 1 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S U 23 0 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S R 24 1 2 0 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S U 15 0 2 1 0 0 1 o+ooodddoooo+..>dd+oo....dood.....+od.....oood....o+ood...oooo++dooo+ooo
+S B 46 1 3 0 0 0 0 o+ooodddoooo+dd>dd+oooorddood+orod+odddr+ooood.rdoo+ooddd+oooo++dooo+ooo
+LEVEL 3 9 8 4
+BOARD odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+dddo+ooodd@ddoo++oddd+ooo
+I 57 1 4 0 0 0 0 odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+dddo+ooodd.ddoo++oddd+ooo
+S U 57 0 4 0 0 0 0 odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+dddo+ooodd.ddoo++oddd+ooo
+S A 48 0 3 0 0 0 1 odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S U 48 0 3 0 0 0 1 odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S A 39 0 2 0 0 0 2 odd>dd+ooood.dooo++oo.o+ooooo+.ooo+oooo.+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S U 30 0 2 0 0 0 2 odd>dd+ooood.dooo++oo.o+ooooo+.ooo+oooo.+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S U 21 0 2 0 0 0 2 odd>dd+ooood.dooo++oo.o+ooooo+.ooo+oooo.+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S U 12 0 2 0 0 0 2 odd>dd+ooood.dooo++oo.o+ooooo+.ooo+oooo.+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S U 3 0 2 1 0 0 2 odd>dd+ooood.dooo++oo.o+ooooo+.ooo+oooo.+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S B 48 0 3 0 0 0 1 odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+d.do+ooodd.ddoo++oddd+ooo
+S B 57 0 4 0 0 0 0 odd>dd+oooodgdooo++oodo+ooooo+oooo+oooog+ooooo+dddo+ooodd.ddoo++oddd+ooo
+LEVEL 4 9 8 3
+BOARD odoooo+ooddd+oooo+d@ado+ooodddoooo+ooddo+ooooodsdoo+oodd>ddooo++dddo+ooo
+I 19 1 3 0 0 0 0 odoooo+ooddd+oooo+d.ado+ooodddoooo+ooddo+ooooodsdoo+oodd>ddooo++dddo+ooo
+S R 19 1 3 0 0 0 0 odoooo+ooddd+oooo+d.ado+ooodddoooo+ooddo+ooooodsdoo+oodd>ddooo++dddo+ooo
+S A 20 1 2 0 0 0 1 odoooo+ooddd+oooo+d..do+ooodd.oooo+ood.o+oooood.doo+oodd>ddooo++d.do+ooo
+S D 29 2 2 0 0 0 1 odoooo+ooddd+oooo+d..do+ooodd.oooo+ood.o+oooood.doo+oodd>ddooo++d.do+ooo
+S D 38 2 2 0 0 0 1 odoooo+ooddd+oooo+d..do+ooodd.oooo+ood.o+oooood.doo+oodd>ddooo++d.do+ooo
+S D 47 2 2 0 0 0 1 odoooo+ooddd+oooo+d..do+ooodd.oooo+ood.o+oooood.doo+oodd>ddooo++d.do+ooo
+S D 56 2 2 1 0 0 1 odoooo+ooddd+oooo+d..do+ooodd.oooo+ood.o+oooood.doo+oodd>ddooo++d.do+ooo
+S B 19 1 3 0 0 0 0 odoooo+ooddd+oooo+d.ado+ooodddoooo+ooddo+ooooodsdoo+oodd>ddooo++dddo+ooo
+LEVEL 5 9 8 3
+BOARD o+oooo+ooooo+ooood+oooo+oddodssgodd>ddso+ooddd@sdoo+odddd+oooo++dooo+ooo
+I 46 1 3 0 0 0 0 o+oooo+ooooo+ooood+oooo+oddodssgodd>ddso+ooddd.sdoo+odddd+oooo++dooo+ooo
+S R 46 1 3 0 0 0 0 o+oooo+ooooo+ooood+oooo+oddodssgodd>ddso+ooddd.sdoo+odddd+oooo++dooo+ooo
+S A 47 1 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S U 38 0 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S U 29 0 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S R 30 1 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S R 31 1 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S R 32 1 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S R 33 1 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S R 34 1 2 0 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S R 35 1 2 1 0 0 1 o+oooo+ooooo+ooood+oooo+oddod......>dd.o+ooddd..doo+odddd+oooo++dooo+ooo
+S B 46 1 3 0 0 0 0 o+oooo+ooooo+ooood+oooo+oddodssgodd>ddso+ooddd.sdoo+odddd+oooo++dooo+ooo
+LEVEL 6 9 8 4
+BOARD o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+oddd+oooodd@ddo++oodddooo
+I 58 1 4 0 0 0 0 o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+oddd+oooodd.ddo++oodddooo
+S U 58 0 4 0 0 0 0 o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+oddd+oooodd.ddo++oodddooo
+S A 49 0 3 0 0 0 1 o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+od.d+oooodd.ddo++oodddooo
+S U 49 0 3 0 0 0 1 o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+od.d+oooodd.ddo++oodddooo
+S A 40 0 2 0 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S U 31 0 2 0 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S R 32 1 2 0 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S U 23 0 2 0 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S U 14 0 2 0 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S U 5 0 2 0 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S R 6 1 2 1 0 0 2 o+oo..>ddooo+...d++ooo...oooo+...o+oooo...oooo+o...+oooodd.ddo++oodddooo
+S B 49 0 3 0 0 0 1 o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+od.d+oooodd.ddo++oodddooo
+S B 58 0 4 0 0 0 0 o+oodd>ddooo+ordd++oooo+doooo+oogo+ooooorooooo+oddd+oooodd.ddo++oodddooo
+LEVEL 7 9 8 5
+BOARD o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod@ssgoadoddd+oooo++dooo+roo
+I 46 1 5 0 0 0 0 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod.ssgoadoddd+oooo++dooo+roo
+S R 46 1 5 0 0 0 0 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod.ssgoadoddd+oooo++dooo+roo
+S A 47 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S R 48 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S R 49 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S R 50 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S R 51 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S R 51 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S A 52 1 3 0 0 0 2 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod.......oddd+o...++dooo...o
+S U 52 0 3 0 0 0 2 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod.......oddd+o...++dooo...o
+S A 43 0 2 0 0 0 3 o+ooodd>dooo+ood.d+oooo+o.ood+oooo.odddo+oo.od.......oddd+o...++dooo...o
+S U 34 0 2 0 0 0 3 o+ooodd>dooo+ood.d+oooo+o.ood+oooo.odddo+oo.od.......oddd+o...++dooo...o
+S U 25 0 2 0 0 0 3 o+ooodd>dooo+ood.d+oooo+o.ood+oooo.odddo+oo.od.......oddd+o...++dooo...o
+S U 16 0 2 0 0 0 3 o+ooodd>dooo+ood.d+oooo+o.ood+oooo.odddo+oo.od.......oddd+o...++dooo...o
+S U 7 0 2 1 0 0 3 o+ooodd>dooo+ood.d+oooo+o.ood+oooo.odddo+oo.od.......oddd+o...++dooo...o
+S B 52 0 3 0 0 0 2 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod.......oddd+o...++dooo...o
+S B 51 1 4 0 0 0 1 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod......doddd+o...++dooo...o
+S B 46 1 5 0 0 0 0 o+ooodd>dooo+ooddd+oooo+odood+oooo+odddo+oogod.ssgoadoddd+oooo++dooo+roo
+LEVEL 8 9 8 8
+BOARD +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od@d+++++o+go
+I 61 1 8 0 0 0 0 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od.d+++++o+go
+S R 61 1 8 0 0 0 0 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od.d+++++o+go
+S A 62 1 7 0 0 0 1 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od..+++++o+go
+S D 62 2 7 0 0 0 1 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od..+++++o+go
+S A 71 2 5 0 0 0 2 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od..+++++o+g.
+S L 71 3 5 0 0 0 2 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od..+++++o+g.
+S A 70 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S L 69 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S L 68 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S L 67 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S L 66 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S L 65 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S L 64 3 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S U 64 0 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S A 55 0 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S U 46 0 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S U 37 0 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S U 28 0 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S U 19 0 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S U 10 0 3 0 3 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S R 11 1 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S R 12 1 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S R 12 1 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S A 13 1 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S D 22 2 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S L 21 3 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S L 20 3 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S L 19 3 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S D 28 2 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S D 37 2 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S D 46 2 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S R 47 1 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S R 48 1 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S D 48 2 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S A 57 2 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S U 48 0 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S L 47 3 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S L 46 3 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S U 37 0 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S U 28 0 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S U 19 0 1 0 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S U 10 0 1 1 0 0 6 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.o.+od...........
+S B 48 2 2 0 0 0 5 +.....+ooo>....+++o........+.++.....+.oo.....+...+....o.og+od...........
+S B 12 1 3 0 0 0 4 +...o++ooo>..r++++o...s+o..+.++grooo+.oos+rr++...+o+ooo.og+od...........
+S B 64 0 4 0 0 0 3 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od...........
+S B 71 3 5 0 0 0 2 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od..+++++o+g.
+S B 62 2 7 0 0 0 1 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od..+++++o+go
+S B 61 1 8 0 0 0 0 +++oo++ooo>r+r++++ossgs+o..+o++grooo++oos+rr++d..+o+ooogog+od.d+++++o+go
+LEVEL 9 10 8 8
+BOARD +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s@d..+++++odooo
+I 66 1 8 0 0 0 0 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s.d..+++++odooo
+S R 66 1 8 0 0 0 0 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s.d..+++++odooo
+S A 67 1 7 0 0 0 1 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s....+++++odooo
+S R 68 1 7 0 0 0 1 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s....+++++odooo
+S U 58 0 7 0 0 0 1 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s....+++++odooo
+S L 58 3 7 0 0 0 1 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s....+++++odooo
+S A 57 3 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S U 47 0 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S U 37 0 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S U 27 0 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S U 17 0 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S L 16 3 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S L 16 3 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S A 15 3 5 0 0 0 3 +od......+o>+......++oo.......ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S R 16 1 5 0 0 0 3 +od......+o>+......++oo.......ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S D 26 2 5 0 0 0 3 +od......+o>+......++oo.......ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S D 26 2 5 0 0 0 3 +od......+o>+......++oo.......ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S A 36 2 3 0 0 0 4 +od......+o>+......++oo.......ooao++..+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S D 36 2 3 0 0 0 4 +od......+o>+......++oo.......ooao++..+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S A 46 2 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S L 45 3 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S L 44 3 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S L 43 3 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S L 42 3 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S D 52 2 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S L 51 3 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S D 51 2 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S A 61 2 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S U 51 0 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S U 41 0 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S U 31 0 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S R 32 1 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S U 22 0 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S U 12 0 1 0 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S L 11 3 1 1 0 0 6 +o.......+o>.......++o...........o++..++........o+...oo.o.....oo+.....+++++odooo
+S B 51 2 2 0 0 0 5 +o.......+o>.......++o...........o++..++........o+...oo.o...oaoo+.....+++++odooo
+S B 36 2 3 0 0 0 4 +od......+o>+......++oo.......ooao++..+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S B 26 2 5 0 0 0 3 +od......+o>+......++oo.......ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S B 16 3 6 0 0 0 2 +odo++...+o>++rr...++oo+s+....ooao++o.+++r++ssa.o+++oooso...oaoo+s....+++++odooo
+S B 58 3 7 0 0 0 1 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s....+++++odooo
+S B 66 1 8 0 0 0 0 +odo++++++o>++rr+r+++oo+s+o+a+ooao++o++++r++ssaoo+++ooosoa..oaoo+s.d..+++++odooo
+LEVEL 10 9 8 8
+BOARD +o+oo+o+oogoos+os+d@dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+I 19 1 8 0 0 0 0 +o+oo+o+oogoos+os+d.dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S L 19 3 8 0 0 0 0 +o+oo+o+oogoos+os+d.dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S A 18 3 7 0 0 0 1 +o+oo+o+oogoos+os+..dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S U 18 0 7 0 0 0 1 +o+oo+o+oogoos+os+..dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S A 9 0 5 0 0 0 2 +o+oo+o+o.goos+os+..dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S R 9 1 5 0 0 0 2 +o+oo+o+o.goos+os+..dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S A 10 1 4 0 0 0 3 +o+oo+o+o...........ds..so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S R 11 1 4 0 0 0 3 +o+oo+o+o...........ds..so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S R 12 1 4 0 0 0 3 +o+oo+o+o...........ds..so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S D 12 2 4 0 0 0 3 +o+oo+o+o...........ds..so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S A 21 2 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S U 12 0 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S R 13 1 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S R 14 1 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S R 15 1 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S D 15 2 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S A 24 2 2 0 0 0 5 +o+oo+o+o...........d....o+........o+++..o..oo+ao+g..oo+o++..>+o++o+o..o
+S D 33 2 2 0 0 0 5 +o+oo+o+o...........d....o+........o+++..o..oo+ao+g..oo+o++..>+o++o+o..o
+S D 42 2 2 0 0 0 5 +o+oo+o+o...........d....o+........o+++..o..oo+ao+g..oo+o++..>+o++o+o..o
+S D 51 2 2 0 0 0 5 +o+oo+o+o...........d....o+........o+++..o..oo+ao+g..oo+o++..>+o++o+o..o
+S L 51 3 2 0 0 0 5 +o+oo+o+o...........d....o+........o+++..o..oo+ao+g..oo+o++..>+o++o+o..o
+S A 50 3 1 0 0 0 6 +o.oo+o+o................o+........o++...o..oo+......oo+o++..>+o++o+o..o
+S R 51 1 1 0 0 0 6 +o.oo+o+o................o+........o++...o..oo+......oo+o++..>+o++o+o..o
+S R 52 1 1 0 0 0 6 +o.oo+o+o................o+........o++...o..oo+......oo+o++..>+o++o+o..o
+S D 61 2 1 1 0 0 6 +o.oo+o+o................o+........o++...o..oo+......oo+o++..>+o++o+o..o
+S B 51 3 2 0 0 0 5 +o+oo+o+o...........d....o+........o+++..o..oo+ao+g..oo+o++..>+o++o+o..o
+S B 15 2 3 0 0 0 4 +o+oo+o+o...........d...so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S B 12 2 4 0 0 0 3 +o+oo+o+o...........ds..so+......sgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S B 9 1 5 0 0 0 2 +o+oo+o+o.goos+os+..dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S B 18 0 7 0 0 0 1 +o+oo+o+oogoos+os+..dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+S B 19 3 8 0 0 0 0 +o+oo+o+oogoos+os+d.dsgaso++o++oasgo+++..og+oo+ao+g+goo+o++..>+o++o+o+oo
+LEVEL 11 10 8 8
+BOARD ood+o+odoooaro..a+ro+godoro+o++og@d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+I 33 1 8 0 0 0 0 ood+o+odoooaro..a+ro+godoro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S U 33 0 8 0 0 0 0 ood+o+odoooaro..a+ro+godoro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S A 23 0 7 0 0 0 1 ood+o+odoooaro..a+ro+go.oro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S R 23 1 7 0 0 0 1 ood+o+odoooaro..a+ro+go.oro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S A 24 1 5 0 0 0 2 ood+o+odoooaro..a+ro+go..ro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S R 24 1 5 0 0 0 2 ood+o+odoooaro..a+ro+go..ro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S A 25 1 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S R 26 1 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S D 36 2 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S D 46 2 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S D 56 2 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S D 66 2 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S L 66 3 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S A 65 3 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S L 64 3 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S L 63 3 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S L 62 3 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S U 52 0 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S L 51 3 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S U 51 0 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S A 41 0 2 0 0 0 5 o...o+o...o.........+................o+o....go.aoo....o+.o++.......o>o+++++o.o++
+S R 42 1 2 0 0 0 5 o...o+o...o.........+................o+o....go.aoo....o+.o++.......o>o+++++o.o++
+S R 43 1 2 0 0 0 5 o...o+o...o.........+................o+o....go.aoo....o+.o++.......o>o+++++o.o++
+S R 43 1 2 0 0 0 5 o...o+o...o.........+................o+o....go.aoo....o+.o++.......o>o+++++o.o++
+S A 44 1 1 0 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S R 45 1 1 0 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S R 46 1 1 0 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S R 47 1 1 0 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S D 57 2 1 0 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S D 67 2 1 0 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S R 68 1 1 1 0 0 6 o...o+o...o.........+................o+o........oo....o+..++........>o+++++o..++
+S B 43 1 2 0 0 0 5 o...o+o...o.........+................o+o....go.aoo....o+.o++.......o>o+++++o.o++
+S B 51 0 3 0 0 0 4 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o++.......o>o+++++o.o++
+S B 66 3 4 0 0 0 3 ood+o+odoooaro...+ro+go....+o++og....o+o+rrogo.aoo+..oo+.o+++++ggg.o>o+++++o.o++
+S B 24 1 5 0 0 0 2 ood+o+odoooaro..a+ro+go..ro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S B 23 1 7 0 0 0 1 ood+o+odoooaro..a+ro+go.oro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+S B 33 0 8 0 0 0 0 ood+o+odoooaro..a+ro+godoro+o++og.d+oo+o+rrogo+aoo+..oo++o+++++gggoo>o+++++o+o++
+LEVEL 12 9 8 8
+BOARD ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o@doarr..+a+++do+o
+I 55 1 8 0 0 0 0 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o.doarr..+a+++do+o
+S R 55 1 8 0 0 0 0 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o.doarr..+a+++do+o
+S A 56 1 7 0 0 0 1 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o..oarr..+a+++do+o
+S D 56 2 7 0 0 0 1 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o..oarr..+a+++do+o
+S A 65 2 4 0 0 0 2 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o..oarr..+a.++do+o
+S L 65 3 4 0 0 0 2 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o..oarr..+a.++do+o
+S A 64 3 3 0 0 0 3 ++oo+o+oo+......>.o.o+g++ooo.g++r+soo.so++rs++.++..+g+o..oarr..+..++do+o
+S U 55 0 3 0 0 0 3 ++oo+o+oo+......>.o.o+g++ooo.g++r+soo.so++rs++.++..+g+o..oarr..+..++do+o
+S U 46 0 3 0 0 0 3 ++oo+o+oo+......>.o.o+g++ooo.g++r+soo.so++rs++.++..+g+o..oarr..+..++do+o
+S U 37 0 3 0 0 0 3 ++oo+o+oo+......>.o.o+g++ooo.g++r+soo.so++rs++.++..+g+o..oarr..+..++do+o
+S R 37 1 3 0 0 0 3 ++oo+o+oo+......>.o.o+g++ooo.g++r+soo.so++rs++.++..+g+o..oarr..+..++do+o
+S A 38 1 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S U 29 0 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S R 30 1 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S R 31 1 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S R 32 1 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S D 41 2 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S D 50 2 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S D 50 2 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S A 59 2 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S U 50 0 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S U 41 0 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S U 32 0 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S U 23 0 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S U 14 0 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S R 15 1 1 0 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S R 16 1 1 1 0 0 5 ++oo+o+oo+......>.o.o+.....o........o..o....++.++..............+..+....o
+S B 50 2 2 0 0 0 4 ++oo+o+oo+......>.o.o+.....o........o..o....++.++.....o..oarr..+..++do+o
+S B 37 1 3 0 0 0 3 ++oo+o+oo+......>.o.o+g++ooo.g++r+soo.so++rs++.++..+g+o..oarr..+..++do+o
+S B 65 3 4 0 0 0 2 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o..oarr..+a.++do+o
+S B 56 2 7 0 0 0 1 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o..oarr..+a+++do+o
+S B 55 1 8 0 0 0 0 ++oo+o+oo+a+++o+>ooso+g++ooo+g++r+soo+so++rs++d++..+g+o.doarr..+a+++do+o
+LEVEL 13 10 8 8
+BOARD +dooo++o++ooa+oaooa+o..+grrd@doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+I 28 1 8 0 0 0 0 +dooo++o++ooa+oaooa+o..+grrd.doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S L 28 3 8 0 0 0 0 +dooo++o++ooa+oaooa+o..+grrd.doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S A 27 3 7 0 0 0 1 +dooo++o++ooa+oaooa+o..+grr..doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S L 27 3 7 0 0 0 1 +dooo++o++ooa+oaooa+o..+grr..doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S A 26 3 6 0 0 0 2 +dooo.+o++ooa+....a+.........d........oo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S U 16 0 6 0 0 0 2 +dooo.+o++ooa+....a+.........d........oo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S R 17 1 6 0 0 0 2 +dooo.+o++ooa+....a+.........d........oo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S R 17 1 6 0 0 0 2 +dooo.+o++ooa+....a+.........d........oo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S A 18 1 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S D 28 2 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 27 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 26 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 25 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 24 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 23 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 22 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S L 21 3 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S U 21 0 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S A 11 0 3 0 0 0 4 +dooo.+o++o.a+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S R 11 1 3 0 0 0 4 +dooo.+o++o.a+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S A 12 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S D 22 2 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S R 23 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S R 24 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S R 25 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S R 26 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S R 27 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S R 28 1 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S D 38 2 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S D 48 2 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S D 58 2 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S D 68 2 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S L 68 3 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S A 67 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S R 68 1 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S U 58 0 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S U 48 0 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S U 38 0 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 37 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 36 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 35 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 34 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 33 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S D 43 2 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S D 53 2 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S D 63 2 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 62 3 1 0 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S L 61 3 1 1 0 0 6 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..oo...o++.o+d++.+
+S B 68 3 2 0 0 0 5 +dooo.+o++o..+.....+.........d.........o....o+++.+.....oo+.o.>..ooss.o++.o+d++.+
+S B 11 1 3 0 0 0 4 +dooo.+o++o.a+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S B 21 0 5 0 0 0 3 +dooo.+o++ooa+.....+.........d.........o++++o+++.+orr..oo+.o+>+oooss.o+++o+d++.+
+S B 17 1 6 0 0 0 2 +dooo.+o++ooa+....a+.........d........oo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S B 27 3 7 0 0 0 1 +dooo++o++ooa+oaooa+o..+grr..doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+S B 28 3 8 0 0 0 0 +dooo++o++ooa+oaooa+o..+grrd.doos++gosoo++++o+++o+orr..oo+oo+>+ooossgo+++o+d++++
+LEVEL 14 9 8 8
+BOARD oo+o++++oogooodoo+d@dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+I 19 1 8 0 0 0 0 oo+o++++oogooodoo+d.dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S L 19 3 8 0 0 0 0 oo+o++++oogooodoo+d.dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S A 18 3 7 0 0 0 1 oo+o++++oogooodoo+..dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S U 18 0 7 0 0 0 1 oo+o++++oogooodoo+..dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S A 9 0 5 0 0 0 2 oo+o++++o.gooodoo+..dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 9 1 5 0 0 0 2 oo+o++++o.gooodoo+..dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S A 10 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 11 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 12 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 13 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 14 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 15 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S R 16 1 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S D 16 2 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S A 25 2 3 0 0 0 4 oo+o++++o...........dooo...+o+soo...+orgrssg++o..rgs+o+++rg..>+++o+d++++
+S D 34 2 3 0 0 0 4 oo+o++++o...........dooo...+o+soo...+orgrssg++o..rgs+o+++rg..>+++o+d++++
+S L 33 3 3 0 0 0 4 oo+o++++o...........dooo...+o+soo...+orgrssg++o..rgs+o+++rg..>+++o+d++++
+S D 33 2 3 0 0 0 4 oo+o++++o...........dooo...+o+soo...+orgrssg++o..rgs+o+++rg..>+++o+d++++
+S A 42 2 2 0 0 0 5 oo+o++++o...........dooo...+o+......+or.....++o......o++.....>+++....+.+
+S L 41 3 2 0 0 0 5 oo+o++++o...........dooo...+o+......+or.....++o......o++.....>+++....+.+
+S L 40 3 2 0 0 0 5 oo+o++++o...........dooo...+o+......+or.....++o......o++.....>+++....+.+
+S L 39 3 2 0 0 0 5 oo+o++++o...........dooo...+o+......+or.....++o......o++.....>+++....+.+
+S L 39 3 2 0 0 0 5 oo+o++++o...........dooo...+o+......+or.....++o......o++.....>+++....+.+
+S A 38 3 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S R 39 1 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S R 40 1 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S R 41 1 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S R 42 1 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S R 43 1 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S D 52 2 1 0 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S D 61 2 1 1 0 0 6 oo+o++++o...........dooo...+........+.......++.......o++.....>+++....+.+
+S B 39 3 2 0 0 0 5 oo+o++++o...........dooo...+o+......+or.....++o......o++.....>+++....+.+
+S B 33 2 3 0 0 0 4 oo+o++++o...........dooo...+o+soo...+orgrssg++o..rgs+o+++rg..>+++o+d++++
+S B 16 2 4 0 0 0 3 oo+o++++o...........dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S B 9 1 5 0 0 0 2 oo+o++++o.gooodoo+..dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S B 18 0 7 0 0 0 1 oo+o++++oogooodoo+..dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+S B 19 3 8 0 0 0 0 oo+o++++oogooodoo+d.dooo+r++o+soo+o++orgrssg++o..rgs+o+++rg..>+++o+d++++
+LEVEL 15 10 8 8
+BOARD +++++odoood>+oo+++odoa++++r+ooodo+..s+door+ssrod@ao+..+aosooooas+o+rroo++o+oo+o+
+I 48 1 8 0 0 0 0 +++++odoood>+oo+++odoa++++r+ooodo+..s+door+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S U 48 0 8 0 0 0 0 +++++odoood>+oo+++odoa++++r+ooodo+..s+door+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S A 38 0 7 0 0 0 1 +++++odoood>+oo+++odoa++++r+ooodo+..s+.oor+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S R 38 1 7 0 0 0 1 +++++odoood>+oo+++odoa++++r+ooodo+..s+.oor+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S A 39 1 5 0 0 0 2 +++++odoood>+oo+++odoa++++r+ooodo+..s+..or+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S D 39 2 5 0 0 0 2 +++++odoood>+oo+++odoa++++r+ooodo+..s+..or+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S A 49 2 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 48 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 47 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 46 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 45 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 44 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 43 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 42 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S U 32 0 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S L 31 3 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S U 31 0 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S A 21 0 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S R 22 1 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S R 23 1 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S R 24 1 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S R 25 1 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S R 26 1 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S R 27 1 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S D 37 2 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S D 47 2 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S D 47 2 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S A 57 2 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S L 56 3 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S L 55 3 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S L 54 3 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S L 53 3 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S D 53 2 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S A 63 2 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S U 53 0 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S U 43 0 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S L 42 3 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S U 32 0 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S U 22 0 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S L 21 3 1 0 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S U 11 0 1 1 0 0 6 +++++.doood>+oo...odo............+..............................+o....o++o+o....
+S B 53 2 2 0 0 0 5 +++++.doood>+oo...odo............+..........................ooas+o....o++o+o....
+S B 47 2 3 0 0 0 4 +++++.doood>+oo...odo............+.......................sooooas+o+rroo++o+oo+o+
+S B 31 0 4 0 0 0 3 +++++.doood>+oo...odoa+++...oo...+.......................sooooas+o+rroo++o+oo+o+
+S B 39 2 5 0 0 0 2 +++++odoood>+oo+++odoa++++r+ooodo+..s+..or+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S B 38 1 7 0 0 0 1 +++++odoood>+oo+++odoa++++r+ooodo+..s+.oor+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+S B 48 0 8 0 0 0 0 +++++odoood>+oo+++odoa++++r+ooodo+..s+door+ssrod.ao+..+aosooooas+o+rroo++o+oo+o+
+LEVEL 16 9 8 8
+BOARD +++++oo+o+og+sao>++os++++o+oa+ogdo..od+os++ood@ossgos+oaoaao..oo++o+oo+o
+I 46 1 8 0 0 0 0 +++++oo+o+og+sao>++os++++o+oa+ogdo..od+os++ood.ossgos+oaoaao..oo++o+oo+o
+S U 46 0 8 0 0 0 0 +++++oo+o+og+sao>++os++++o+oa+ogdo..od+os++ood.ossgos+oaoaao..oo++o+oo+o
+S A 37 0 7 0 0 0 1 +++++oo+o+og+sao>++os++++o+oa+ogdo..o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S U 37 0 7 0 0 0 1 +++++oo+o+og+sao>++os++++o+oa+ogdo..o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S A 28 0 6 0 0 0 2 +++++oo+o+og+sao>++os++++o+o........o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S R 29 1 6 0 0 0 2 +++++oo+o+og+sao>++os++++o+o........o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S R 30 1 6 0 0 0 2 +++++oo+o+og+sao>++os++++o+o........o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S R 31 1 6 0 0 0 2 +++++oo+o+og+sao>++os++++o+o........o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S D 31 2 6 0 0 0 2 +++++oo+o+og+sao>++os++++o+o........o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S A 40 2 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S U 31 0 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S L 30 3 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S L 29 3 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S L 28 3 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S U 19 0 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S R 19 1 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S A 20 1 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S U 11 0 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S R 12 1 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S R 13 1 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S R 14 1 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S R 14 1 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S A 15 1 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S L 14 3 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S D 23 2 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S D 32 2 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S D 41 2 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S D 50 2 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S D 59 2 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S R 60 1 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S R 61 1 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S U 61 0 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S A 52 0 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S D 61 2 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S L 60 3 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S L 59 3 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S U 50 0 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S U 41 0 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S U 32 0 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S U 23 0 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S U 14 0 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S R 15 1 1 0 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S R 16 1 1 1 0 0 6 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...o.+o.......oo++o+.o+o
+S B 61 0 2 0 0 0 5 +.+++oo+o+......>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S B 14 1 4 0 0 0 4 +.+++oo+o+.....o>++..++.+o+o........o.+o..+ood.o...os+o.......oo++o+.o+o
+S B 19 1 5 0 0 0 3 +.+++oo+o+.g+sao>++.s++++o+o........o.+o.++ood.o...os+o.......oo++o+.o+o
+S B 31 2 6 0 0 0 2 +++++oo+o+og+sao>++os++++o+o........o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S B 37 0 7 0 0 0 1 +++++oo+o+og+sao>++os++++o+oa+ogdo..o.+os++ood.ossgos+oaoaao..oo++o+oo+o
+S B 46 0 8 0 0 0 0 +++++oo+o+og+sao>++os++++o+oa+ogdo..od+os++ood.ossgos+oaoaao..oo++o+oo+o
+LEVEL 17 10 8 8
+BOARD doo+++o+++d@dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+I 11 1 8 0 0 0 0 doo+++o+++d.dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S L 11 3 8 0 0 0 0 doo+++o+++d.dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S A 10 3 7 0 0 0 1 doo+++o+++..dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S D 10 2 7 0 0 0 1 doo+++o+++..dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S A 20 2 5 0 0 0 2 doo+++o+++..dorr+..+.a+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S R 20 1 5 0 0 0 2 doo+++o+++..dorr+..+.a+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S A 21 1 4 0 0 0 3 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o.g+++..ad..+o+g+o>+oo+o+o++oo
+S D 31 2 4 0 0 0 3 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o.g+++..ad..+o+g+o>+oo+o+o++oo
+S D 41 2 4 0 0 0 3 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o.g+++..ad..+o+g+o>+oo+o+o++oo
+S D 51 2 4 0 0 0 3 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o.g+++..ad..+o+g+o>+oo+o+o++oo
+S R 51 1 4 0 0 0 3 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o.g+++..ad..+o+g+o>+oo+o+o++oo
+S A 52 1 3 0 0 0 4 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o........d..+o+g+o>+oo+o+o++.o
+S R 53 1 3 0 0 0 4 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o........d..+o+g+o>+oo+o+o++.o
+S U 53 0 3 0 0 0 4 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o........d..+o+g+o>+oo+o+o++.o
+S A 43 0 2 0 0 0 5 doo....+++..d.........+.......o.........+....a...+o........d..+o+g+o>+oo+o+o++.o
+S R 44 1 2 0 0 0 5 doo....+++..d.........+.......o.........+....a...+o........d..+o+g+o>+oo+o+o++.o
+S R 44 1 2 0 0 0 5 doo....+++..d.........+.......o.........+....a...+o........d..+o+g+o>+oo+o+o++.o
+S A 45 1 1 0 0 0 6 doo....+++..d.........+.......o.........+........+o........d..+o+.+o>+oo+o+.++.o
+S R 46 1 1 0 0 0 6 doo....+++..d.........+.......o.........+........+o........d..+o+.+o>+oo+o+.++.o
+S R 47 1 1 0 0 0 6 doo....+++..d.........+.......o.........+........+o........d..+o+.+o>+oo+o+.++.o
+S R 48 1 1 0 0 0 6 doo....+++..d.........+.......o.........+........+o........d..+o+.+o>+oo+o+.++.o
+S D 58 2 1 0 0 0 6 doo....+++..d.........+.......o.........+........+o........d..+o+.+o>+oo+o+.++.o
+S D 68 2 1 1 0 0 6 doo....+++..d.........+.......o.........+........+o........d..+o+.+o>+oo+o+.++.o
+S B 44 1 2 0 0 0 5 doo....+++..d.........+.......o.........+....a...+o........d..+o+g+o>+oo+o+o++.o
+S B 53 0 3 0 0 0 4 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o........d..+o+g+o>+oo+o+o++.o
+S B 51 1 4 0 0 0 3 doo+++o+++..dorr+..+..+o++ror+o.+o+++rd++.orgag+o+o.g+++..ad..+o+g+o>+oo+o+o++oo
+S B 20 1 5 0 0 0 2 doo+++o+++..dorr+..+.a+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S B 10 2 7 0 0 0 1 doo+++o+++..dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+S B 11 3 8 0 0 0 0 doo+++o+++d.dorr+..+oa+o++ror+o++o+++rd+++orgag+o+oog+++..adoa+o+g+o>+oo+o+o++oo
+LEVEL 18 9 8 8
+BOARD +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo@do++o++od+
+I 61 1 8 0 0 0 0 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo.do++o++od+
+S R 61 1 8 0 0 0 0 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo.do++o++od+
+S A 62 1 7 0 0 0 1 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo..o++o++od+
+S U 62 0 7 0 0 0 1 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo..o++o++od+
+S A 53 0 6 0 0 0 2 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sa.o+odroo..o++o++od+
+S L 53 3 6 0 0 0 2 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sa.o+odroo..o++o++od+
+S A 52 3 5 0 0 0 3 +oodo+o+++>gooo+..+o..o+o..+++oa+g.o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S U 43 0 5 0 0 0 3 +oodo+o+++>gooo+..+o..o+o..+++oa+g.o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S U 34 0 5 0 0 0 3 +oodo+o+++>gooo+..+o..o+o..+++oa+g.o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S L 34 3 5 0 0 0 3 +oodo+o+++>gooo+..+o..o+o..+++oa+g.o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S A 33 3 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S L 32 3 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S L 31 3 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S U 22 0 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S L 21 3 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S L 20 3 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S U 20 0 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S A 11 0 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S D 20 2 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S R 21 1 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S R 22 1 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S D 31 2 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S D 31 2 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S A 40 2 2 0 0 0 6 +o.d.+o+++>.o.o+..+o...+o..........o......+.d......s..o+o...o..o++...od+
+S R 41 1 2 0 0 0 6 +o.d.+o+++>.o.o+..+o...+o..........o......+.d......s..o+o...o..o++...od+
+S D 50 2 2 0 0 0 6 +o.d.+o+++>.o.o+..+o...+o..........o......+.d......s..o+o...o..o++...od+
+S R 50 1 2 0 0 0 6 +o.d.+o+++>.o.o+..+o...+o..........o......+.d......s..o+o...o..o++...od+
+S A 51 1 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S L 50 3 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S U 41 0 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S U 32 0 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S L 31 3 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S U 22 0 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S L 21 3 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S L 20 3 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S U 11 0 1 0 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S L 10 3 1 1 0 0 7 +o.d.+o+++>.o.o+..+o...+o..........o......+.d.........o+o...o..o++...od+
+S B 50 1 2 0 0 0 6 +o.d.+o+++>.o.o+..+o...+o..........o......+.d......s..o+o...o..o++...od+
+S B 31 2 3 0 0 0 5 +o.d.+o+++>.o.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S B 20 0 4 0 0 0 4 +ood.+o+++>go.o+..+o...+o..+++o....o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S B 34 3 5 0 0 0 3 +oodo+o+++>gooo+..+o..o+o..+++oa+g.o+rrssg+.do+s+r+s..o+odroo..o++o++od+
+S B 53 3 6 0 0 0 2 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sa.o+odroo..o++o++od+
+S B 62 0 7 0 0 0 1 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo..o++o++od+
+S B 61 1 8 0 0 0 0 +oodo+o+++>gooo+..+o..o+oa++++oa+g+o+rrssg+odo+s+r+sado+odroo.do++o++od+
+LEVEL 19 10 8 8
+BOARD oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od@do+ogo+o+aodo++o+
+I 62 1 8 0 0 0 0 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od.do+ogo+o+aodo++o+
+S R 62 1 8 0 0 0 0 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od.do+ogo+o+aodo++o+
+S A 63 1 7 0 0 0 1 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od..o+ogo+o+aodo++o+
+S D 63 2 7 0 0 0 1 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od..o+ogo+o+aodo++o+
+S A 73 2 5 0 0 0 2 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od..o+ogo+o+a.do++o+
+S L 73 3 5 0 0 0 2 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od..o+ogo+o+a.do++o+
+S A 72 3 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S U 62 0 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S U 52 0 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S U 42 0 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S R 43 1 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S R 44 1 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S R 45 1 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S R 46 1 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S D 56 2 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S D 56 2 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S A 66 2 2 0 0 0 4 oooo++o++d+o......>........o.........o+o.............d...+++od..o+.go+o+..do++o+
+S R 66 1 2 0 0 0 4 oooo++o++d+o......>........o.........o+o.............d...+++od..o+.go+o+..do++o+
+S A 67 1 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S L 66 3 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S U 56 0 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S U 46 0 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S U 36 0 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S U 26 0 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S U 16 0 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S R 17 1 1 0 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S R 18 1 1 1 0 0 5 oooo++o++d+o......>........o.........o+o.............d...+++od..o+....o+..do++o+
+S B 66 1 2 0 0 0 4 oooo++o++d+o......>........o.........o+o.............d...+++od..o+.go+o+..do++o+
+S B 56 2 4 0 0 0 3 oooo++o++d+o......>........o.........o+o.............d...+++od..o+ogo+o+..do++o+
+S B 73 3 5 0 0 0 2 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od..o+ogo+o+a.do++o+
+S B 63 2 7 0 0 0 1 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od..o+ogo+o+aodo++o+
+S B 62 1 8 0 0 0 0 oooo++o++d+oa++++o>o++go..so..orro++so+o+r+aorgsoo++od+s++++od.do+ogo+o+aodo++o+
+LEVEL 20 9 8 8
+BOARD ooo+++oo+os+..o+>oo++oooor+oooo+o+ood@gs..sso+dg+or+so+rrrogogo+++oooo++
+I 37 1 8 0 0 0 0 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso+dg+or+so+rrrogogo+++oooo++
+S D 37 2 8 0 0 0 0 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso+dg+or+so+rrrogogo+++oooo++
+S A 46 2 7 0 0 0 1 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso+.g+or+so+rrrogogo+++oooo++
+S D 46 2 7 0 0 0 1 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso+.g+or+so+rrrogogo+++oooo++
+S A 55 2 6 0 0 0 2 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso.....r+so.....gogo.....oo++
+S U 46 0 6 0 0 0 2 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso.....r+so.....gogo.....oo++
+S R 47 1 6 0 0 0 2 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso.....r+so.....gogo.....oo++
+S R 48 1 6 0 0 0 2 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso.....r+so.....gogo.....oo++
+S U 48 0 6 0 0 0 2 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso.....r+so.....gogo.....oo++
+S A 39 0 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S L 38 3 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S U 29 0 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S U 20 0 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S U 11 0 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S L 11 3 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S A 10 3 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S R 11 1 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S D 20 2 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S D 29 2 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S D 38 2 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S R 39 1 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S R 40 1 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S D 49 2 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S D 58 2 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S D 67 2 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S R 67 1 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S A 68 1 2 0 0 0 5 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo......o++
+S U 68 0 2 0 0 0 5 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo......o++
+S A 59 0 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S U 50 0 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S U 41 0 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S U 32 0 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S U 23 0 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S U 14 0 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S R 15 1 1 0 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S R 16 1 1 1 0 0 6 oo.++.o.+o......>.o+.oo....oo.o+....d.......o........o........o......o++
+S B 68 0 2 0 0 0 5 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo......o++
+S B 67 1 4 0 0 0 4 oo.+++oo+o....o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S B 11 3 5 0 0 0 3 oo.+++oo+os...o+>oo+.oooor+oo.o+o+ood.....sso.....r+so.....gogo.....oo++
+S B 48 0 6 0 0 0 2 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso.....r+so.....gogo.....oo++
+S B 46 2 7 0 0 0 1 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso+.g+or+so+rrrogogo+++oooo++
+S B 37 2 8 0 0 0 0 ooo+++oo+os+..o+>oo++oooor+oooo+o+ood.gs..sso+dg+or+so+rrrogogo+++oooo++
+LEVEL 21 10 8 8
+BOARD oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo@d+oo+o++oaoo++o+ao+o+o+++++o
+I 51 1 8 0 0 0 0 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo.d+oo+o++oaoo++o+ao+o+o+++++o
+S R 51 1 8 0 0 0 0 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo.d+oo+o++oaoo++o+ao+o+o+++++o
+S A 52 1 7 0 0 0 1 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo..+oo+o++oaoo++o+ao+o+o+++++o
+S D 52 2 7 0 0 0 1 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo..+oo+o++oaoo++o+ao+o+o+++++o
+S A 62 2 5 0 0 0 2 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo..+oo+o++oa.o++o+ao+o+o+++++o
+S L 62 3 5 0 0 0 2 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo..+oo+o++oa.o++o+ao+o+o+++++o
+S A 61 3 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S U 51 0 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S U 41 0 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S U 31 0 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S U 21 0 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S U 11 0 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S R 11 1 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S A 12 1 3 0 0 0 4 o.+o+++do+o....a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S R 13 1 3 0 0 0 4 o.+o+++do+o....a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S D 23 2 3 0 0 0 4 o.+o+++do+o....a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S D 23 2 3 0 0 0 4 o.+o+++do+o....a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S A 33 2 2 0 0 0 5 o.+o++...+........>od........od........++.....ssaoo.....+o++o..o++o+ao+o+o+++++o
+S R 34 1 2 0 0 0 5 o.+o++...+........>od........od........++.....ssaoo.....+o++o..o++o+ao+o+o+++++o
+S R 35 1 2 0 0 0 5 o.+o++...+........>od........od........++.....ssaoo.....+o++o..o++o+ao+o+o+++++o
+S D 45 2 2 0 0 0 5 o.+o++...+........>od........od........++.....ssaoo.....+o++o..o++o+ao+o+o+++++o
+S R 45 1 2 0 0 0 5 o.+o++...+........>od........od........++.....ssaoo.....+o++o..o++o+ao+o+o+++++o
+S A 46 1 1 0 0 0 6 o.+o++...+........>od........od........++........oo.....+o.+.........o+o+o+++++o
+S U 36 0 1 0 0 0 6 o.+o++...+........>od........od........++........oo.....+o.+.........o+o+o+++++o
+S U 26 0 1 0 0 0 6 o.+o++...+........>od........od........++........oo.....+o.+.........o+o+o+++++o
+S U 16 0 1 0 0 0 6 o.+o++...+........>od........od........++........oo.....+o.+.........o+o+o+++++o
+S R 17 1 1 0 0 0 6 o.+o++...+........>od........od........++........oo.....+o.+.........o+o+o+++++o
+S R 18 1 1 1 0 0 6 o.+o++...+........>od........od........++........oo.....+o.+.........o+o+o+++++o
+S B 45 1 2 0 0 0 5 o.+o++...+........>od........od........++.....ssaoo.....+o++o..o++o+ao+o+o+++++o
+S B 23 2 3 0 0 0 4 o.+o+++do+o....a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S B 11 1 4 0 0 0 3 o.+o+++do+o.s..a+r>od.+..srrdod.+rr++++++.++r+ssaoo..+oo+o++o..o++o+ao+o+o+++++o
+S B 62 3 5 0 0 0 2 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo..+oo+o++oa.o++o+ao+o+o+++++o
+S B 52 2 7 0 0 0 1 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo..+oo+o++oaoo++o+ao+o+o+++++o
+S B 51 1 8 0 0 0 0 oo+o+++do+oos..a+r>odo+..srrdod++rr++++++d++r+ssaoo.d+oo+o++oaoo++o+ao+o+o+++++o
+LEVEL 22 9 8 8
+BOARD oo+o+ooo+oo+oogod++ogo+ad@oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+I 25 1 8 0 0 0 0 oo+o+ooo+oo+oogod++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S U 25 0 8 0 0 0 0 oo+o+ooo+oo+oogod++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S A 16 0 7 0 0 0 1 oo+o+ooo+oo+oogo.++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S L 16 3 7 0 0 0 1 oo+o+ooo+oo+oogo.++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S A 15 3 5 0 0 0 2 oo+o+ooo+oo+oog..++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S L 15 3 5 0 0 0 2 oo+o+ooo+oo+oog..++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S A 14 3 4 0 0 0 3 oo+o+ooo+........++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S D 14 2 4 0 0 0 3 oo+o+ooo+........++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S A 23 2 3 0 0 0 4 oo+o+ooo+........+......d.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S L 22 3 3 0 0 0 4 oo+o+ooo+........+......d.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S L 21 3 3 0 0 0 4 oo+o+ooo+........+......d.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S D 21 2 3 0 0 0 4 oo+o+ooo+........+......d.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S A 30 2 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S R 31 1 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S R 32 1 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S D 41 2 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S R 42 1 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S R 42 1 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S A 43 1 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S D 52 2 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S D 61 2 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S L 60 3 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S L 59 3 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S L 58 3 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S L 57 3 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S L 56 3 1 0 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S L 55 3 1 1 0 0 6 oo+o+ooo+........+......d.oo+o...o.oo.......o......+.o.>......+++ooo.o.+
+S B 42 1 2 0 0 0 5 oo+o+ooo+........+......d.oo+o...oaoo......so......++oo>oog.as+++ooo.o++
+S B 21 2 3 0 0 0 4 oo+o+ooo+........+......d.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S B 14 2 4 0 0 0 3 oo+o+ooo+........++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S B 15 3 5 0 0 0 2 oo+o+ooo+oo+oog..++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S B 16 3 7 0 0 0 1 oo+o+ooo+oo+oogo.++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+S B 25 0 8 0 0 0 0 oo+o+ooo+oo+oogod++ogo+ad.oo+ossgoaoo..sg..so+o++ao++oo>oogoas+++ooo+o++
+LEVEL 23 10 8 8
+BOARD oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++ddrro+..+o@d+oagoo++a+++++++
+I 62 1 8 0 0 0 0 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++ddrro+..+o.d+oagoo++a+++++++
+S U 62 0 8 0 0 0 0 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++ddrro+..+o.d+oagoo++a+++++++
+S A 52 0 7 0 0 0 1 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++.drro+..+o.d+oagoo++a+++++++
+S R 52 1 7 0 0 0 1 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++.drro+..+o.d+oagoo++a+++++++
+S A 53 1 6 0 0 0 2 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++..rro+..+o.d+oagoo++a+++++++
+S R 53 1 6 0 0 0 2 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++..rro+..+o.d+oagoo++a+++++++
+S A 54 1 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S U 44 0 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S R 45 1 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S R 46 1 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S R 47 1 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S U 47 0 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S A 37 0 4 0 0 0 4 oooo+++o++++++gggr>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S U 27 0 4 0 0 0 4 oooo+++o++++++gggr>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S R 28 1 4 0 0 0 4 oooo+++o++++++gggr>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S U 18 0 4 0 3 0 4 oooo+++o++++++gggr>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S L 18 3 4 0 0 0 4 oooo+++o++++++gggr>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S A 17 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S D 27 2 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S D 37 2 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S D 47 2 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S D 57 2 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S D 67 2 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S L 66 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S L 65 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S L 64 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S L 63 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S D 73 2 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S L 73 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S A 72 3 2 0 0 0 6 oo.o++...+........>oo+.o++...o++.ooo...ooa.......o++........+o......oo++..++..++
+S U 62 0 2 0 0 0 6 oo.o++...+........>oo+.o++...o++.ooo...ooa.......o++........+o......oo++..++..++
+S U 52 0 2 0 0 0 6 oo.o++...+........>oo+.o++...o++.ooo...ooa.......o++........+o......oo++..++..++
+S U 42 0 2 0 0 0 6 oo.o++...+........>oo+.o++...o++.ooo...ooa.......o++........+o......oo++..++..++
+S L 42 3 2 0 0 0 6 oo.o++...+........>oo+.o++...o++.ooo...ooa.......o++........+o......oo++..++..++
+S A 41 3 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S U 31 0 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S U 21 0 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S U 11 0 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 12 1 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 13 1 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 14 1 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 15 1 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 16 1 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 17 1 1 0 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S R 18 1 1 1 0 0 7 o..o++...+........>oo..o++...o+..ooo...oo........o++........+o......oo++..++..++
+S B 42 3 2 0 0 0 6 oo.o++...+........>oo+.o++...o++.ooo...ooa.......o++........+o......oo++..++..++
+S B 73 3 3 0 0 0 5 oooo++...+........>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S B 18 3 4 0 0 0 4 oooo+++o++++++gggr>oo++o++...o+++ooo...ooao......o++........+o......oo++a.++..++
+S B 47 0 5 0 0 0 3 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooao.....+o++........+o......oo++a.++..++
+S B 53 1 6 0 0 0 2 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++..rro+..+o.d+oagoo++a+++++++
+S B 52 1 7 0 0 0 1 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++.drro+..+o.d+oagoo++a+++++++
+S B 62 0 8 0 0 0 0 oooo+++o++++++gggr>oo++o++..+o+++oooor+ooaoag+oa+o++ddrro+..+o.d+oagoo++a+++++++
+LEVEL 24 9 8 8
+BOARD +++oooo++o+rrssg+o++do....o+a@dso+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+I 29 1 8 0 0 0 0 +++oooo++o+rrssg+o++do....o+a.dso+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+S R 29 1 8 0 0 0 0 +++oooo++o+rrssg+o++do....o+a.dso+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+S A 30 1 7 0 0 0 1 +++oooo++o+rrssg+o++do....o+a..so+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+S D 30 2 7 0 0 0 1 +++oooo++o+rrssg+o++do....o+a..so+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+S A 39 2 6 0 0 0 2 +++oooo++o+rrssg+o++do....o+a..so+g+....or+o++++oao++dosog+ro>d+oo+ooooo
+S L 38 3 6 0 0 0 2 +++oooo++o+rrssg+o++do....o+a..so+g+....or+o++++oao++dosog+ro>d+oo+ooooo
+S L 37 3 6 0 0 0 2 +++oooo++o+rrssg+o++do....o+a..so+g+....or+o++++oao++dosog+ro>d+oo+ooooo
+S U 37 0 6 0 0 0 2 +++oooo++o+rrssg+o++do....o+a..so+g+....or+o++++oao++dosog+ro>d+oo+ooooo
+S A 28 0 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S R 29 1 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S R 30 1 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S R 31 1 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S U 22 0 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S U 22 0 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S A 13 0 4 0 0 0 4 +....o.++o......+o+.......o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S R 14 1 4 0 0 0 4 +....o.++o......+o+.......o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S D 23 2 4 0 0 0 4 +....o.++o......+o+.......o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S D 32 2 4 0 0 0 4 +....o.++o......+o+.......o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S D 32 2 4 0 0 0 4 +....o.++o......+o+.......o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S A 41 2 3 0 0 0 5 +....o.++o......+o+.......o+...............o+.......+dosog+ro>d+oo+ooooo
+S D 50 2 3 0 0 0 5 +....o.++o......+o+.......o+...............o+.......+dosog+ro>d+oo+ooooo
+S D 50 2 3 0 0 0 5 +....o.++o......+o+.......o+...............o+.......+dosog+ro>d+oo+ooooo
+S A 59 2 2 0 0 0 6 +....o.++o......+o+.......o+...............o+.......+dosog...>d+oo+...oo
+S L 58 3 2 0 0 0 6 +....o.++o......+o+.......o+...............o+.......+dosog...>d+oo+...oo
+S L 58 3 2 0 0 0 6 +....o.++o......+o+.......o+...............o+.......+dosog...>d+oo+...oo
+S A 57 3 1 0 0 0 7 +....o.++o......+o+.......o+...............o+.......+d.......>d+oo+...oo
+S R 58 1 1 0 0 0 7 +....o.++o......+o+.......o+...............o+.......+d.......>d+oo+...oo
+S R 59 1 1 0 0 0 7 +....o.++o......+o+.......o+...............o+.......+d.......>d+oo+...oo
+S R 60 1 1 0 0 0 7 +....o.++o......+o+.......o+...............o+.......+d.......>d+oo+...oo
+S R 61 1 1 1 0 0 7 +....o.++o......+o+.......o+...............o+.......+d.......>d+oo+...oo
+S B 58 3 2 0 0 0 6 +....o.++o......+o+.......o+...............o+.......+dosog...>d+oo+...oo
+S B 50 2 3 0 0 0 5 +....o.++o......+o+.......o+...............o+.......+dosog+ro>d+oo+ooooo
+S B 32 2 4 0 0 0 4 +....o.++o......+o+.......o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S B 22 0 5 0 0 0 3 +++oooo++o+rrssg+o++do....o+............or+o++++oao++dosog+ro>d+oo+ooooo
+S B 37 0 6 0 0 0 2 +++oooo++o+rrssg+o++do....o+a..so+g+....or+o++++oao++dosog+ro>d+oo+ooooo
+S B 30 2 7 0 0 0 1 +++oooo++o+rrssg+o++do....o+a..so+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+S B 29 1 8 0 0 0 0 +++oooo++o+rrssg+o++do....o+a.dso+g+++oaor+o++++oao++dosog+ro>d+oo+ooooo
+LEVEL 25 10 8 8
+BOARD o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+rd@o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+I 45 1 8 0 0 0 0 o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+rd.o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+S L 45 3 8 0 0 0 0 o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+rd.o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+S A 44 3 7 0 0 0 1 o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+r..o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+S L 44 3 7 0 0 0 1 o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+r..o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+S A 43 3 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S U 33 0 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S U 23 0 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S R 24 1 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S R 25 1 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S R 26 1 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S R 26 1 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S A 27 1 4 0 0 0 3 o++oo.o+doo>+....+..+++.....oo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S D 27 2 4 0 0 0 3 o++oo.o+doo>+....+..+++.....oo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S A 37 2 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S L 36 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S L 35 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S D 45 2 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S L 44 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S L 43 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S L 42 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S L 42 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S A 41 3 2 0 0 0 5 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S R 42 1 2 0 0 0 5 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S D 52 2 2 0 0 0 5 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S D 52 2 2 0 0 0 5 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S A 62 2 1 0 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S U 52 0 1 0 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S U 42 0 1 0 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S U 32 0 1 0 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S L 31 3 1 0 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S U 21 0 1 0 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S U 11 0 1 1 0 0 6 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo.....d+.ooo...++...o+...++o..o
+S B 52 2 2 0 0 0 5 o.+oo.o+doo>+....+..+.+.....oo+.......+oo.....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S B 42 3 3 0 0 0 4 o++oo.o+doo>+....+..+++.....oo++......+ooa....o.oo+a...d+.ooo+r+++...o++o+++o..o
+S B 27 2 4 0 0 0 3 o++oo.o+doo>+....+..+++.....oo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S B 26 1 6 0 0 0 2 o++oo.o+doo>+....+..+++....ooo++.....g+ooa....o+oo+a...d+gooo+r+++ssgo++o+++oo+o
+S B 44 3 7 0 0 0 1 o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+r..o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+S B 45 3 8 0 0 0 0 o++oooo+doo>+++d++..++++rroooo++..sa+g+ooa+rd.o+oo+ao+sd+gooo+r+++ssgo++o+++oo+o
+LEVEL 26 10 8 9
+BOARD +o+++oo+ooo>..oogo++++oa+a++o+++o++++ao++do+..ooo++++aog@dg+ogag+odooo+++++o+d++
+I 56 1 9 0 0 0 0 +o+++oo+ooo>..oogo++++oa+a++o+++o++++ao++do+..ooo++++aog.dg+ogag+odooo+++++o+d++
+S L 56 3 9 0 0 0 0 +o+++oo+ooo>..oogo++++oa+a++o+++o++++ao++do+..ooo++++aog.dg+ogag+odooo+++++o+d++
+S A 55 3 8 0 0 0 1 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo++++....dg+ogag+.dooo+++++.+d++
+S L 54 3 8 0 0 0 1 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo++++....dg+ogag+.dooo+++++.+d++
+S L 53 3 8 0 0 0 1 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo++++....dg+ogag+.dooo+++++.+d++
+S L 53 3 8 0 0 0 1 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo++++....dg+ogag+.dooo+++++.+d++
+S A 52 3 5 0 0 0 2 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+ogag+.dooo+++++.+d++
+S D 52 2 5 0 0 0 2 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+ogag+.dooo+++++.+d++
+S A 62 2 4 0 0 0 3 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+...g+.dooo+++++.+d++
+S R 62 1 4 0 0 0 3 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+...g+.dooo+++++.+d++
+S A 63 1 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S R 64 1 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S R 65 1 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S R 66 1 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S R 67 1 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S R 68 1 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S U 68 0 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S A 58 0 2 0 0 0 5 +o+++oo+.oo>..oogo.+++o...++.+++o.+.+a.++do...oo.+++.....d.+..........+++++.+d++
+S U 48 0 2 0 0 0 5 +o+++oo+.oo>..oogo.+++o...++.+++o.+.+a.++do...oo.+++.....d.+..........+++++.+d++
+S U 38 0 2 0 0 0 5 +o+++oo+.oo>..oogo.+++o...++.+++o.+.+a.++do...oo.+++.....d.+..........+++++.+d++
+S L 38 3 2 0 0 0 5 +o+++oo+.oo>..oogo.+++o...++.+++o.+.+a.++do...oo.+++.....d.+..........+++++.+d++
+S A 37 3 1 0 0 0 6 +o+++oo..oo>..oog..+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S U 27 0 1 0 0 0 6 +o+++oo..oo>..oog..+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S U 17 0 1 0 0 0 6 +o+++oo..oo>..oog..+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S L 17 3 1 0 0 0 6 +o+++oo..oo>..oog..+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S A 16 3 0 0 0 0 7 +o+++oo..o.>.......+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S L 15 3 0 0 0 0 7 +o+++oo..o.>.......+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S L 14 3 0 0 0 0 7 +o+++oo..o.>.......+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S L 13 3 0 0 0 0 7 +o+++oo..o.>.......+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S L 12 3 0 0 0 0 7 +o+++oo..o.>.......+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S L 11 3 0 1 0 0 7 +o+++oo..o.>.......+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S B 17 3 1 0 0 0 6 +o+++oo..oo>..oog..+++o...+..+++o.+.+..++do...oo.+++.....d.+..........+++++.+d++
+S B 38 3 2 0 0 0 5 +o+++oo+.oo>..oogo.+++o...++.+++o.+.+a.++do...oo.+++.....d.+..........+++++.+d++
+S B 68 0 3 0 0 0 4 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+..........+++++.+d++
+S B 62 1 4 0 0 0 3 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+...g+.dooo+++++.+d++
+S B 52 2 5 0 0 0 2 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo+++.....dg+ogag+.dooo+++++.+d++
+S B 53 3 8 0 0 0 1 +o+++oo+ooo>..oogo++++o...++o+++o.+.+ao++do...ooo++++....dg+ogag+.dooo+++++.+d++
+S B 56 3 9 0 0 0 0 +o+++oo+ooo>..oogo++++oa+a++o+++o++++ao++do+..ooo++++aog.dg+ogag+odooo+++++o+d++
+LEVEL 27 9 8 9
+BOARD ++++o+++++>++++ro++g+r++..++++g+od++++ssod@oo+++s+o+s+o+rg..oooo+++++o+o
+I 42 1 9 0 0 0 0 ++++o+++++>++++ro++g+r++..++++g+od++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S U 42 0 9 0 0 0 0 ++++o+++++>++++ro++g+r++..++++g+od++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S A 33 0 8 0 0 0 1 ++++o+++++>++++ro++g+r++..++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S U 24 0 8 0 0 0 1 ++++o+++++>++++ro++g+r++..++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S U 24 0 8 0 0 0 1 ++++o+++++>++++ro++g+r++..++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S A 15 0 7 0 0 0 2 ++++o...++>+++...++g+r+...++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S D 24 2 7 0 0 0 2 ++++o...++>+++...++g+r+...++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S L 23 3 7 0 0 0 2 ++++o...++>+++...++g+r+...++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S L 23 3 7 0 0 0 2 ++++o...++>+++...++g+r+...++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S A 22 3 4 0 0 0 3 ++++o...++>+++...++g+r....++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S L 22 3 4 0 0 0 3 ++++o...++>+++...++g+r....++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S A 21 3 3 0 0 0 4 ++++o...++>......++g......+.....o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S U 12 0 3 0 0 0 4 ++++o...++>......++g......+.....o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S L 11 3 3 0 0 0 4 ++++o...++>......++g......+.....o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S L 10 3 3 0 3 0 4 ++++o...++>......++g......+.....o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S D 10 2 3 0 0 0 4 ++++o...++>......++g......+.....o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S A 19 2 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S D 28 2 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S D 37 2 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S D 46 2 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S D 55 2 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S R 55 1 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S A 56 1 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S R 57 1 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S R 58 1 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S R 59 1 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S R 60 1 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S R 61 1 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S U 61 0 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S A 52 0 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S D 61 2 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S L 60 3 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S L 59 3 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S L 58 3 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S L 57 3 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S U 48 0 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S U 39 0 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S U 30 0 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S U 21 0 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S U 12 0 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S L 11 3 0 0 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S L 10 3 0 1 0 0 7 ++++o...++>......++.......+.....o.+++...od.oo+...+o+.+o........o...++o+o
+S B 61 0 1 0 0 0 6 ++++o...++>......++.......+.....o.+++...od.oo+...+o+s+o........o...++o+o
+S B 55 1 2 0 0 0 5 ++++o...++>......++.......+.....o.+++.ssod.oo+.+s+o+s+o.rg..oooo.++++o+o
+S B 10 2 3 0 0 0 4 ++++o...++>......++g......+.....o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S B 22 3 4 0 0 0 3 ++++o...++>+++...++g+r....++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S B 23 3 7 0 0 0 2 ++++o...++>+++...++g+r+...++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S B 24 0 8 0 0 0 1 ++++o+++++>++++ro++g+r++..++++g+o.++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+S B 42 0 9 0 0 0 0 ++++o+++++>++++ro++g+r++..++++g+od++++ssod.oo+++s+o+s+o+rg..oooo+++++o+o
+LEVEL 28 9 8 9
+BOARD +++oo+++++>+o..ogo+og+o++++oo..oodg+o++gd@+g+++o+odo++++++o+og++++oo+o+o
+I 41 1 9 0 0 0 0 +++oo+++++>+o..ogo+og+o++++oo..oodg+o++gd.+g+++o+odo++++++o+og++++oo+o+o
+S L 41 3 9 0 0 0 0 +++oo+++++>+o..ogo+og+o++++oo..oodg+o++gd.+g+++o+odo++++++o+og++++oo+o+o
+S A 40 3 8 0 0 0 1 +++oo+++++>+o..ogo+og+o++++oo..oodg+o++g..+g+++o+odo++++++o+og++++oo+o+o
+S L 40 3 8 0 0 0 1 +++oo+++++>+o..ogo+og+o++++oo..oodg+o++g..+g+++o+odo++++++o+og++++oo+o+o
+S A 39 3 7 0 0 0 2 +++oo+++++>+o..ogo+og+o++++oo..oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S U 30 0 7 0 0 0 2 +++oo+++++>+o..ogo+og+o++++oo..oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S L 29 3 7 0 0 0 2 +++oo+++++>+o..ogo+og+o++++oo..oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S L 29 3 7 0 0 0 2 +++oo+++++>+o..ogo+og+o++++oo..oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S A 28 3 5 0 0 0 3 +++oo+++++>+o..ogo+og+o++++o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S U 28 0 5 0 0 0 3 +++oo+++++>+o..ogo+og+o++++o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S A 19 0 3 0 0 0 4 +++oo+++++>+o..ogo+.g+o++++o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S R 19 1 3 0 0 0 4 +++oo+++++>+o..ogo+.g+o++++o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S A 20 1 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S R 21 1 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S R 22 1 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S R 23 1 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S R 24 1 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S R 25 1 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S U 25 0 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S A 16 0 1 0 0 0 6 +++oo++.++>+o..o.o+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S D 25 2 1 0 0 0 6 +++oo++.++>+o..o.o+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S D 25 2 1 0 0 0 6 +++oo++.++>+o..o.o+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S A 34 2 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S U 25 0 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S L 24 3 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S L 23 3 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S L 22 3 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S L 21 3 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S L 20 3 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S L 19 3 0 0 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S U 10 0 0 1 0 0 7 +++oo++.++>+o..o.o+........o...ood.+......+.+++o+odo.+++++o+o.++++oo+o.o
+S B 25 2 1 0 0 0 6 +++oo++.++>+o..o.o+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S B 25 0 2 0 0 0 5 +++oo+++++>+o..ogo+........o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S B 19 1 3 0 0 0 4 +++oo+++++>+o..ogo+.g+o++++o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S B 28 0 5 0 0 0 3 +++oo+++++>+o..ogo+og+o++++o...oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S B 29 3 7 0 0 0 2 +++oo+++++>+o..ogo+og+o++++oo..oodg+......+g+++o+odo++++++o+og++++oo+o+o
+S B 40 3 8 0 0 0 1 +++oo+++++>+o..ogo+og+o++++oo..oodg+o++g..+g+++o+odo++++++o+og++++oo+o+o
+S B 41 3 9 0 0 0 0 +++oo+++++>+o..ogo+og+o++++oo..oodg+o++gd.+g+++o+odo++++++o+og++++oo+o+o
+LEVEL 29 12 9 9
+BOARD o++o++dooo+oossgoooaoo..osa++od@d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+I 31 1 9 0 0 0 0 o++o++dooo+oossgoooaoo..osa++od.d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S L 31 3 9 0 0 0 0 o++o++dooo+oossgoooaoo..osa++od.d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S A 30 3 8 0 0 0 1 o++o++dooo+oossgoooaoo..osa++o..d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S U 30 0 8 0 0 0 1 o++o++dooo+oossgoooaoo..osa++o..d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S A 18 0 6 0 0 0 2 o++o++dooo+oossgoo.aoo..osa++o..d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S R 18 1 6 0 0 0 2 o++o++dooo+oossgoo.aoo..osa++o..d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S A 19 1 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S D 31 2 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S D 43 2 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S D 55 2 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S D 67 2 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S D 79 2 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S D 91 2 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S L 91 3 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S A 90 3 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S L 89 3 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S L 88 3 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S L 87 3 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S L 86 3 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S L 85 3 4 0 3 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S U 85 0 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S A 73 0 3 0 0 0 5 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S U 61 0 3 0 0 0 5 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S U 61 0 3 0 0 0 5 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S A 49 0 2 0 0 0 6 o++o++dooo+oossgoo..oo..osa++o..d+++....+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S U 37 0 2 0 0 0 6 o++o++dooo+oossgoo..oo..osa++o..d+++....+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S U 37 0 2 0 0 0 6 o++o++dooo+oossgoo..oo..osa++o..d+++....+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S A 25 0 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 26 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 27 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 28 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 29 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 30 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 31 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 32 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S R 33 1 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S D 33 2 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S A 45 2 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S D 57 2 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S D 69 2 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 68 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S D 80 2 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S D 92 2 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 91 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 90 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 89 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 88 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 87 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 86 3 0 0 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S L 85 3 0 1 0 0 8 o++.++dooo+oo...oo..oo..o...............+++....+....oo+....o.................oo..+o+.>.......++ooo+++++..o+o
+S B 33 2 1 0 0 0 7 o++.++dooo+oo...oo..oo..o...............+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S B 37 0 2 0 0 0 6 o++o++dooo+oossgoo..oo..osa++o..d+++....+++.+ro+....oo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S B 61 0 3 0 0 0 5 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o.................oo..+o+.>.......++ooo+++++..o+o
+S B 85 0 4 0 0 0 4 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+.>.......++ooo+++++..o+o
+S B 91 3 5 0 0 0 3 o++o++dooo+oossgoo..oo..osa++o..d+++o+od+++.+ro+drrooo+.o++o+oa++o+..o+++r+..oo..+o+o>do++g..++ooo+++++..o+o
+S B 18 1 6 0 0 0 2 o++o++dooo+oossgoo.aoo..osa++o..d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S B 30 0 8 0 0 0 1 o++o++dooo+oossgoooaoo..osa++o..d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+S B 31 3 9 0 0 0 0 o++o++dooo+oossgoooaoo..osa++od.d+++o+od+++o+ro+drrooo++o++o+oa++o+sgo+++r+..oo+++o+o>do++gd+++ooo+++++doo+o
+LEVEL 30 10 8 9
+BOARD +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d@d++oo++d+a+r+o+o..+orr+od+o++o++o+
+I 45 1 9 0 0 0 0 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++oo++d+a+r+o+o..+orr+od+o++o++o+
+S D 45 2 9 0 0 0 0 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++oo++d+a+r+o+o..+orr+od+o++o++o+
+S A 55 2 8 0 0 0 1 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++o......+r+o+o..+orr+od+o++o++o+
+S D 55 2 8 0 0 0 1 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++o......+r+o+o..+orr+od+o++o++o+
+S A 65 2 6 0 0 0 2 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++o......+r+o+o..+.rr+od+o++o++o+
+S R 65 1 6 0 0 0 2 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++o......+r+o+o..+.rr+od+o++o++o+
+S A 66 1 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S U 56 0 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S U 46 0 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S R 47 1 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S R 48 1 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S U 48 0 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S A 38 0 4 0 0 0 4 +++++d+++o+>r..+a...+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S U 28 0 4 0 0 0 4 +++++d+++o+>r..+a...+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S U 18 0 4 0 0 0 4 +++++d+++o+>r..+a...+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 17 3 4 0 0 0 4 +++++d+++o+>r..+a...+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 17 3 4 0 0 0 4 +++++d+++o+>r..+a...+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S A 16 3 3 0 0 0 5 +++++d.++o+>r..+....+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S D 16 2 3 0 0 0 5 +++++d.++o+>r..+....+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S A 26 2 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 25 3 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 24 3 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 23 3 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 22 3 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 21 3 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S U 11 0 2 0 3 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S R 11 1 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S A 12 1 1 0 0 0 7 +...+d.++o+>...+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S D 22 2 1 0 0 0 7 +...+d.++o+>...+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S L 21 3 1 0 0 0 7 +...+d.++o+>...+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S D 21 2 1 0 0 0 7 +...+d.++o+>...+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S A 31 2 0 0 0 0 8 +...+d.++o+>...+.................+do+......+d..............o+o..+....od+o++....+
+S U 21 0 0 0 0 0 8 +...+d.++o+>...+.................+do+......+d..............o+o..+....od+o++....+
+S U 11 0 0 1 0 0 8 +...+d.++o+>...+.................+do+......+d..............o+o..+....od+o++....+
+S B 21 2 1 0 0 0 7 +...+d.++o+>...+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S B 11 1 2 0 0 0 6 +++++d.++o+>r..+..............+ro+do+...o+++d..............o+o..+....od+o++....+
+S B 16 2 3 0 0 0 5 +++++d.++o+>r..+....+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S B 17 3 4 0 0 0 4 +++++d+++o+>r..+a...+o++d+a...+ro+do+...o+++d..............o+o..+....od+o++....+
+S B 48 0 5 0 0 0 3 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d....o.........o+o..+....od+o++....+
+S B 65 1 6 0 0 0 2 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++o......+r+o+o..+.rr+od+o++o++o+
+S B 55 2 8 0 0 0 1 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++o......+r+o+o..+orr+od+o++o++o+
+S B 45 2 9 0 0 0 0 +++++d+++o+>r..+ad+++o++d+a+ro+ro+do++r+o+++d.d++oo++d+a+r+o+o..+orr+od+o++o++o+
+LEVEL 31 9 8 9
+BOARD +o+++o++++..d@o+++++ood++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+I 13 1 9 0 0 0 0 +o+++o++++..d.o+++++ood++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+S D 13 2 9 0 0 0 0 +o+++o++++..d.o+++++ood++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+S A 22 2 8 0 0 0 1 +o+++o++++..d.o+++++oo.++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+S D 31 2 8 0 0 0 1 +o+++o++++..d.o+++++oo.++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+S D 31 2 8 0 0 0 1 +o+++o++++..d.o+++++oo.++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+S A 40 2 7 0 0 0 2 +o+++o++++..d.o+++++oo.++ado+g+..+oo++as.+gs+++++.o+++ooo..+g>+oo+o.oo++
+S L 40 3 7 0 0 0 2 +o+++o++++..d.o+++++oo.++ado+g+..+oo++as.+gs+++++.o+++ooo..+g>+oo+o.oo++
+S A 39 3 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S R 40 1 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S D 49 2 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S D 58 2 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S D 67 2 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S R 67 1 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S A 68 1 4 0 0 0 4 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o..o++
+S R 68 1 4 0 0 0 4 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o..o++
+S A 69 1 2 0 0 0 5 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o...++
+S U 69 0 2 0 0 0 5 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o...++
+S A 60 0 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S U 51 0 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S U 42 0 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S U 33 0 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S U 24 0 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S R 24 1 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S A 25 1 0 0 0 0 7 +o.++o.+++..d.o.++++.o.+..do+.+....o++...+..+++++.o..+ooo..+.>+oo+o....+
+S D 34 2 0 0 0 0 7 +o.++o.+++..d.o.++++.o.+..do+.+....o++...+..+++++.o..+ooo..+.>+oo+o....+
+S D 43 2 0 0 0 0 7 +o.++o.+++..d.o.++++.o.+..do+.+....o++...+..+++++.o..+ooo..+.>+oo+o....+
+S D 52 2 0 0 0 0 7 +o.++o.+++..d.o.++++.o.+..do+.+....o++...+..+++++.o..+ooo..+.>+oo+o....+
+S D 61 2 0 1 0 0 7 +o.++o.+++..d.o.++++.o.+..do+.+....o++...+..+++++.o..+ooo..+.>+oo+o....+
+S B 24 1 1 0 0 0 6 +o.++o.+++..d.o.++++.o.+.ado+.+...oo++...+.s+++++.o.++ooo..+.>+oo+o...++
+S B 69 0 2 0 0 0 5 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o...++
+S B 68 1 4 0 0 0 4 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o..o++
+S B 67 1 6 0 0 0 3 +o.++o++++..d.o+++++.o.++ado+.+..+oo++...+gs+++++.o+++ooo..+g>+oo+o.oo++
+S B 40 3 7 0 0 0 2 +o+++o++++..d.o+++++oo.++ado+g+..+oo++as.+gs+++++.o+++ooo..+g>+oo+o.oo++
+S B 31 2 8 0 0 0 1 +o+++o++++..d.o+++++oo.++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+S B 13 2 9 0 0 0 0 +o+++o++++..d.o+++++ood++ado+g+..+oo++asg+gs++++++o+++oooss+g>+oo+o+oo++
+LEVEL 32 9 8 9
+BOARD +o++do++++do++r+++r@o++..d+od+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+I 19 1 9 0 0 0 0 +o++do++++do++r+++r.o++..d+od+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S L 19 3 9 0 0 0 0 +o++do++++do++r+++r.o++..d+od+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S A 18 3 8 0 0 0 1 +o++do+++..o++r+++..o++..d+..+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S R 19 1 8 0 0 0 1 +o++do+++..o++r+++..o++..d+..+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S D 28 2 8 0 0 0 1 +o++do+++..o++r+++..o++..d+..+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S D 28 2 8 0 0 0 1 +o++do+++..o++r+++..o++..d+..+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S A 37 2 6 0 0 0 2 +o++do+++..o++r+++..o++..d+..+ssrd++d.+o++s+o+roo+ro++o..o++o>+oo++++o++
+S D 37 2 6 0 0 0 2 +o++do+++..o++r+++..o++..d+..+ssrd++d.+o++s+o+roo+ro++o..o++o>+oo++++o++
+S A 46 2 5 0 0 0 3 +o++do+++..o++r+++..o++..d+..+ssrd++...o++s+o...o+ro++...o++o>+oo++++o++
+S U 37 0 5 0 0 0 3 +o++do+++..o++r+++..o++..d+..+ssrd++...o++s+o...o+ro++...o++o>+oo++++o++
+S R 38 1 5 0 0 0 3 +o++do+++..o++r+++..o++..d+..+ssrd++...o++s+o...o+ro++...o++o>+oo++++o++
+S R 38 1 5 0 0 0 3 +o++do+++..o++r+++..o++..d+..+ssrd++...o++s+o...o+ro++...o++o>+oo++++o++
+S A 39 1 3 0 0 0 4 +o++do+++..o++r+++..o++..d+..+ssrd++....++s+o...o+ro++...o++o>+oo++++o++
+S U 39 0 3 0 0 0 4 +o++do+++..o++r+++..o++..d+..+ssrd++....++s+o...o+ro++...o++o>+oo++++o++
+S A 30 0 2 0 0 0 5 +o++do+++..o++r+++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S R 31 1 2 0 0 0 5 +o++do+++..o++r+++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S U 22 0 2 0 0 0 5 +o++do+++..o++r+++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S R 23 1 2 0 0 0 5 +o++do+++..o++r+++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S U 23 0 2 0 0 0 5 +o++do+++..o++r+++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S A 14 0 1 0 0 0 6 +o++...++..o+...++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S D 23 2 1 0 0 0 6 +o++...++..o+...++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S D 32 2 1 0 0 0 6 +o++...++..o+...++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S D 41 2 1 0 0 0 6 +o++...++..o+...++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S D 41 2 1 0 0 0 6 +o++...++..o+...++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S A 50 2 0 0 0 0 7 +o++...++..o+...++..o+...d+..+....++.......+o...o...++...o...>+oo++++o++
+S R 51 1 0 0 0 0 7 +o++...++..o+...++..o+...d+..+....++.......+o...o...++...o...>+oo++++o++
+S D 60 2 0 0 0 0 7 +o++...++..o+...++..o+...d+..+....++.......+o...o...++...o...>+oo++++o++
+S R 61 1 0 1 0 0 7 +o++...++..o+...++..o+...d+..+....++.......+o...o...++...o...>+oo++++o++
+S B 41 2 1 0 0 0 6 +o++...++..o+...++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S B 23 0 2 0 0 0 5 +o++do+++..o++r+++..o+...d+..+....++.......+o...o+ro++...o++o>+oo++++o++
+S B 39 0 3 0 0 0 4 +o++do+++..o++r+++..o++..d+..+ssrd++....++s+o...o+ro++...o++o>+oo++++o++
+S B 38 1 5 0 0 0 3 +o++do+++..o++r+++..o++..d+..+ssrd++...o++s+o...o+ro++...o++o>+oo++++o++
+S B 37 2 6 0 0 0 2 +o++do+++..o++r+++..o++..d+..+ssrd++d.+o++s+o+roo+ro++o..o++o>+oo++++o++
+S B 28 2 8 0 0 0 1 +o++do+++..o++r+++..o++..d+..+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+S B 19 3 9 0 0 0 0 +o++do++++do++r+++r.o++..d+od+ssrd++do+o++s+o+roo+ro++o..o++o>+oo++++o++
+LEVEL 33 12 9 9
+BOARD ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++d@d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+I 70 1 9 0 0 0 0 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++d.d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+S L 70 3 9 0 0 0 0 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++d.d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+S A 69 3 8 0 0 0 1 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+S D 69 2 8 0 0 0 1 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+S A 81 2 6 0 0 0 2 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogro.+o+oo+o+o+oo+++oo++o+o+ooo
+S L 81 3 6 0 0 0 2 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogro.+o+oo+o+o+oo+++oo++o+o+ooo
+S A 80 3 4 0 0 0 3 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogr..+o+oo+o+o+oo+++oo++o+o+ooo
+S L 80 3 4 0 0 0 3 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogr..+o+oo+o+o+oo+++oo++o+o+ooo
+S A 79 3 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S L 78 3 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S L 77 3 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S L 76 3 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S L 75 3 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S U 75 0 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S A 63 0 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S U 51 0 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S U 39 0 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S U 27 0 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S U 15 0 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S R 16 1 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S R 17 1 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S R 18 1 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S D 18 2 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S A 30 2 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S D 42 2 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S L 41 3 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S L 40 3 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S L 39 3 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S L 38 3 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S L 38 3 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S A 37 3 0 0 0 0 7 +.oo+++o+o++o>+.........+.+.++.+o++++.......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S U 25 0 0 0 0 0 7 +.oo+++o+o++o>+.........+.+.++.+o++++.......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S U 13 0 0 1 0 0 7 +.oo+++o+o++o>+.........+.+.++.+o++++.......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S B 38 3 1 0 0 0 6 ++oo+++o+o++o>+.........+++.++.+o++++a......+++oo+......++o+++....................+o+oo+o+...o+++oo++o.o+ooo
+S B 18 2 2 0 0 0 5 ++oo+++o+o++o>+.........+++.++g+o++++a...oo++++oo+....ro++o+++....................+o+oo+o+...o+++oo++o+o+ooo
+S B 75 0 3 0 0 0 4 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao.....d..........+o+oo+o+...o+++oo++o+o+ooo
+S B 80 3 4 0 0 0 3 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogr..+o+oo+o+o+oo+++oo++o+o+ooo
+S B 81 3 6 0 0 0 2 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogro.+o+oo+o+o+oo+++oo++o+o+ooo
+S B 69 2 8 0 0 0 1 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++..d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+S B 70 3 9 0 0 0 0 ++oo+++o+o++o>+a+++..o+++++o++g+o++++a+gooo++++oo+or..ro++o++++rao+++d.d+o+o+ogroo+o+oo+o+o+oo+++oo++o+o+ooo
+LEVEL 34 10 8 9
+BOARD +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+aoaod+++d..o@doo++o+a+d+o++++++..o++++o+o+++
+I 48 1 9 0 0 0 0 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+aoaod+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S U 48 0 9 0 0 0 0 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+aoaod+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 38 0 8 0 0 0 1 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+ao..d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S L 38 3 8 0 0 0 1 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+ao..d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 37 3 6 0 0 0 2 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+a...d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S L 37 3 6 0 0 0 2 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+a...d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 36 3 5 0 0 0 3 +oo+oo.ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S U 26 0 5 0 0 0 3 +oo+oo.ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S U 16 0 5 0 0 0 3 +oo+oo.ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S U 6 0 5 0 0 0 3 +oo+oo.ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S L 6 3 5 0 0 0 3 +oo+oo.ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 5 3 3 0 0 0 4 +oo+o..ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S D 5 2 3 0 0 0 4 +oo+o..ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 15 2 2 0 0 0 5 +oo+o..ooo.>.....ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S L 14 3 2 0 0 0 5 +oo+o..ooo.>.....ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S L 13 3 2 0 0 0 5 +oo+o..ooo.>.....ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S D 13 2 2 0 0 0 5 +oo+o..ooo.>.....ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 23 2 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S U 13 0 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S R 14 1 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S R 15 1 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S R 16 1 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S D 26 2 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S D 36 2 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S D 46 2 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S D 46 2 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S A 56 2 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S U 46 0 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S U 36 0 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S U 26 0 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S U 16 0 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S L 15 3 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S L 14 3 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S L 13 3 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S L 12 3 0 0 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S L 11 3 0 1 0 0 7 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.d.......+d+o++++++..o++++o+o+++
+S B 46 2 1 0 0 0 6 +.o+o..ooo.>.....oooo...+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S B 13 2 2 0 0 0 5 +oo+o..ooo.>.....ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S B 5 2 3 0 0 0 4 +oo+o..ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S B 6 3 5 0 0 0 3 +oo+oo.ooo+>+++a.ooooaoa+o.+++o+o+o+....d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S B 37 3 6 0 0 0 2 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+a...d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S B 38 3 8 0 0 0 1 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+ao..d+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+S B 48 0 9 0 0 0 0 +oo+oo+ooo+>+++a+ooooaoa+o++++o+o+o+aoaod+++d..o.doo++o+a+d+o++++++..o++++o+o+++
+LEVEL 35 9 8 9
+BOARD o++o++++o++o++g+o+++so++os+oog@d+d..+oddssg++oo+s++..++++oo++>+ooo+o++++
+I 30 1 9 0 0 0 0 o++o++++o++o++g+o+++so++os+oog.d+d..+oddssg++oo+s++..++++oo++>+ooo+o++++
+S D 30 2 9 0 0 0 0 o++o++++o++o++g+o+++so++os+oog.d+d..+oddssg++oo+s++..++++oo++>+ooo+o++++
+S A 39 2 8 0 0 0 1 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+s++..++++oo++>+ooo+o++++
+S D 39 2 8 0 0 0 1 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+s++..++++oo++>+ooo+o++++
+S A 48 2 7 0 0 0 2 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+.++..++++oo++>+ooo+o++++
+S R 48 1 7 0 0 0 2 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+.++..++++oo++>+ooo+o++++
+S A 49 1 4 0 0 0 3 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+..+..++++oo++>+ooo+o++++
+S U 49 0 4 0 0 0 3 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+..+..++++oo++>+ooo+o++++
+S A 40 0 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S R 41 1 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S R 42 1 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S U 33 0 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S U 24 0 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S U 15 0 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S L 15 3 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S A 14 3 2 0 0 0 5 o++o++.+o.......o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S L 13 3 2 0 0 0 5 o++o++.+o.......o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S L 12 3 2 0 0 0 5 o++o++.+o.......o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S L 11 3 2 0 0 0 5 o++o++.+o.......o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S D 11 2 2 0 0 0 5 o++o++.+o.......o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S A 20 2 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S U 11 0 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S R 12 1 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S R 13 1 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S R 14 1 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S R 15 1 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S D 24 2 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S R 24 1 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S A 25 1 0 0 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S D 34 2 0 0 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S L 33 3 0 0 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S D 42 2 0 0 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S D 51 2 0 0 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S R 52 1 0 0 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S D 61 2 0 1 0 0 7 o++o++.+o.......o+++.o++..+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S B 24 1 1 0 0 0 6 o++o++.+o.......o+++.o++.s+oo..d+...+o.....++oo...+..+++.oo++>+oo.+o++++
+S B 11 2 2 0 0 0 5 o++o++.+o.......o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S B 15 3 3 0 0 0 4 o++o++.+o++o++g.o+++so++.s+oog.d+...+od....++oo+..+..++++oo++>+ooo+o++++
+S B 49 0 4 0 0 0 3 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+..+..++++oo++>+ooo+o++++
+S B 48 1 7 0 0 0 2 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+.++..++++oo++>+ooo+o++++
+S B 39 2 8 0 0 0 1 o++o++++o++o++g+o+++so++os+oog.d+d..+od.ssg++oo+s++..++++oo++>+ooo+o++++
+S B 30 2 9 0 0 0 0 o++o++++o++o++g+o+++so++os+oog.d+d..+oddssg++oo+s++..++++oo++>+ooo+o++++
+LEVEL 36 12 9 9
+BOARD +oo+doo+o+o+o++as..ooooo+od@o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+I 27 1 9 0 0 0 0 +oo+doo+o+o+o++as..ooooo+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S U 27 0 9 0 0 0 0 +oo+doo+o+o+o++as..ooooo+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S A 15 0 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 16 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 17 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 18 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 19 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 20 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 21 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 22 1 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S D 22 2 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S A 34 2 7 0 0 0 2 +oo+do.+o+o+o++.........+od.o+.....++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S D 34 2 7 0 0 0 2 +oo+do.+o+o+o++.........+od.o+.....++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S A 46 2 6 0 0 0 3 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S R 47 1 6 0 0 0 3 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S D 59 2 6 0 0 0 3 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S D 59 2 6 0 0 0 3 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S A 71 2 3 0 0 0 4 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or.o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S L 71 3 3 0 0 0 4 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or.o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S A 70 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S D 82 2 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 81 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 80 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 79 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 78 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 77 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 76 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S U 64 0 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 63 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 62 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S L 62 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S A 61 3 1 0 0 0 6 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oogo+++++.>.+o+++oooo+oo
+S R 62 1 1 0 0 0 6 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oogo+++++.>.+o+++oooo+oo
+S D 74 2 1 0 0 0 6 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oogo+++++.>.+o+++oooo+oo
+S D 74 2 1 0 0 0 6 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oogo+++++.>.+o+++oooo+oo
+S A 86 2 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S U 74 0 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 75 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 76 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 77 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 78 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 79 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 80 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 81 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S R 82 1 0 0 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S D 94 2 0 1 0 0 7 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oo.o+++++.>.+o.++oooo+oo
+S B 74 2 1 0 0 0 6 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+........o..+...............oogo+++++.>.+o+++oooo+oo
+S B 62 3 2 0 0 0 5 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...oo...+oo+...og...o..+...............oogo+++++.>.+o+++oooo+oo
+S B 71 3 3 0 0 0 4 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or.o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S B 59 2 6 0 0 0 3 +oo+do.+o+o+o++.........+od.o+......+o+do++oo...ood+++oo+...og+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S B 34 2 7 0 0 0 2 +oo+do.+o+o+o++.........+od.o+.....++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S B 22 2 8 0 0 0 1 +oo+doo+o+o+o++.........+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+S B 27 0 9 0 0 0 0 +oo+doo+o+o+o++as..ooooo+od.o+a+++a++o+do++oo+r+ood+++oo+++dog+r+o..+or+o+oso+ossgr+oogo++++++>o+o+++oooo+oo
+LEVEL 37 12 9 9
+BOARD +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o@+o++oa+o+a+do+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+I 52 1 9 0 0 0 0 +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o.+o++oa+o+a+do+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+S D 52 2 9 0 0 0 0 +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o.+o++oa+o+a+do+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+S A 64 2 8 0 0 0 1 +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o.+o++oa+o+a+.o+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+S D 64 2 8 0 0 0 1 +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o.+o++oa+o+a+.o+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+S A 76 2 7 0 0 0 2 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro.....+..oor+...or+++oo>oo++ooo+oo+o+
+S D 76 2 7 0 0 0 2 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro.....+..oor+...or+++oo>oo++ooo+oo+o+
+S A 88 2 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S U 76 0 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S R 77 1 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S R 78 1 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S R 79 1 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S R 79 1 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S A 80 1 4 0 0 0 4 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro.........or+......++oo>oo++...+oo+o+
+S R 80 1 4 0 0 0 4 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro.........or+......++oo>oo++...+oo+o+
+S A 81 1 2 0 0 0 5 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro..........r+......++oo>oo++...+oo+o+
+S R 81 1 2 0 0 0 5 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro..........r+......++oo>oo++...+oo+o+
+S A 82 1 1 0 0 0 6 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++......+.o+o+.....................++o.>.o++...+oo+.+
+S U 70 0 1 0 0 0 6 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++......+.o+o+.....................++o.>.o++...+oo+.+
+S U 58 0 1 0 0 0 6 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++......+.o+o+.....................++o.>.o++...+oo+.+
+S L 57 3 1 0 0 0 6 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++......+.o+o+.....................++o.>.o++...+oo+.+
+S U 57 0 1 0 0 0 6 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++......+.o+o+.....................++o.>.o++...+oo+.+
+S A 45 0 0 0 0 0 7 ++.++oo++o++oo.+++o+o..ooo.o++oo...+o+.odooo...+o+.o.+o+.......+.o+o+.....................++o.>.o++...+oo+.+
+S R 46 1 0 0 0 0 7 ++.++oo++o++oo.+++o+o..ooo.o++oo...+o+.odooo...+o+.o.+o+.......+.o+o+.....................++o.>.o++...+oo+.+
+S D 58 2 0 0 0 0 7 ++.++oo++o++oo.+++o+o..ooo.o++oo...+o+.odooo...+o+.o.+o+.......+.o+o+.....................++o.>.o++...+oo+.+
+S D 70 2 0 0 0 0 7 ++.++oo++o++oo.+++o+o..ooo.o++oo...+o+.odooo...+o+.o.+o+.......+.o+o+.....................++o.>.o++...+oo+.+
+S D 82 2 0 0 0 0 7 ++.++oo++o++oo.+++o+o..ooo.o++oo...+o+.odooo...+o+.o.+o+.......+.o+o+.....................++o.>.o++...+oo+.+
+S D 94 2 0 1 0 0 7 ++.++oo++o++oo.+++o+o..ooo.o++oo...+o+.odooo...+o+.o.+o+.......+.o+o+.....................++o.>.o++...+oo+.+
+S B 57 0 1 0 0 0 6 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++......+.o+o+.....................++o.>.o++...+oo+.+
+S B 81 1 2 0 0 0 5 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro..........r+......++oo>oo++...+oo+o+
+S B 80 1 4 0 0 0 4 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro.........or+......++oo>oo++...+oo+o+
+S B 79 1 6 0 0 0 3 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro........oor+......++oo>oo++...+oo+o+
+S B 76 2 7 0 0 0 2 ++.++oo++o++oo.+++o+o..ooo.o++ooooo+o+.odooo+r++o+.o.+o++oa+...+.o+o++ro.....+..oor+...or+++oo>oo++ooo+oo+o+
+S B 64 2 8 0 0 0 1 +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o.+o++oa+o+a+.o+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+S B 52 2 9 0 0 0 0 +++++oo++o++oo++++o+o..ooo+o++ooooo+o+oodooo+r++o++o.+o++oa+o+a+do+o++ro+rssa+..oor++++or+++oo>oo++ooo+oo+o+
+LEVEL 38 12 9 9
+BOARD ++++++ooo+++o+rrodo+..+od++o+o+..o+oogooog+oo+++o+ooo@do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+I 53 1 9 0 0 0 0 ++++++ooo+++o+rrodo+..+od++o+o+..o+oogooog+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S U 53 0 9 0 0 0 0 ++++++ooo+++o+rrodo+..+od++o+o+..o+oogooog+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S A 41 0 8 0 0 0 1 +++++.ooo+++o+rro.o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S U 29 0 8 0 0 0 1 +++++.ooo+++o+rro.o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S U 17 0 8 0 0 0 1 +++++.ooo+++o+rro.o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S L 17 3 8 0 0 0 1 +++++.ooo+++o+rro.o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S A 16 3 6 0 0 0 2 +++++.ooo+++o+rr..o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S L 16 3 6 0 0 0 2 +++++.ooo+++o+rr..o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S A 15 3 5 0 0 0 3 +.....ooo+++o.....o+..+od.....+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S D 27 2 5 0 0 0 3 +.....ooo+++o.....o+..+od.....+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S L 26 3 5 0 0 0 3 +.....ooo+++o.....o+..+od.....+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S L 25 3 5 0 0 0 3 +.....ooo+++o.....o+..+od.....+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S D 25 2 5 0 0 0 3 +.....ooo+++o.....o+..+od.....+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S A 37 2 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S D 49 2 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S R 50 1 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S D 62 2 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S D 74 2 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S R 74 1 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S A 75 1 2 0 0 0 5 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo....r++roo++o.++g+gg++>o+.oo+o+o+oo+
+S R 75 1 2 0 0 0 5 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo....r++roo++o.++g+gg++>o+.oo+o+o+oo+
+S A 76 1 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S R 77 1 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S D 89 2 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S R 90 1 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S R 91 1 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S U 91 0 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S A 79 0 0 0 0 0 7 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++.........ooo.........o++o.+.......>.+.oo+o+o+oo+
+S R 80 1 0 0 0 0 7 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++.........ooo.........o++o.+.......>.+.oo+o+o+oo+
+S D 92 2 0 0 0 0 7 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++.........ooo.........o++o.+.......>.+.oo+o+o+oo+
+S R 93 1 0 0 0 0 7 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++.........ooo.........o++o.+.......>.+.oo+o+o+oo+
+S R 94 1 0 1 0 0 7 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++.........ooo.........o++o.+.......>.+.oo+o+o+oo+
+S B 91 0 1 0 0 0 6 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++......++dooo......+roo++o.+.......>.+.oo+o+o+oo+
+S B 75 1 2 0 0 0 5 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo....r++roo++o.++g+gg++>o+.oo+o+o+oo+
+S B 74 1 4 0 0 0 4 +.....ooo+++o.....o+..+od.....+..o+oo.ooo.+oo+++...oo.do+o++...++d++dooo...or++roo++o.++g+gg++>o+.oo+o+o+oo+
+S B 25 2 5 0 0 0 3 +.....ooo+++o.....o+..+od.....+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S B 16 3 6 0 0 0 2 +++++.ooo+++o+rr..o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S B 17 3 8 0 0 0 1 +++++.ooo+++o+rro.o+..+od++o+.+..o+oogooo.+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+S B 53 0 9 0 0 0 0 ++++++ooo+++o+rrodo+..+od++o+o+..o+oogooog+oo+++o+ooo.do+o+++r+++d++dooo+++or++roo++o+++g+gg++>o+ooo+o+o+oo+
+LEVEL 39 9 8 9
+BOARD d+d+++++odoo++ogo+++g++ssg++o@d+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+I 29 1 9 0 0 0 0 d+d+++++odoo++ogo+++g++ssg++o.d+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S R 29 1 9 0 0 0 0 d+d+++++odoo++ogo+++g++ssg++o.d+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S A 30 1 8 0 0 0 1 d+d+++++odoo++ogo+++g++ssg++o..+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S R 30 1 8 0 0 0 1 d+d+++++odoo++ogo+++g++ssg++o..+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S A 31 1 5 0 0 0 2 d+d+++++odoo++ogo+++g++ssg++o.....+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S R 32 1 5 0 0 0 2 d+d+++++odoo++ogo+++g++ssg++o.....+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S R 33 1 5 0 0 0 2 d+d+++++odoo++ogo+++g++ssg++o.....+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S D 33 2 5 0 0 0 2 d+d+++++odoo++ogo+++g++ssg++o.....+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S A 42 2 4 0 0 0 3 d+d+++++odoo++ogo+++g++ssg++o......oo+d++....os+......+o+++..>.+++oo...+
+S U 33 0 4 0 0 0 3 d+d+++++odoo++ogo+++g++ssg++o......oo+d++....os+......+o+++..>.+++oo...+
+S R 34 1 4 0 0 0 3 d+d+++++odoo++ogo+++g++ssg++o......oo+d++....os+......+o+++..>.+++oo...+
+S U 34 0 4 0 0 0 3 d+d+++++odoo++ogo+++g++ssg++o......oo+d++....os+......+o+++..>.+++oo...+
+S A 25 0 3 0 0 0 4 d+d++++.odoo++og.+++g++ss.++o......oo+d++....os+......+o+++..>.+++oo...+
+S L 25 3 3 0 0 0 4 d+d++++.odoo++og.+++g++ss.++o......oo+d++....os+......+o+++..>.+++oo...+
+S A 24 3 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S U 15 0 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S L 14 3 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S L 13 3 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S L 12 3 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S L 11 3 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S D 11 2 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S A 20 2 1 0 0 0 6 d+d++++.o........+++.++...++o......oo+.++....os.......+o.++..>.++.oo...+
+S D 29 2 1 0 0 0 6 d+d++++.o........+++.++...++o......oo+.++....os.......+o.++..>.++.oo...+
+S D 38 2 1 0 0 0 6 d+d++++.o........+++.++...++o......oo+.++....os.......+o.++..>.++.oo...+
+S D 47 2 1 0 0 0 6 d+d++++.o........+++.++...++o......oo+.++....os.......+o.++..>.++.oo...+
+S L 47 3 1 0 0 0 6 d+d++++.o........+++.++...++o......oo+.++....os.......+o.++..>.++.oo...+
+S A 46 3 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S R 47 1 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S R 48 1 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S R 49 1 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S R 50 1 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S R 51 1 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S R 52 1 0 0 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S D 61 2 0 1 0 0 7 d+d++++.o........+++.++...++o......oo+.++....o........+o.++..>.++.oo...+
+S B 47 3 1 0 0 0 6 d+d++++.o........+++.++...++o......oo+.++....os.......+o.++..>.++.oo...+
+S B 11 2 2 0 0 0 5 d+d++++.o........+++g++...++o......oo+d++....os+......+o+++..>.+++oo...+
+S B 25 3 3 0 0 0 4 d+d++++.odoo++og.+++g++ss.++o......oo+d++....os+......+o+++..>.+++oo...+
+S B 34 0 4 0 0 0 3 d+d+++++odoo++ogo+++g++ssg++o......oo+d++....os+......+o+++..>.+++oo...+
+S B 33 2 5 0 0 0 2 d+d+++++odoo++ogo+++g++ssg++o.....+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S B 30 1 8 0 0 0 1 d+d+++++odoo++ogo+++g++ssg++o..+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+S B 29 1 9 0 0 0 0 d+d+++++odoo++ogo+++g++ssg++o.d+..+oo+d+++rs+os+..o+ro+o++++r>++++ooo+o+
+LEVEL 40 12 9 9
+BOARD o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d@o+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+I 49 1 9 0 0 0 0 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d.o+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S R 49 1 9 0 0 0 0 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d.o+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S A 50 1 7 0 0 0 1 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S D 50 2 7 0 0 0 1 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S A 62 2 5 0 0 0 2 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S D 62 2 5 0 0 0 2 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S A 74 2 4 0 0 0 3 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o....+o++o+so....o++o..>ooo+++++oo+++
+S L 73 3 4 0 0 0 3 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o....+o++o+so....o++o..>ooo+++++oo+++
+S U 73 0 4 0 0 0 3 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o....+o++o+so....o++o..>ooo+++++oo+++
+S A 61 0 3 0 0 0 4 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++...............+o++o+so....o++o..>ooo+++++oo+++
+S R 62 1 3 0 0 0 4 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++...............+o++o+so....o++o..>ooo+++++oo+++
+S R 63 1 3 0 0 0 4 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++...............+o++o+so....o++o..>ooo+++++oo+++
+S R 64 1 3 0 0 0 4 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++...............+o++o+so....o++o..>ooo+++++oo+++
+S U 64 0 3 0 0 0 4 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++...............+o++o+so....o++o..>ooo+++++oo+++
+S A 52 0 2 0 0 0 5 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S R 53 1 2 0 0 0 5 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S U 53 0 2 0 0 0 5 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S A 41 0 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S R 42 1 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S R 43 1 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S R 44 1 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S R 45 1 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S R 46 1 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S D 58 2 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S D 70 2 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S D 70 2 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S A 82 2 0 0 0 0 7 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+.o....o++o..>ooo+++++oo+++
+S D 94 2 0 1 0 0 7 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+.o....o++o..>ooo+++++oo+++
+S B 70 2 1 0 0 0 6 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++d.......d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S B 53 0 2 0 0 0 5 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+........+...............+o++o+so....o++o..>ooo+++++oo+++
+S B 64 0 3 0 0 0 4 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++...............+o++o+so....o++o..>ooo+++++oo+++
+S B 73 0 4 0 0 0 3 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o....+o++o+so....o++o..>ooo+++++oo+++
+S B 62 2 5 0 0 0 2 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++a.oo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S B 50 2 7 0 0 0 1 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d..+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+S B 49 1 9 0 0 0 0 o+o+++d+o++oo++++o+++++oo..o+o++o+d+od++daooooo+d.o+a+doo++++aooo++o+++o+ass+o++o+sooodao++o..>ooo+++++oo+++
+LEVEL 41 9 8 9
+BOARD ooo++oo+++d+dorroog@ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+I 19 1 9 0 0 0 0 ooo++oo+++d+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S U 19 0 9 0 0 0 0 ooo++oo+++d+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S A 10 0 8 0 0 0 1 ooo++oo+++.+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S L 10 3 8 0 0 0 1 ooo++oo+++.+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S A 9 3 5 0 0 0 2 ooo++oo++..+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S D 9 2 5 0 0 0 2 ooo++oo++..+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S A 18 2 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S D 27 2 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S D 36 2 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S D 45 2 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S D 54 2 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S R 54 1 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S A 55 1 3 0 0 0 4 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.....+ooo.......>.....o+oo+
+S U 46 0 3 0 0 0 4 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.....+ooo.......>.....o+oo+
+S U 46 0 3 0 0 0 4 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.....+ooo.......>.....o+oo+
+S A 37 0 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S R 38 1 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S R 39 1 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S R 40 1 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S R 41 1 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S R 42 1 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S R 43 1 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S U 43 0 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S A 34 0 1 0 0 0 6 ooo++oo++..+dorroo..ossg....do+++.................+ooo.......>.....o+oo+
+S U 25 0 1 0 0 0 6 ooo++oo++..+dorroo..ossg....do+++.................+ooo.......>.....o+oo+
+S L 24 3 1 0 0 0 6 ooo++oo++..+dorroo..ossg....do+++.................+ooo.......>.....o+oo+
+S U 24 0 1 0 0 0 6 ooo++oo++..+dorroo..ossg....do+++.................+ooo.......>.....o+oo+
+S A 15 0 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S D 24 2 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S D 33 2 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S D 42 2 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S L 41 3 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S L 40 3 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S D 49 2 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S D 58 2 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S R 59 1 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S R 60 1 0 0 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S R 61 1 0 1 0 0 7 ooo+....+..+d....o..o.......do+++.................+ooo.......>.....o+oo+
+S B 24 0 1 0 0 0 6 ooo++oo++..+dorroo..ossg....do+++.................+ooo.......>.....o+oo+
+S B 43 0 2 0 0 0 5 ooo++oo++..+dorroo..ossg+...do+++or+..............+ooo.......>.....o+oo+
+S B 46 0 3 0 0 0 4 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.....+ooo.......>.....o+oo+
+S B 54 1 4 0 0 0 3 ooo++oo++..+dorroo..ossg+...do+++or+.ao..++++.gass+ooo.gr+ooo>o.od+o+oo+
+S B 9 2 5 0 0 0 2 ooo++oo++..+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S B 10 3 8 0 0 0 1 ooo++oo+++.+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+S B 19 0 9 0 0 0 0 ooo++oo+++d+dorroog.ossg+..+do+++or++ao..++++ogass+ooo+gr+ooo>oood+o+oo+
+SYNTH free_walk_zero_energy 7 1 2
+BOARD @dss..>
+I 0 1 2 0 0 0 0 .dss..>
+S R 0 1 2 0 0 0 0 .dss..>
+S A 1 1 1 0 0 0 1 ..ss..>
+S R 1 1 1 0 0 0 1 ..ss..>
+S A 2 1 0 0 0 0 2 ......>
+S R 3 1 0 0 0 0 2 ......>
+S R 4 1 0 0 0 0 2 ......>
+S R 5 1 0 0 0 0 2 ......>
+S R 6 1 0 1 0 0 2 ......>
+SYNTH bedrock 4 1 1
+BOARD s@#>
+I 1 1 1 0 0 0 0 s.#>
+S U 1 0 1 0 0 0 0 s.#>
+S A 1 0 1 0 1 0 0 s.#>
+S R 1 1 1 0 0 0 0 s.#>
+S A 1 1 1 0 1 0 0 s.#>
+S L 1 3 1 0 0 0 0 s.#>
+S A 0 3 0 0 0 0 1 ..#>
+S R 1 1 0 0 0 0 1 ..#>
+S A 1 1 0 0 1 0 1 ..#>
+SYNTH unaffordable 4 1 1
+BOARD s@o>
+I 1 1 1 0 0 0 0 s.o>
+S R 1 1 1 0 0 0 0 s.o>
+S A 1 1 1 0 2 2 0 s.o>
+S L 1 3 1 0 0 0 0 s.o>
+S A 0 3 0 0 0 0 1 ..o>
+S A 0 3 0 0 1 0 1 ..o>
+SYNTH first_pulse_direction 5 5 5
+BOARD ####>#..a##@r.##..gs#####
+I 11 1 5 0 0 0 0 ####>#..a##.r.##..gs#####
+S R 11 1 5 0 0 0 0 ####>#..a##.r.##..gs#####
+S A 12 1 4 0 0 0 1 ####>#...##...##....#####
+SYNTH ruby_edge_wrap 5 5 3
+BOARD >########sr@##s..########
+I 11 1 3 0 0 0 0 >########sr.##s..########
+S L 11 3 3 0 0 0 0 >########sr.##s..########
+S A 10 3 2 0 0 0 1 >########s..##s..########
+SYNTH boundary_255_256 16 17 1
+BOARD ################################################################################################################################################################################################################################################>###############s..............@
+I 271 1 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S U 271 0 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S A 271 0 1 0 1 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 270 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 269 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 268 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 267 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 266 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 265 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 264 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 263 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 262 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 261 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 260 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 259 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 258 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 257 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S L 257 3 1 0 0 0 0 ################################################################################################################################################################################################################################################>###############s...............
+S A 256 3 0 0 0 0 1 ################################################################################################################################################################################################################################################>###############................
+S L 256 3 0 0 0 0 1 ################################################################################################################################################################################################################################################>###############................
+S A 256 3 0 0 1 0 1 ################################################################################################################################################################################################################################################>###############................
+S U 240 0 0 1 0 0 1 ################################################################################################################################################################################################################################################>###############................
+SYNTH board_900 30 30 1
+BOARD @sssssssssssssssssssssssssssss>sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
+I 0 1 1 0 0 0 0 .sssssssssssssssssssssssssssss>sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
+S R 0 1 1 0 0 0 0 .sssssssssssssssssssssssssssss>sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
+S A 1 1 0 0 0 0 1 ..............................>.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+S D 31 2 0 0 0 0 1 ..............................>.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+S L 30 3 0 1 0 0 1 ..............................>.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+SYNTH undo_branch 4 1 2
+BOARD @ds>
+I 0 1 2 0 0 0 0 .ds>
+S R 0 1 2 0 0 0 0 .ds>
+S A 1 1 1 0 0 0 1 ..s>
+S R 1 1 1 0 0 0 1 ..s>
+S A 2 1 0 0 0 0 2 ...>
+S R 3 1 0 1 0 0 2 ...>
+S B 1 1 1 0 0 0 1 ..s>
+S A 2 1 0 0 0 0 2 ...>
+S B 1 1 1 0 0 0 1 ..s>
+S B 0 1 2 0 0 0 0 .ds>
+S B 0 1 2 0 4 0 0 .ds>
+SYNTH retry_restart 4 1 2
+BOARD @ds>
+I 0 1 2 0 0 0 0 .ds>
+S R 0 1 2 0 0 0 0 .ds>
+S A 1 1 1 0 0 0 1 ..s>
+S S 0 1 2 0 0 0 0 .ds>
+S R 0 1 2 0 0 0 0 .ds>
+S A 1 1 1 0 0 0 1 ..s>
+SYNTH rejected_no_history 4 1 1
+BOARD s@o>
+I 1 1 1 0 0 0 0 s.o>
+S R 1 1 1 0 0 0 0 s.o>
+S A 1 1 1 0 2 2 0 s.o>
+S B 1 1 1 0 4 0 0 s.o>

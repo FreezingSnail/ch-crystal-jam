@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 234",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgaq",
+  "rows": [
+    "oo+a+ooqq+++",
+    "++++++o+++++",
+    "oa+rodoo+>++",
+    "oo+oo++o++++",
+    "o++o+o++ooo+",
+    "osg@+++oodo+",
+    "o+og+++o+++o",
+    ".+rg+ro+++++",
+    ".+o++++ooo++"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "UUUUUDDLLRRDDDLLDDRUURUUURRRURRRD",
+  "alternate": "LLUUURURUDDDDDLDLDRUURUUURRRRRR",
+  "choices": 7,
+  "plans": 22,
+  "seed": 71106,
+  "attempt": 12461
+}

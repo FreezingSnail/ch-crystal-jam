@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 208",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatw",
+  "rows": [
+    "dodoo++ora",
+    "+++o+o+++s",
+    "+++g+++g+o",
+    "+o.o++ooo+",
+    "++wwo++ao+",
+    "ot@d+++o+r",
+    "so++oo.>oo",
+    "+o+++o++++"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "ULLDRRRRRRRRULUUUURDLDDDDLLLLLLLDURRRRRRRD",
+  "alternate": "LRRURRRRUUUURDLDDDLLLLLUURRRRRDDDD",
+  "choices": 4,
+  "plans": 42,
+  "seed": 71105,
+  "attempt": 17797
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 118",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "o++s>w.+++",
+    "oo+++o++++",
+    "+o++++w@d+",
+    "+ooo+o+ao.",
+    "+o++++r++d",
+    "+o+gooo+o+",
+    "+o+g+o+dr+",
+    "+qsto+++ao"
+  ],
+  "minimum": 8,
+  "limit": 9,
+  "route": "DLDRDRDDLLLLLUUUUUUURRL",
+  "alternate": "LUULRDDRDDDRDDLLLLLUUUUUUUR",
+  "choices": 3,
+  "plans": 71,
+  "seed": 71102,
+  "attempt": 19322
+}

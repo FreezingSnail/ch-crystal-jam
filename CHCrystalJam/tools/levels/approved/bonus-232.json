@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 232",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "++.+w++oo",
+    "oo+++wo+a",
+    "+++g++d+o",
+    "d++++d@s+",
+    "+qr.d++ao",
+    "+o+>g++o+",
+    "+ooort+++",
+    "+o+++o+oo"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "UULRDDRDDDDLLLUUUUUUURRRRDLLDDLDLLLRD",
+  "alternate": "LUULLDURRDDRRLLUULLDDDLRDDDRUUL",
+  "choices": 5,
+  "plans": 144,
+  "seed": 71106,
+  "attempt": 17343
+}

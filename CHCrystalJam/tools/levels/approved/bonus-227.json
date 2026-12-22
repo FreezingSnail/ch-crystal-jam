@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 227",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "+++od++o++a",
+    "+odoo++++++",
+    "+oo+oo++o++",
+    "+r+++++o++o",
+    "+o.o++a+++o",
+    "+++++++oooo",
+    "+++st+r@+t+",
+    "oo>o.+og+o+",
+    "+o+o+ooogo+"
+  ],
+  "minimum": 8,
+  "limit": 9,
+  "route": "LUURRRDDDLLLLLLURRRRDRDULLLLLL",
+  "alternate": "DULDLLLURRRRDDRRUUUUUUUURDDDDDDLLLDLLLLL",
+  "choices": 5,
+  "plans": 26,
+  "seed": 71105,
+  "attempt": 10028
+}

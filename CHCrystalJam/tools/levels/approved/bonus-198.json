@@ -1,0 +1,27 @@
+{
+  "name": "Super Expert 198",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatq",
+  "rows": [
+    "+o+o+o++++oo+",
+    "++++++++o+or+",
+    "+o+oooao++os+",
+    "+++++oo++++s+",
+    "+d+d++qq+o+++",
+    "ooo++o++g@doo",
+    "+++>+++ood+o+",
+    "+g.+++ogo+a+o",
+    "o++++++o++t++",
+    "oo++++o+r+r.+"
+  ],
+  "minimum": 8,
+  "limit": 8,
+  "route": "DULLLUDLLDLDLLRRUURRRRRRDDDDLULUUUUULUDDDLDLL",
+  "alternate": "LLLURULUDDDLDLDLLLRRUURRRRRRDDDLLUUULLDLL",
+  "choices": 5,
+  "plans": 27,
+  "seed": 71104,
+  "attempt": 16832
+}

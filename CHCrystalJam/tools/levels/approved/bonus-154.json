@@ -1,0 +1,27 @@
+{
+  "name": "Super Expert 154",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "+ow+++>+g.+++",
+    "++ooo++ro+ot+",
+    "++q++o+oa++++",
+    "+o++++o++a+o+",
+    "++r+oo+or@+go",
+    "+owo++o+oo+++",
+    "+g++doood.+o+",
+    "+o+oooo+o++oo",
+    "ooooo++oo+++o",
+    "+++so+++o+ooo"
+  ],
+  "minimum": 8,
+  "limit": 9,
+  "route": "URRRDLLLLLLLLLULUUURRRRRDURRRRDDDDLLLLLLLLDLLDUUUUUURRRRR",
+  "alternate": "LURUUULLDDDDDLLLLLLDURRRRRRRRRRUDLLLLLLLLLLDDDDRRLLUUUUUUUURURRRR",
+  "choices": 5,
+  "plans": 142,
+  "seed": 71103,
+  "attempt": 17718
+}

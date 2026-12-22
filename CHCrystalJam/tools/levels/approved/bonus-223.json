@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 223",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "++oo+o+o++",
+    "++++++.++o",
+    "++++aooso+",
+    "ow+oodgd++",
+    "++odw@t.so",
+    "o+aoo++++o",
+    "+o+o++r+++",
+    "qo>roogoo+"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "RRULDLLRRRDDLDLLLL",
+  "alternate": "LUURRRDLDRRLDDDLLLLLLLRR",
+  "choices": 5,
+  "plans": 23,
+  "seed": 71105,
+  "attempt": 20773
+}

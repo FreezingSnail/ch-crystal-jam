@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 219",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgaq",
+  "rows": [
+    "oo+++++o++",
+    "s++++o++o+",
+    "++oo++++o+",
+    "+o++g+dg++",
+    "+++++++ooo",
+    "od++r@++++",
+    "+o+osqa+++",
+    "oo+r.++++>",
+    "++.++qaooo"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "LDLDRDRRUURRUUULRDDDRD",
+  "alternate": "DLLDRDRRUURRUUULRDDDRD",
+  "choices": 6,
+  "plans": 46,
+  "seed": 71105,
+  "attempt": 14869
+}

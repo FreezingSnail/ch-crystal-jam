@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 190",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatqw",
+  "rows": [
+    "+o+o++w++o+",
+    "+o+oooo++++",
+    "d+o+t@+ooao",
+    "+++a.g+gros",
+    "+o+o.++oo+q",
+    "+oodo+o++o+",
+    "+o>+++o++++",
+    "++w++ro+o++",
+    "o+oo++ooo+o"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "DDLLUDDLDDU",
+  "alternate": "LDLDURRLDLLDDDU",
+  "choices": 3,
+  "plans": 88,
+  "seed": 71104,
+  "attempt": 19125
+}

@@ -1,6 +1,18 @@
-
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db
 .beads-credential-key
 .beads/proxieddb/
+.beads.gate.lock
+
+# Build and generated artifacts
+target/
+build/
+dist/
+out/
+*.zip
+*.ppm
+*.sav
+
+# Generated browser soundtrack bundle
+CHCrystalJam/prototypes/music/tracks.js

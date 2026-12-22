@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coreward — Solutions</title>
+<meta name="description" content="Coreward puzzle solutions directory.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<img class="masthead" src="./assets/crystal-masthead.svg" alt="" width="320" height="96">
+<p class="site-title">COREWARD</p>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<h1>Solutions</h1>
+<p>Browse all 250 campaign puzzles, reveal hints step by step, and replay each route on its map.</p>
+<div id="solutions-app" data-maps-url="./maps.json">
+<div id="maps-error" class="panel" role="alert" hidden>
+<h2>Maps could not be loaded</h2>
+<p id="maps-error-text">Could not load puzzle maps. The directory and download links remain available. Please retry.</p>
+<button id="retry-button" type="button">Retry</button>
+<p><a href="./index.html">Play Coreward</a> · <a href="./coreward.chgame" download>Download Coreward</a></p>
+</div>
+<section class="panel" aria-labelledby="directory-heading">
+<h2 id="directory-heading">Puzzle directory</h2>
+<p id="directory-landing">Select a puzzle number to view its guide. Links use the global puzzle number, for example <a href="#42">42</a>.</p>
+<div class="search-row">
+<label for="puzzle-search">Search puzzles by number or name</label>
+<input id="puzzle-search" type="search" aria-label="Search puzzles by number or name" placeholder="Number or name, e.g. 42 or dirt">
+<span id="search-count" aria-live="polite">250 puzzles</span>
+</div>
+<p id="search-no-results" hidden>No puzzles match your search.</p>
+<div id="solutions-directory" class="directory"></div>
+</section>
+<section id="solution-guide" class="panel" aria-labelledby="selected-heading" hidden>
+<h2 id="selected-heading">Puzzle guide</h2>
+<p id="selected-info"></p>
+<p><a id="prev-puzzle" href="#1">← Previous puzzle</a> · <a id="next-puzzle" href="#2">Next puzzle →</a></p>
+<div class="map-stack" id="map-stack">
+<div id="board-wrap" class="board-wrap"></div>
+<div id="route-wrap" class="route-wrap"></div>
+</div>
+<p id="hint-text" class="hint-text"></p>
+<div class="controls" aria-label="Solution controls">
+<button id="show-hint" type="button">Show hint</button>
+<button id="show-full-solution" type="button">Show full solution</button>
+<button id="hide-solution" type="button">Hide solution</button>
+<button id="step-back" type="button">Back</button>
+<button id="step-next" type="button">Next</button>
+<button id="play-pause" type="button">Play</button>
+<button id="reset-guide" type="button">Reset</button>
+</div>
+<div class="slider-row">
+<label for="step-slider">Solution step</label>
+<input id="step-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Solution step">
+<output id="step-output" for="step-slider">Step 0</output>
+</div>
+<p id="step-status" class="step-status" aria-live="polite">Select a puzzle from the directory.</p>
+<div id="move-list-wrap" hidden>
+<h3>Moves</h3>
+<ol id="move-list" class="move-list"></ol>
+</div>
+<section aria-labelledby="legend-heading">
+<h3 id="legend-heading">Legend</h3>
+<div id="tile-legend"></div>
+</section>
+</section>
+<noscript><p>Solutions need JavaScript enabled to load puzzle maps. You can still <a href="./index.html">return to Play</a> or <a href="./coreward.chgame" download>download Coreward</a>.</p></noscript>
+</div>
+</main>
+<footer class="site-footer">
+<p>Coreward</p>
+<nav aria-label="Footer">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+</ul>
+</nav>
+<p>An original crystal-drilling puzzle game for CHGame.</p>
+</footer>
+<script src="./solutions.js" defer></script>
+</body>
+</html>

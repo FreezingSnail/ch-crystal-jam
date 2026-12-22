@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture player</title>
+</head>
+<body>
+<h1>Fixture player</h1>
+<p>rom: <span id="rom"></span></p>
+<p>board: <span id="board"></span></p>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  document.getElementById('rom').textContent = params.get('rom') || '';
+  document.getElementById('board').textContent = params.get('board') || '';
+})();
+</script>
+</body>
+</html>

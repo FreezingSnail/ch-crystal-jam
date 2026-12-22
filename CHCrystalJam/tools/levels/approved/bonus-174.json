@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 174",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatq",
+  "rows": [
+    "+o+o+>g+++",
+    "++ooa+g+.t",
+    "o++o++++++",
+    "+d+++s+oqo",
+    ".+++++dqo+",
+    "+o++od@+++",
+    "o+oorordo+",
+    "+o+++a++++"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "URLDLDLURUUUUURRRRDDDLLDLDDUUULUUU",
+  "alternate": "LDLURUUUUURLDRLDDDDRDURUDLLUUUUU",
+  "choices": 5,
+  "plans": 31,
+  "seed": 71104,
+  "attempt": 12889
+}

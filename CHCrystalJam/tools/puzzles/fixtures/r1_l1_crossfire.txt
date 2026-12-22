@@ -1,0 +1,17 @@
+name=Crossfire
+region=1
+level=1
+budget=13
+spent=12
+route=DRRDRDDUUULLLLLDDDDDRR
+changed=0,1,2,6,7,8,9,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,26,28,29,30,32,33,34,37,38,39,42,43,44,46,47,48,50,51,52,53,55,56,57,59,60,61,62,64,65,66,68,69,70
+crystal_count=8
+rows=
+dd+oooddo
+dr+o@o+rd
+o+rdodr+o
+o+o+d++od
+dd+dddodd
+d+ro#o+rd
+oor++dr+o
+dddo>oddd

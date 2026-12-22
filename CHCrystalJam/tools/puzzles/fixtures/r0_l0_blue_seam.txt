@@ -1,0 +1,17 @@
+name=Blue seam
+region=0
+level=0
+budget=12
+spent=10
+route=RRDRRRDDDDDDRRR
+changed=1,2,11,12,13,14,23,32,33,41,48,49,50,59,68,69,70
+crystal_count=11
+rows=
+@ddoooddo
+o+dssso+d
+ddoodsood
+o++ddssdo
+oddoo++dd
+dd+sssddo
+oooddso+d
+dddoosdd>

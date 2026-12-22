@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 161",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "+oor+d+o+o",
+    "++++++oo++",
+    "+o+oo++o+o",
+    "s+.dd+++++",
+    "o++@d+++>o",
+    "sr+t.g++t+",
+    "++a+oaoo+o",
+    "+++og++o+o",
+    "++o++o++++"
+  ],
+  "minimum": 8,
+  "limit": 8,
+  "route": "RDRDULULLUUUURDLDDDRRDLULULLRRDRRDDDUURRRRU",
+  "alternate": "DULLLUDRRRDRDDRUUDRRRUU",
+  "choices": 5,
+  "plans": 58,
+  "seed": 71103,
+  "attempt": 7842
+}

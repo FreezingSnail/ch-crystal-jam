@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 165",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgaq",
+  "rows": [
+    "++o+++ooo++d",
+    "+o.ooo+o+o++",
+    "o>+oo+o+++++",
+    "+o+oooor++++",
+    "oaoo++q+r+++",
+    "+o+++s@+.+g+",
+    "++++++dog+go",
+    "+++o+or+++++",
+    "++oodqoao+++"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "DDURRUUULLLLUULLLRRRDDRRRRRDDRLUULLLLLUULLLD",
+  "alternate": "UULLRRDDDURRRRDULLLLDDUUUULLUULLLD",
+  "choices": 4,
+  "plans": 138,
+  "seed": 71103,
+  "attempt": 14933
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coreward · Track viewer</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<main>
+    <header><strong>◆ Coreward</strong> Track viewer</header>
+    <div id="tracks" role="group" aria-label="Select track"></div>
+    <section aria-labelledby="title">
+        <small id="placement"></small>
+        <h1 id="title"></h1>
+        <p id="style"></p>
+        <p id="credit" hidden></p>
+        <p id="seed" hidden></p>
+        <div class="scope">
+            <div id="labels"></div>
+            <div class="plot">
+                <div id="lanes"></div>
+                <div id="head"></div>
+                <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Playback position in seconds">
+            </div>
+        </div>
+        <div class="controls">
+            <button id="play">Play</button>
+            <label><input type="checkbox" id="loop" > Repeat track</label>
+            <span id="time"></span>
+        </div>
+        <audio></audio>
+        <div role="alert" id="error"></div>
+    </section>
+    <footer>Channel volume · 50 Hz <span id="bytes"></span></footer>
+</main>
+<script src="tracks.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

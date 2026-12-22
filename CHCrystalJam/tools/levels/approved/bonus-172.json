@@ -1,0 +1,27 @@
+{
+  "name": "Super Expert 172",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgatw",
+  "rows": [
+    "o+++go+o+++++",
+    "o++o+++++++++",
+    "oroo+++++o+++",
+    "ogooaror.+d+o",
+    "og++++++o++d+",
+    "+o+wo++a++>o+",
+    "++d@++owo++o+",
+    "+++ts++o+o+oo",
+    "++oo+o++++.+o",
+    "ooo++o++++++o"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "ULLLURRRRRRRRULLLDLLLLURDRRDDDURRRRRRU",
+  "alternate": "LDURULLUDRDDRUURRRUULRRDDDRRRU",
+  "choices": 7,
+  "plans": 158,
+  "seed": 71104,
+  "attempt": 17247
+}

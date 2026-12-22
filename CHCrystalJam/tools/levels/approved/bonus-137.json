@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 137",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "+sg+++d+o",
+    "++>++rdtd",
+    "+ao++r@++",
+    "++o+god+s",
+    "+.++++o++",
+    "aoo++o+o+",
+    "otoo.++++",
+    "++oo+++o+"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "LURRRDDUULLDDLLLLLDDLUUUUURLDDRLUURRD",
+  "alternate": "URLLRRRDDUULLDDLLLLLDDLUUUUURLDDRLUURRD",
+  "choices": 5,
+  "plans": 146,
+  "seed": 71102,
+  "attempt": 14287
+}

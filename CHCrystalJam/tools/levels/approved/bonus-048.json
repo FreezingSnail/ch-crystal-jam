@@ -1,0 +1,26 @@
+{
+  "name": "Expert 48",
+  "mode": 2,
+  "profile": "Expert",
+  "gems": "sga",
+  "conductive": true,
+  "limit": 9,
+  "rows": [
+    "+o+++ooo++o+",
+    "+++og+d++ooo",
+    "o++aga@d+o+o",
+    "oo..ooo+o+..",
+    "++++s++o++++",
+    "++ogo+oodo++",
+    "++ssg+d+++o+",
+    "o>o+ooa+ooo+",
+    "+++o+++++++o"
+  ],
+  "route": "LULDDDDDRRDLLLLUDL",
+  "miss": "UUDDRLLULLDURDDDDDL",
+  "plans": 1,
+  "seed": 71200,
+  "attempt": 531,
+  "hint": "Aim left for the first cut. Check which crystals you can approach from more than one side.",
+  "insight": "Only one opening works. The solver found 1 winning cut sequence, ignoring free walks."
+}

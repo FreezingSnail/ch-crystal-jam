@@ -1,0 +1,26 @@
+{
+  "name": "Super Expert 168",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgaq",
+  "rows": [
+    "++++++++++",
+    "+oo++oaq+r",
+    "o++qgs++d+",
+    "++o++@o+og",
+    "++od+a++++",
+    "++s+o.+o++",
+    ">+or+.o+oo",
+    "o+ooooo+o+",
+    "++oo+oooo+"
+  ],
+  "minimum": 9,
+  "limit": 9,
+  "route": "RLDURUUDLDDLLDDUULLLDD",
+  "alternate": "ULLRRRUDLDDDDLDLLLLU",
+  "choices": 6,
+  "plans": 30,
+  "seed": 71103,
+  "attempt": 15671
+}

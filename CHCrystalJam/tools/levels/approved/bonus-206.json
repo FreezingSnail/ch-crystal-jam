@@ -1,0 +1,25 @@
+{
+  "name": "Super Expert 206",
+  "profile": "Super Expert",
+  "mode": 0,
+  "conductive": true,
+  "gems": "srgat",
+  "rows": [
+    "r.+a+d+o+",
+    "++o++o+++",
+    "+ot@d++++",
+    "+ag+o++++",
+    "+oot+ooss",
+    "+g+++d+r+",
+    "++o+.>+++",
+    "o++++o+o+"
+  ],
+  "minimum": 9,
+  "limit": 10,
+  "route": "LLUURRDDLLDRRRRRRDULLLLDDLLRRRDR",
+  "alternate": "UUDDLDDRLDLRURRDDR",
+  "choices": 3,
+  "plans": 135,
+  "seed": 71105,
+  "attempt": 2725
+}
