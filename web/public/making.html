@@ -25,32 +25,50 @@
 <main id="main">
 <article class="build-story">
 <h1>Making Coreward</h1>
-<p>Coreward began with a mining experiment on a circular map. The game that shipped asks a smaller question on every turn. Can you reach every crystal and still afford to drill your way out?</p>
+<p>Coreward started as a browser experiment about mining a circular world. In the puzzle version, walking is free and every cut costs energy.</p>
 <section class="panel">
-<h2>From browser to handheld</h2>
-<p>The browser prototype gave us a place to try layouts and chain reactions. Walking through a tunnel is free. Drilling costs energy, so opening one well-placed tunnel can change the rest of a solution.</p>
-<p>The campaign exporter packs the same 250 boards for the C++ game on both revisions of CHGame. An exact solver checks the minimum energy for each perfect clear. On the handheld, a single bit remembers whether you finished each puzzle, so the whole campaign fits in 32 bytes of save data.</p>
+<h2>What counts as a perfect clear?</h2>
+<p>In the second puzzle, Sapphire Seam, six crystals touch edge to edge. Drill up once and the whole seam clears.</p>
+<figure class="seam-pair">
+<img src="./assets/seam-0.svg" alt="Six blue crystals form a bent path from the drill to the portal">
+<img src="./assets/seam-1.svg" alt="The drill has moved up one space. All six crystals are gone.">
+<figcaption>Sapphire Seam before and after the first cut. The remaining six moves are free.</figcaption>
+</figure>
+<p>The route takes seven moves and costs one energy. The solver checks whether a cheaper route exists. The lowest possible cost sets the target for <strong>PERFECT</strong>.</p>
+<p>The browser and both CHGame revisions use the same 250 boards. The handheld saves one completion bit per puzzle, so 32 bytes cover the campaign.</p>
 </section>
 <section class="panel">
-<h2>Lowpoly Modeler</h2>
-<p>Look at the spinning drill above. The camera moves around the model in 22.5-degree steps. An orthographic view keeps the near and far wheels at the same scale, and turning off antialiasing keeps the paint colors distinct.</p>
-<p>The gameplay drill comes from the side view in the middle of that turn. The tile packer samples it onto an 11 × 11 grid and redraws the nose so you can tell which way you’re aiming.</p>
-<p><a href="./compression.html">Compare the renders with the packed sprites</a></p>
+<h2>From Lowpoly Modeler to the board</h2>
+<p>In <a href="https://github.com/FreezingSnail/lowpoly-modler">Lowpoly Modeler</a>, the camera moves around the rig in 22.5° steps. An orthographic camera keeps the wheels the same size at any distance. With antialiasing off, the edges keep their original paint colors.</p>
+<figure class="rig-stages">
+<span class="rig-render" role="img" aria-label="Side view of the original model"></span>
+<span class="rig-menu" role="img" aria-label="Side view reduced to the menu sprite"></span>
+<img src="./assets/rig.svg" alt="Board sprite with a larger, sharper drill tip">
+<figcaption>Side view · 20 × 14 menu sprite · 11 × 11 board sprite</figcaption>
+</figure>
+<p>The board sprite starts with the fifth menu frame. The packer drops selected rows and columns, then replaces the tip with a hand-drawn, seven-row pattern. That sharp point tells you which tile you’ll cut.</p>
+<p><a href="./compression.html">How the sprites fit in flash</a></p>
 </section>
 <section class="panel">
-<h2>ATM music on a buzzer</h2>
-<p>The title theme and ten puzzle tracks live in flash as four-channel ATMlib2 scores. AtmFx reads the notes and effects and synthesizes the sound as you play. Pause during a puzzle and the four meters show what each channel is doing.</p>
-<p>The music tools use puzzle traces to generate shared patterns. Before the scores go into the game, a host build plays through all eleven with the same player used on the handheld. The busiest tick executes 44 of the player’s 64 allowed commands.</p>
+<h2>The first puzzle sets the tune</h2>
+<p>The opening puzzle, Dirt First, supplies the notes for <em>Basalt</em>. The music script takes eight tiles from each of two rows and reads them as a 16-step bar.</p>
+<figure>
+<img src="./assets/basalt-bar.svg" alt="Sixteen steps from the first two rows. Stone plays cyan notes and basalt plays longer gold notes. Pink kick hits land every four steps.">
+<figcaption>Bar 3 of Basalt. Higher marks mean higher notes. Pink marks the kick drum.</figcaption>
+</figure>
+<p>Stone plays E-flat. Basalt plays a louder, longer G. Every other step rises another seven semitones, so even a stretch of identical rock has a melody.</p>
+<p>The ATMlib2 score gives the melody, bass, kick and noise percussion one channel each. Repeated bars share a single copy. <a href="https://github.com/FreezingSnail/CH-ATM2/tree/main/AtmFx">AtmFx</a> reads the score from flash and synthesizes all four parts on the buzzer. The 24 bars of <em>Basalt</em> take 703 bytes.</p>
+<p>The <a href="https://github.com/FreezingSnail/CH-ATM2">CH-ATM2 demo</a> shows the player running on CHGame. For Arduboy FX, see <a href="https://github.com/FreezingSnail/ATMlib2FX">ATMlib2FX</a>.</p>
 </section>
 <section class="panel">
-<h2>LLM sessions behind the soundtrack</h2>
-<p>The track viewer credits DeepSeek with two pieces. Both use 24 bars, but they spend their space differently. Use Left or Right in the pause menu to cycle through the tracks.</p>
+<h2>Two tracks by DeepSeek</h2>
+<p>DeepSeek wrote two 24-bar tracks for the game. Pause and press Left or Right to switch songs.</p>
 <h3>Prism · 1,246 bytes</h3>
-<p>A punchy, minimal techno loop. Listen for how quickly the beat comes back around. One pass lasts 40.32 seconds.</p>
+<p>A minimal techno loop lasting 40.32 seconds.</p>
 <h3>Facet · 1,899 bytes</h3>
-<p>Listen for the pulsing arpeggios against the swelling chords. The lead bends with vibrato while the backing pulses in volume. Rapid bursts of noise fill the gaps. One pass lasts 47.23 seconds.</p>
+<p>Over 47.23 seconds, the lead wavers in pitch while the chords swell in volume. Short bursts of repeated noise make the drum fills.</p>
 </section>
-<p><a href="./index.html">Play Coreward</a></p>
+<p><a href="./index.html">Play Coreward</a> · <a href="https://github.com/FreezingSnail/ch-crystal-jam">Coreward source on GitHub</a></p>
 </article>
 </main>
 <footer class="site-footer">

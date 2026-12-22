@@ -25,42 +25,53 @@
 <main id="main">
 <article class="build-story">
 <h1>Sprite compression</h1>
-<p>The title screen shows the drill turning through 16 angles. The cartridge stores nine. Once the drill turns halfway around, the player sees the same intermediate views in reverse order, flipped horizontally.</p>
+<p>The menu drill turns through 16 angles. Nine drawings take it halfway around. For the other seven angles, the game plays the middle frames backward and flips each one left to right.</p>
 <section class="panel">
-<h2>From model to 20 × 14 pixels</h2>
+<h2>Keeping the lights on</h2>
 <figure>
-<img src="./assets/driller.png" alt="Nine views of the drill rig at 22.5-degree intervals">
-<figcaption>Lowpoly Modeler renders, 120 × 120 pixels each</figcaption>
+<img src="./assets/driller.png" alt="Nine detailed views of the rig from front to back">
+<img src="./assets/driller-packed.png" alt="The same nine views reduced to sprites with the lamps and visor still visible">
+<figcaption>Each 120 × 120 render becomes a 20 × 14 sprite.</figcaption>
 </figure>
+<p>The packer crops each view to 120 × 84 pixels, then picks one color per 6 × 6 block. The most common color wins, but bright pixels count twice. That keeps the lamps and visor visible.</p>
+</section>
+<section class="panel">
+<h2>25 blank pixels in two bytes</h2>
+<p>The first sprite starts with a blank row and five more transparent pixels. Run-length encoding records how long a color lasts, even across a row break.</p>
 <figure>
-<img src="./assets/driller-packed.png" alt="The same nine views reduced to chunky pixels with bright lamps and a cyan visor">
-<figcaption>Menu sprite sheet, enlarged to show individual pixels</figcaption>
+<img src="./assets/runs.svg" alt="Row one contains 16 cyan squares and four purple. Row two starts with five purple, then ten gold and five gray.">
+<figcaption><b class="run-one">FF · 16 clear</b> &nbsp; <b class="run-two">8F · 9 clear</b> &nbsp; <b class="run-three">9B · 10 gold</b></figcaption>
 </figure>
-<p>The packer crops each view to 120 × 84 pixels. Each block of 6 × 6 samples votes for one color. Bright details like the visor glint get two votes per sample so they survive the reduction.</p>
+<p>Read each byte as two hexadecimal digits. The right digit picks the color (F means transparent). The left counts repeats after the first pixel. So <code>8F</code> draws nine clear pixels, four on one row and five on the next.</p>
+<p>All nine frames take 646 bytes of runs and 18 bytes of frame offsets. That’s <strong>664 bytes</strong>, down 47% from 1,260 bytes at four bits per pixel.</p>
 </section>
 <section class="panel">
-<h2>One byte can draw 16 pixels</h2>
-<p>The first frame starts with 25 transparent pixels. Run-length encoding stores them as two bytes, <code>FF 8F</code>. The right digit is the color, where hexadecimal F means transparent. The left digit counts extra copies after the first pixel.</p>
-<p><code>FF</code> draws 16 transparent pixels and <code>8F</code> draws nine more. The first row is only 20 pixels wide, so the run continues onto the next row.</p>
-<p>At four bits per pixel, nine frames would take 1,260 bytes. The runs take 646 bytes, plus 18 bytes for the starting positions of the frames. That’s <strong>664 bytes total</strong>, a 47% saving.</p>
+<h2>One shape, two palettes</h2>
+<figure>
+<img src="./assets/gem-turn.svg" alt="Topaz above aquamarine at six angles. The different front faces narrow to identical outlines in the fourth column.">
+<figcaption>Topaz above aquamarine. At 90° (fourth column), even the facets line up.</figcaption>
+</figure>
+<p>Each pixel picks one of four entries in a palette. For gems, those are transparent, shadow, body and highlight. The game draws the white sparkle separately.</p>
+<p>Four choices fit in two bits. An 11 × 11 frame takes 242 bits, rounded up to 31 bytes. When two frames use the same pattern of indices, the packer stores it once and lets each gem supply its own colors.</p>
+<dl class="byte-count">
+<dt>79 distinct shapes</dt><dd>2,449 bytes</dd>
+<dt>91 frame references</dt><dd>91 bytes</dd>
+<dt>14 palettes</dt><dd>56 bytes</dd>
+<dt>Offsets and timing</dt><dd>30 bytes</dd>
+<dt>Four-bit drill sprite</dt><dd>61 bytes</dd>
+<dt>Total for puzzle sprites</dt><dd>2,687 bytes</dd>
+</dl>
 </section>
 <section class="panel">
-<h2>Seven gems share their shapes</h2>
-<p>Each gem turns through 12 views. Its frames share a palette of three colors and transparency. The renderer adds the white glint separately. That leaves just four choices per pixel, so a single byte holds four pixels.</p>
-<p>An 11 × 11 shape needs 31 bytes. The packer compares the pixel patterns before applying color, so two frames with different palettes can point to the same shape.</p>
-<ul>
-<li>79 unique shapes × 31 bytes = 2,449 bytes</li>
-<li>91 frame references and 14 four-color palettes = 147 bytes</li>
-<li>Tile offsets and rotation timing = 30 bytes</li>
-<li>Gameplay drill with ten palette entries = 61 bytes</li>
-</ul>
-<p>That brings the terrain, portal, gems and gameplay drill to <strong>2,687 bytes</strong>. The drill gets four bits per pixel to keep its extra colors.</p>
+<h2>Short codes for common rock</h2>
+<p>The board exporter reads tiles from left to right. Basalt takes one bit, stone two and dirt five. These three tiles fill exactly one byte.</p>
+<figure>
+<div class="bit-row"><span>0</span><span>10</span><span>11000</span></div>
+<figcaption>Basalt · Stone · Dirt</figcaption>
+</figure>
+<p>The decoder stops at the first complete code. A leading zero always means basalt, so it can move straight to the next bit. Each board also stores its length so the game can skip unopened puzzles. All 250 boards fit in <strong>6,589 bytes</strong>.</p>
 </section>
-<section class="panel">
-<h2>250 puzzles in 6,589 bytes</h2>
-<p>The boards use shorter codes for common terrain. Basalt takes one bit (<code>0</code>) and stone takes two (<code>10</code>). A row of eight basalt tiles fits in a single byte. Rarer tiles like the exit take six bits. Each board records its length so the game can skip straight past earlier puzzles and unpack only the one you picked.</p>
-</section>
-<p>Next up · <a href="./making.html">Making Coreward</a></p>
+<p><a href="./making.html">Making Coreward</a></p>
 </article>
 </main>
 <footer class="site-footer">

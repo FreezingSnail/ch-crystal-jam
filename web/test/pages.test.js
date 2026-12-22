@@ -1,5 +1,8 @@
 'use strict';
 
+const makingLinks = [
+  'lowpoly-modler', 'CH-ATM2/tree/main/AtmFx', 'CH-ATM2', 'ATMlib2FX', 'ch-crystal-jam',
+].map(repo => 'https://github.com/FreezingSnail/' + repo);
 const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame';
 // Pages delivery acceptance: workflow contract, clean artifact build,
 // origin + nested-subpath serving, fixture-player decoding, and local
@@ -347,7 +350,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
       const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1])
         .filter((r) => r && !r.startsWith('#') && r !== 'about:blank');
       for (const ref of refs) {
-        if (ref === releaseUrl) continue;
+        if (ref === releaseUrl || (doc === 'making.html' && makingLinks.includes(ref))) continue;
         const resolved = new URL(ref, docUrl);
         assert.equal(resolved.origin, origin, `${ref} stays local`);
         assert.ok(resolved.pathname.startsWith(`${prefix}/`), `${ref} resolves under ${prefix}: ${resolved.pathname}`);
@@ -478,3 +481,8 @@ function guideAcceptance(S, maps) {
   assert.equal(extract(indexHtml, 'header'), extract(solHtml, 'header'), 'shared header');
   assert.equal(extract(indexHtml, 'footer'), extract(solHtml, 'footer'), 'shared footer');
 }
+
+test('Making Coreward links to the project and tools on GitHub', () => {
+  const html = read(path.join(PUB, 'making.html'));
+  for (const url of makingLinks) assert.ok(html.includes(`href="${url}"`), url);
+});

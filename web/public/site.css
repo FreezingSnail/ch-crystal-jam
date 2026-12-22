@@ -138,3 +138,42 @@ a.is-disabled { opacity: 0.5; }
 .build-story figure { margin: 1rem 0; }
 .build-story img { display: block; width: 100%; image-rendering: pixelated; }
 .build-story figcaption { font-size: 0.875rem; text-align: center; }
+.build-story figcaption { margin-top: .75rem; }
+.build-story figure { background: #08081a; padding: .75rem; }
+.seam-pair, .rig-stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  column-gap: 5%;
+}
+.seam-pair img { max-width: 188px; }
+.seam-pair figcaption, .rig-stages figcaption { grid-column: 1 / -1; }
+.rig-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rig-stages span {
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("./assets/driller.png") center / 900% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.rig-stages .rig-menu {
+  background-image: url("./assets/driller-packed.png");
+  aspect-ratio: 20 / 14;
+}
+.run-one { color: var(--cyan); }
+.run-two { color: #cf88ff; }
+.run-three { color: var(--gold); }
+.byte-count { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; }
+.byte-count dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.byte-count :nth-last-child(-n+2) { color: var(--gold); font-weight: bold; }
+.bit-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 5fr;
+  gap: .25rem;
+  text-align: center;
+  font: bold 1.25rem/2 monospace;
+  color: #08081a;
+}
+.bit-row span { background: var(--cyan); letter-spacing: .2em; }
+.bit-row span:first-child { background: #cf88ff; }
+.bit-row span:last-child { background: var(--gold); }
