@@ -1,6 +1,6 @@
 'use strict';
 
-const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest';
+const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -61,7 +61,7 @@ test('index player iframe and fallbacks', () => {
   assert.match(indexHtml, /<iframe id="game-frame"[^>]*title="Coreward game player"[^>]*allowfullscreen/);
   assert.match(indexHtml, /Click the game to use the keyboard/);
   assert.match(indexHtml, /id="player-direct-link"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>Open player in new tab<\/a>/);
-  assert.ok(indexHtml.includes(`href="${releaseUrl}">Download Coreward</a>`));
+  assert.ok(indexHtml.includes(`href="${releaseUrl}">Download Coreward (.chgame)</a>`));
   assert.match(indexHtml, /href="\.\/solutions\.html" target="_blank" rel="noopener">Stuck\? View solutions/);
   // fallback visible: not hidden via css/js
   assert.doesNotMatch(indexHtml, /player-direct-link"[^>]*hidden|style="display:\s*none"/);

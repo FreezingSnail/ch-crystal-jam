@@ -1,6 +1,6 @@
 'use strict';
 
-const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest';
+const releaseUrl = 'https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame';
 // Pages delivery acceptance: workflow contract, clean artifact build,
 // origin + nested-subpath serving, fixture-player decoding, and local
 // guide acceptance. No browser, no live external emulator, no remote host:
@@ -400,7 +400,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
   // fallback links remain visible in index (direct / download / solutions)
   const indexHtml = read(path.join(PUB, 'index.html'));
   assert.match(indexHtml, /id="player-direct-link"[^>]*>Open player in new tab<\/a>/);
-  assert.ok(indexHtml.includes(`href="${releaseUrl}">Download Coreward</a>`));
+  assert.ok(indexHtml.includes(`href="${releaseUrl}">Download Coreward (.chgame)</a>`));
   assert.match(indexHtml, /Stuck\? View solutions/);
   assert.doesNotMatch(indexHtml, /player-direct-link"[^>]*hidden/);
 

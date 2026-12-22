@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Test web site
+        run: node --test web/test/*.test.js
+      - name: Verify cart
+        run: python3 web/verify_cart.py web/public/coreward.chgame
+      - name: Publish coreward.chgame
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" web/public/coreward.chgame --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" web/public/coreward.chgame \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Coreward $TAG" \
+              --notes "Coreward standalone firmware cart for CHGame Rev0 and Rev1."
+          fi

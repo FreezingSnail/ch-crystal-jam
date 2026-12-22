@@ -28,6 +28,15 @@ writes `maps.json`. It fails on missing required public files
 This runs the cart verifier tests and the build tests, including
 negative cases with temporary fixture carts/directories.
 
+## Releases
+
+Pushing a `v*` tag runs `.github/workflows/release.yml`, verifies
+`web/public/coreward.chgame`, and attaches it to the GitHub release as
+`coreward.chgame`. That cart contains both Rev0 and Rev1 builds. The Pages
+site serves the same file for the hosted emulator; GitHub release asset
+responses do not include CORS headers, so the emulator cannot fetch them
+directly from the release URL.
+
 ## Verify the shipped cart
 
     python3 web/verify_cart.py web/public/coreward.chgame
