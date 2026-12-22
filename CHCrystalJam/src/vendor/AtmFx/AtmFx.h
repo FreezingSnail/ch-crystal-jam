@@ -70,8 +70,8 @@ inline bool playFlash(const uint8_t *stream, uint32_t len) {
 
 /* Four-channel ATMlib2 full score in game flash. Keep the bytes alive
  * through playback. Header errors return false, command errors stop playback. */
-inline bool playTracker(const void *score, uint32_t len) {
-    return atmfx_play_tracker(static_cast<const uint8_t *>(score), len) != 0;
+inline bool playTracker(const void *score, uint32_t len, uint8_t passes = 0) {
+    return atmfx_play_tracker_passes(static_cast<const uint8_t *>(score), len, passes) != 0;
 }
 
 /* Mount the card and install the SD seams. Once at boot, after gfx_begin(),

@@ -13,6 +13,7 @@ struct tracker_voice {
 static struct {
 	const uint8_t *score;
 	uint16_t len;
+	uint8_t passes_left;
 	struct tracker_voice voice[OSC_CH_COUNT];
 } tracker;
 
@@ -87,6 +88,12 @@ static void tracker_tick(uint8_t slot, void *priv)
 			osc_set_tick_rate(slot, atmlib_state.tick_rate);
 			return;
 		}
+		/* Stop before re-triggering the opening notes. The foreground can
+		 * load the next score on its next frame, outside the timer ISR. */
+		if (tracker.passes_left && --tracker.passes_left == 0) {
+			atm_fx_compact_stop();
+			return;
+		}
 		for (uint8_t n = 0; n < OSC_CH_COUNT; ++n) {
 			struct tracker_voice *v = &tracker.voice[n];
 			if (v->loop == 255) continue;
@@ -104,7 +111,7 @@ invalid:
 	atm_fx_compact_stop();
 }
 
-uint8_t atmfx_play_tracker(const uint8_t *score, uint32_t len)
+uint8_t atmfx_play_tracker_passes(const uint8_t *score, uint32_t len, uint8_t passes)
 {
 	atm_fx_compact_stop();
 	music_refill = NULL;
@@ -119,6 +126,7 @@ uint8_t atmfx_play_tracker(const uint8_t *score, uint32_t len)
 	}
 	tracker.score = score;
 	tracker.len = len;
+	tracker.passes_left = passes;
 	for (unsigned n = 0; n < OSC_CH_COUNT; ++n) {
 		uint8_t entry = score[header + 1 + n];
 		if (entry >= score[1]) return 0;
@@ -139,4 +147,9 @@ uint8_t atmfx_play_tracker(const uint8_t *score, uint32_t len)
 		osc_set_tick_callback(0, music_tick, NULL);
 	}
 	return 1;
+}
+
+uint8_t atmfx_play_tracker(const uint8_t *score, uint32_t len)
+{
+	return atmfx_play_tracker_passes(score, len, 0);
 }

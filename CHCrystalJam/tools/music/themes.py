@@ -62,13 +62,15 @@ def kit(grid, swing=False):
 
 def score(name, tempo, mods, parts):
     # Reuse identical bars across the entire arrangement, including rests.
+    bars = len(parts[0][1].replace(' ', ''))
+    assert bars in (16, 24, 32) and len(parts) == 4
     patterns = [None]*4
     for ch, (bank, form) in enumerate(parts):
         seq = [LOOP, ch, MOD, mods[ch]]
         if ch == 0:
             seq += [TEMPO, tempo]
         form = form.replace(' ', '')
-        assert len(form) == 24
+        assert len(form) == bars
         for key, group in groupby(form):
             phrase = bank[int(key)]
             if phrase not in patterns:
@@ -84,7 +86,7 @@ def score(name, tempo, mods, parts):
     data += [4, 0, 1, 2, 3]
     for pattern in patterns:
         data.extend(pattern)
-    out = [f"constexpr uint32_t {name}Ticks = {24*96*(2000//tempo)};",
+    out = [f"constexpr uint32_t {name}Ticks = {bars*96*(2000//tempo)};",
            f"static const uint8_t {name}[] = {{"]
     for i in range(0, len(data), 16):
         out.append("    " + ", ".join(map(str, data[i:i+16])) + ",")
@@ -128,15 +130,19 @@ def cascade():
     bbb2 = bar([(0, c5, 27, 8, 10), (3, d5, 24, 6, 9), (6, f5, 25, 8, 9),
                 (8, g5, 26, 8, 10), (10, f5, 24, 8, 9), (13, d5, 26, 14, 8)])
     lead = [climb1, climb2, reply1, reply2, bgm, bbb, bgm2, bf, bbb2]
-    bass = [bar([(0,n,39,19,29),(5,n+7,31,8),(7,n+12,32,15,19),
-                 (11,n,36,16),(15,n+7,22,4)]) for n in (43,39,46,41)]
+    bass = [bar([(0,n,48,19,36),(5,n+7,38,8),(7,n+12,39,15,23),
+                 (11,n,44,16),(15,n+7,27,4)]) for n in (43,39,46,41)]
+    # Strip the ascent back to two low echoes, then bring the reply forward
+    # over the returning breakbeat before the last full climb.
+    lead += [bar([(0,55,25,20,12),(8,60,21,16,10)]),
+             bar([(0,58,25,20,12),(8,65,21,16,10)])]
     return score('cascade', 64, [78,128,128,128], [
-        (lead, '01230123 45674578 01230123'),
-        (bass, '02310231 02030232 02310231'),
+        (lead, '01230123 45674578 89234578 01230123'),
+        (bass, '02310231 02030232 02310232 02310231'),
         ([kick(t) for t in ([0,6,10],[0,7,9,14],[0,3,10,15],[0])],
-         '01010102 01013302 01010102'),
+         '01010102 01010102 33310102 01010102'),
         ([kit(g) for g in ('x.x.S..gx.x.S.x.', 'xgx.S.ox.xg.S.gx', 'x.x.Sgxx.ox.SgSg', '..o...x...o...x.')],
-         '01010102 11013302 01010102')])
+         '01010102 11010102 33011102 01010102')])
 
 def basalt():
     # Read the outermost and middle seams of Story 1. Harder tiles strike
@@ -153,8 +159,8 @@ def basalt():
         return bar(arp)
     arp = [seam(0,[0,7,0,7]), seam(2,[0,7,12,7]), seam(4,[0,0,7,12]),
            seam(6,[12,7,0,7]), rest]
-    bass = [bar([(2,n,38,9),(5,n+12,24,5),(6,n,39,10),(10,n+7,34,9),
-                 (13,n,28,5),(14,n,36,8)]) for n in (36,39,41,43)]
+    bass = [bar([(2,n,44,9),(5,n+12,28,5),(6,n,45,10),(10,n+7,39,9),
+                 (13,n,32,5),(14,n,41,8)]) for n in (36,39,41,43)]
     return score('basalt', 52, [40,110,128,128], [
         (arp, '2201 0001 0203 3132 4412 0301'),
         (bass, '0000 0001 0021 3321 2200 0120'),
@@ -180,12 +186,12 @@ def pivot():
                  (8,n,42,11),(11,n+12,31,3),(12,n+10,33,9),
                  (15,n+7,32,3)], True) for n in (42,47,38,40)]
     return score('pivot', 48, [54,100,128,128], [
-        (lead, '4401 0101 0123 2301 4434 0120'),
-        (bass, '0010 0010 2233 0010 1133 0010'),
+        (lead, '4401 0123 4434 0120'),
+        (bass, '0010 2233 1133 0010'),
         ([kick(t,True) for t in ([0,distance,8,10],[0,6,9,14],[0,3,7,10,15],[0,8])],
-         '0001 0101 0102 0102 3331 0102'),
+         '0001 0102 3331 0102'),
         ([kit(g,True) for g in ('x.x.S..gx.o.S.x.', 'x.ogS.x..gx.S.xx', 'x.x.Sgxx..o.Sgxg', '....S.......S...')],
-         '3001 0001 0102 0101 3301 0102')])
+         '3001 0102 3301 0102')])
 
 
 # Native ATMlib2 effects. Each pair opens and closes one effect window.
@@ -216,18 +222,14 @@ def phrase(events, volume):
     return tuple(out + wait(96-cursor) + [END])
 
 
-def drums(kicks, grids, kick_form, kit_form):
-    # The last noise bar replaces the last beat with a rising drill roll.
-    fill = phrase([(0,60,2),(2,60,3),(4,60,6,roll,55),(7,60,2),
-                   (9,60,4),(10,60,3),(12,60,11,roll,31),
-                   (14,60,5,roll,42),(15,60,4,roll,53)], 16)
+def drums(kicks, grids, kick_form, kit_form, fill):
     return [([kick(steps) for steps in kicks], kick_form),
             ([kit(grid) for grid in grids] + [fill], kit_form)]
 
 
 def auger():
     # E minor. The bit catches in groups of three sixteenths before breaking
-    # loose into a long B. The final D# pickup points back to E.
+    # loose into a long B. The rising pickup points back to E.
     lead = [phrase(line, 28) for line in [
         [(0,76,17,chop),(3,79,5),(5,76,8,pluck),(7,83,21,vibrato),(12,81,5),(14,79,9,pluck)],
         [(1,76,5),(3,71,10),(6,74,5),(7,76,17,chop),(11,79,8),(14,71,11,rise)],
@@ -236,12 +238,19 @@ def auger():
         [(0,64,34,minor),(10,71,18,fall)]]] + [rest]
     bass = [phrase([(0,n,11),(3,n,5),(5,n+12,6),(7,n,14,pulse),
                     (10,n+7,5),(12,n,9),(15,n+12,4)], 41) for n in (40,36,38)]
+    # Trade the chopped hook for a low E pedal and a high answer in bars 17–24.
+    lead.append(phrase([(0,83,16,vibrato),(4,79,5),(7,76,10),(12,74,16,fall)], 25))
+    # Accelerating drill roll, saved for the two sixteen-bar turnarounds.
+    fill = phrase([(0,60,2),(2,60,3),(4,60,6,roll,55),(7,60,2),
+                   (9,60,4),(10,60,3),(12,60,11,roll,31),
+                   (14,60,5,roll,42),(15,60,4,roll,53)], 16)
     return score('auger', 72, [76,101,128,128], [
-        (lead, '0101 2301 0123 4541 2301 2301'),
-        (bass, '0000 1200 0012 0000 1200 1200'),
+        (lead, '0101 2301 0123 2361 4546 4641 2301 2361'),
+        (bass, '0000 1200 0012 1200 0000 0000 1200 1200'),
         *drums([[0,6,10],[0,3,7,10,14],[0,10]],
                ['x.x.S.xx.gx.S.xg','x.ogS.xg.x.xSgxx','..x.S.......S...'],
-               '0001 0101 0001 2221 0101 0001','0001 0103 0101 2223 0101 0103')])
+               '0001 0101 0001 0101 2222 2201 0101 0001',
+               '0001 0101 0101 0103 2222 2211 0101 0103', fill)])
 
 
 def magma():
@@ -254,32 +263,40 @@ def magma():
         [(2,76,11,pluck),(6,72,10,pluck),(10,69,11,pluck),(14,64,11,rise)],
         [(0,69,46,sweep),(8,57,24,rise),(12,69,22,chop)]]]
     bass = [phrase([(step,n+(12 if step%4==1 else 0),4 if step%4==1 else 10)
-                    for step in (2,5,6,10,13,14)], 45) for n in (45,41,43)]
-    return score('magma', 69, [46,91,128,128], [
+                    for step in (2,5,6,10,13,14)], 40) for n in (45,41,43)]
+    # Let the offbeat hats ring, then a sustained snare swell and one beat of air.
+    fill = phrase([(2,60,4),(4,60,5,roll,44),(6,60,4),
+                   (8,60,10,roll,26),(10,60,12,roll,48)], 19)
+    return score('magma', 68, [46,91,128,128], [
         (lead, '0312 0012 3312 4344 0012 0312'),
         (bass, '0012 0012 0012 0000 0012 0012'),
         *drums([[0,4,8,12],[0,4,8,11,12,15],[0,8]],
                ['..o.S.o...o.S.o.','xxoxSxox.xoxSxox','....S.......S...'],
-               '0000 0001 0000 2221 0000 0001','0000 1113 0101 2223 1111 0103')])
+               '0000 0001 0000 2222 0000 0001',
+               '0000 1113 0101 2223 1111 0101', fill)])
 
 
 def ratchet():
     # D minor electro. Short pick strikes answer a descending bent whistle.
     # Leave holes in the lead for the pulse-width bass to take the foreground.
-    lead = [phrase(line, 29) for line in [
+    lead = [phrase(line, 26) for line in [
         [(0,81,13,fall),(3,74,5),(6,77,8,pluck),(9,74,4),(10,72,5),(13,69,13,vibrato)],
         [(2,62,17,chop),(6,69,5),(8,72,9),(11,74,16,pulse),(15,77,4)],
         [(0,79,12,fall),(3,74,6),(5,70,10,pluck),(9,67,17,minor),(13,74,9)],
         [(1,69,5),(3,73,4),(4,69,14,major),(8,73,10),(11,69,18,chop),(15,73,4)],
         [(0,74,40,pulse),(10,86,24,fall)]]] + [rest]
     bass = [phrase([(0,n,16,sweep),(3,n+12,4),(5,n,5),(6,n+7,8),
-                    (9,n,16,chop),(12,n+12,5),(14,n,9)], 43) for n in (38,43,45)]
+                    (9,n,16,chop),(12,n+12,5),(14,n,9)], 38) for n in (38,43,45)]
+    # Two clipped pairs answer the bent whistle, displaced from the kick.
+    fill = phrase([(0,60,2),(4,60,4,roll,51),(6,60,3),(9,60,3,roll,42),
+                   (10,60,2),(13,60,3,roll,31),(14,60,3,roll,48)], 13)
     return score('ratchet', 64, [94,63,128,128], [
-        (lead, '0123 0523 1123 4545 0123 1023'),
-        (bass, '0012 0012 0012 0000 0012 0012'),
+        (lead, '0123 0523 4545 1123 0123 1023'),
+        (bass, '0012 0012 0000 0012 0012 0012'),
         *drums([[0,3,6,9,14],[0,5,8,10,15],[0,6,8]],
                ['x..xS.o..x.xS..x','xgx.S.xox.x.Sgxx','x...S...x...S...'],
-               '0101 0001 1010 2221 0101 0101','0001 0103 1113 2223 0101 0103')])
+               '0101 0001 2221 1010 0101 0101',
+               '0001 0101 2223 1111 0101 0103', fill)])
 
 
 def coreward():

@@ -125,36 +125,37 @@ Music and press A to toggle sound. SELECT while paused controls the same
 setting. Music starts enabled on boot and saves contain only completion bits.
 
 Gameplay starts with Drift. Each track repeats for the number of whole
-loops closest to three minutes. The player switches at the final loop’s
-end cue. Pausing, retrying, opening the main menu, and choosing a new
+loops closest to three minutes. The tracker repeats on the same tick until the
+last pass, then silences the voices and leaves the end cue pending.
+The next frame loads the next track without replaying the outgoing downbeat.
+Pausing, retrying, opening the main menu, and choosing a new
 puzzle all keep playback running. Left or Right in the pause menu
 switches tracks immediately when sound is on.
 
-| Track | Style | Duration | Score bytes |
-| --- | --- | ---: | ---: |
-| Drift | Liquid breakbeat | 34.56 s | 1,013 |
-| Strata | Detroit techno | 43.20 s | 751 |
-| Shaft | Electro funk | 47.81 s | 1,019 |
-| Cascade | Liquid breakbeat | 35.71 s | 858 |
-| Basalt | Detroit techno | 43.78 s | 703 |
-| Pivot | Electro funk | 47.23 s | 740 |
-| Prism | Punchy minimal techno | 40.32 s | 1,246 |
-| Facet | Melodic arp techno | 47.23 s | 1,918 |
-| Auger | Drum and bass | 31.10 s | 772 |
-| Magma | Hard dance | 32.26 s | 705 |
-| Ratchet | Electro breaks | 35.71 s | 800 |
+| Track | Style | Bars | Loop duration | Passes | Score bytes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Drift | Liquid breakbeat | 24 | 34.56 s | 5 | 1,013 |
+| Magma | Hard dance | 24 | 33.41 s | 5 | 679 |
+| Prism | Punchy minimal techno | 24 | 40.32 s | 4 | 1,246 |
+| Shaft | Electro funk | 24 | 47.81 s | 4 | 1,019 |
+| Basalt | Detroit techno | 24 | 43.78 s | 4 | 703 |
+| Ratchet | Electro breaks | 24 | 35.71 s | 5 | 786 |
+| Strata | Detroit techno | 24 | 43.20 s | 4 | 751 |
+| Facet | Melodic arp techno | 24 | 47.23 s | 4 | 1,899 |
+| Pivot | Electro funk | 16 | 31.49 s | 6 | 683 |
+| Cascade | Liquid breakbeat | 32 | 47.62 s | 4 | 937 |
+| Auger | Drum and bass | 32 | 41.47 s | 4 | 847 |
 
 The viewer opens with **Coreward**, the 47.23-second title theme.
 It stretches Drift’s A–C–E–D motif over a low D, adds a second pulse voice
 in the gaps, then drops the percussion before looping. Its optimized score uses 1,036 bytes.
-The eleven gameplay scores use 10,525 bytes combined.
+The eleven gameplay scores use 10,563 bytes combined.
 
-The three drilling tracks follow the title theme. Auger uses repeated note
-cuts and vibrato over broken kicks. Magma pairs chord arpeggios with an
-offbeat bass and a climbing glissando. Ratchet alternates falling pitch
-runs with a bass riff that sweeps the pulse width. All three use noise
-retrigger fills. Their effective tempos are 185, 172 and 161 BPM respectively
-after rounding the tracker clock to whole 2 kHz control ticks.
+Magma leaves a beat of space after a snare swell. Its tracker rate of 68
+gives 29 control ticks per step at 2 kHz, or 172.4 BPM at 24 steps per beat.
+Ratchet (161 BPM) pairs short noise bursts with the bent whistle and moves
+its breakdown to bars 9–12. Auger (185 BPM) saves its accelerating roll for
+bars 16 and 32, with a low E pedal and a high answer between them.
 
 The viewer credits Prism and Facet to DeepSeek. Facet is the effect showcase:
 sustained pulse arpeggios, volume-swell pads with slide automation, vibrato
@@ -206,13 +207,15 @@ AtmFx 0.1.0. The synth in `src/vendor/AtmFx` is a snapshot of the sibling
 The host oscillator stub in `tst/atmfx` comes from the same library.
 When refreshing, rename `atmfx/tracker.inc` to `tracker.h` and adjust its
 include in `atm_synth.c` so Arduino copies the file into sketch builds.
+Preserve Coreward’s local `atmfx_play_tracker_passes` extension for finite
+playback. The title and the optimizer use unlimited repeats (zero passes).
 Only AtmFx drives the buzzer. Both linked images contain tracker_tick and
 omit the compact stream reader and SD fetcher. No foreground refill is needed.
 
 | Board | Binary with all 12 scores | Free below 50,432 | Static RAM | RAM free |
 | --- | ---: | ---: | ---: | ---: |
-| Rev0 | 42,560 | 7,872 | 17,328 | 1,088 |
-| Rev1 | 42,604 | 7,828 | 17,320 | 1,096 |
+| Rev0 | 49,868 | 564 | 17,352 | 1,064 |
+| Rev1 | 49,912 | 520 | 17,344 | 1,072 |
 
 ## Runtime boundaries
 

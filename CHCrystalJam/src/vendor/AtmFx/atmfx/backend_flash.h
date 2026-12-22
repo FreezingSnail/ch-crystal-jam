@@ -26,6 +26,9 @@ extern "C" {
 void atmfx_play_flash(const uint8_t *base, uint32_t len);
 uint8_t atmfx_play_tracker(const uint8_t *score, uint32_t len);
 
+/* Limit a looping score to a number of complete passes. Zero means unlimited. */
+uint8_t atmfx_play_tracker_passes(const uint8_t *score, uint32_t len, uint8_t passes);
+
 void atmfx_stop(void);
 void atmfx_pause(void);
 void atmfx_resume(void);

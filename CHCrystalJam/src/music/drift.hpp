@@ -2,7 +2,7 @@
 
 namespace music {
 // Drift • 165 BPM, six ticks per sixteenth. Dm9, Bbmaj7, Fmaj9, C6/9.
-#define DR_V(v) ATM_CMD_M_SET_VOLUME(v)
+#define DR_V(v) ATM_CMD_M_SET_VOLUME(((v)*7+3)/6)
 #define DR_T(t) ATM_CMD_M_DELAY_TICKS(t)
 #define DR_P(n,v,s) ATM_CMD_I_NOTE_##n, DR_V(v), DR_T(3), DR_V((v)/2), DR_T(6*(s)-3)
 #define DR_R(s) DR_V(0), DR_T(6*(s))

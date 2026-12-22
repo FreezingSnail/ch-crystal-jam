@@ -61,6 +61,9 @@ void setup() {
     pal::init(PALETTE);
     pal::setCycling(false);
     chgame.setFrameRate(60);
+    // Allow the audio timer to preempt display conversion. At equal priority
+    // a DMA chunk can hold off multiple 48 kHz updates, stretching the music.
+    NVIC_SetPriority(DMA1_Channel3_IRQn, 0x80);
     atmfx::begin();
 
     bool loaded = save::load(MAGIC, progress::SAVE_VERSION, prog);

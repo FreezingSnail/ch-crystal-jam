@@ -87,6 +87,14 @@ emu: build
 	"$(HEADLESS)" "$(BIN)" $(EMU_SECONDS) "$(DIST_DIR)/emu.ppm" \
 		--board $(BOARD) $(EMU_PRESS)
 
+.PHONY: emu-audio-check
+emu-audio-check:
+	@mkdir -p "$(BUILD_DIR)/tests"
+	$(CC) -O2 -Wall -Wextra -I"$(AREA)/emulator/src" tst/emulator-audio.c \
+		"$(AREA)/emulator/build/libchgame_core.a" -lm -o "$(BUILD_DIR)/tests/emulator-audio"
+	"$(BUILD_DIR)/tests/emulator-audio" ../web/public/coreward.chgame rev0
+	"$(BUILD_DIR)/tests/emulator-audio" ../web/public/coreward.chgame rev1
+
 emu-check: build
 	@test -x "$(HEADLESS)" || { echo "emu-check: chg_headless not found at $(HEADLESS); build emulator/ or set HEADLESS" >&2; exit 1; }
 	@"$(HEADLESS)" "$(BIN)" $(EMU_SECONDS) "$(BUILD_DIR)/emu-a.ppm" --board $(BOARD) $(EMU_PRESS) > "$(BUILD_DIR)/emu-a.txt"
@@ -140,6 +148,7 @@ help:
 		'  make test       host C++ tests in tst/' \
 		'  make demo-test  node tests for prototypes and shared campaign rules' \
 		'  make emu        run EMU_SECONDS headless, write dist/<board>/emu.ppm' \
+		'  make emu-audio-check  check title music timing in the shipped web cart' \
 		'  make emu-check  check determinism and the saved frame hash' \
 		'  make emu-baseline  accept the current frame as the baseline' \
 		'  make gif        headless GIF into dist/<board>/gameplay.gif' \

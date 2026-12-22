@@ -32,16 +32,16 @@ constexpr uint8_t loopsFor(uint32_t ticks) {
 
 static const Song playlist[] = {
     {"DRIFT", drift, sizeof drift, loopsFor(driftTicks)},
-    {"STRATA", strata, sizeof strata, loopsFor(strataTicks)},
-    {"SHAFT", shaft, sizeof shaft, loopsFor(shaftTicks)},
-    {"CASCADE", cascade, sizeof cascade, loopsFor(cascadeTicks)},
-    {"BASALT", basalt, sizeof basalt, loopsFor(basaltTicks)},
-    {"PIVOT", pivot, sizeof pivot, loopsFor(pivotTicks)},
-    {"PRISM", prism, sizeof prism, loopsFor(prismTicks)},
-    {"FACET", facet, sizeof facet, loopsFor(facetTicks)},
-    {"AUGER", auger, sizeof auger, loopsFor(augerTicks)},
     {"MAGMA", magma, sizeof magma, loopsFor(magmaTicks)},
+    {"PRISM", prism, sizeof prism, loopsFor(prismTicks)},
+    {"SHAFT", shaft, sizeof shaft, loopsFor(shaftTicks)},
+    {"BASALT", basalt, sizeof basalt, loopsFor(basaltTicks)},
     {"RATCHET", ratchet, sizeof ratchet, loopsFor(ratchetTicks)},
+    {"STRATA", strata, sizeof strata, loopsFor(strataTicks)},
+    {"FACET", facet, sizeof facet, loopsFor(facetTicks)},
+    {"PIVOT", pivot, sizeof pivot, loopsFor(pivotTicks)},
+    {"CASCADE", cascade, sizeof cascade, loopsFor(cascadeTicks)},
+    {"AUGER", auger, sizeof auger, loopsFor(augerTicks)},
 };
 constexpr uint8_t count = sizeof playlist / sizeof playlist[0];
 
@@ -54,14 +54,13 @@ struct Player {
     uint8_t loaded = count + 1;
     bool muted = false;
     bool started = false;
-    uint8_t completedLoops = 0;
 
     void step(int direction) {
         selected = (selected + count + direction) % count;
     }
 
-    // Call between display transfers. Check before reading the cue so the
-    // timer cannot lose a new end-of-arrangement cue to a read of zero.
+    // Call between display transfers. The tracker mutes the final loop
+    // at the boundary and leaves its cue latched until the next load.
     void update(Mode mode) {
         // Once a puzzle starts, all screens share the same playhead.
         if (mode == Mode::Gameplay) started = true;
@@ -69,16 +68,14 @@ struct Player {
             if (!atmfx::isPaused()) atmfx::pause();
             return;
         }
-        if (selected == loaded && atm_synth_check_cue(1)) {
-            atmfx::cue();
-            if (++completedLoops >= playlist[selected].loops) step(1);
+        if (selected == loaded && !atmfx::isActive() && atm_synth_check_cue(1)) {
+            step(1);
         }
         const uint8_t target = started ? selected : titleIndex;
         if (loaded != target) {
             const Song &s = target == titleIndex ? title : playlist[target];
-            if (atmfx::playTracker(s.score, s.bytes)) {
+            if (atmfx::playTracker(s.score, s.bytes, s.loops)) {
                 loaded = target;
-                completedLoops = 0;
             }
         } else if (atmfx::isPaused()) {
             atmfx::resume();
