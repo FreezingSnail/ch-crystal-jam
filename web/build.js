@@ -11,9 +11,12 @@ const REPO_ROOT = path.resolve(WEB_DIR, "..");
 const REQUIRED_PUBLIC = [
   "index.html",
   "solutions.html",
+  "compression.html",
+  "making.html",
   "site.css",
   "player.js",
   "solutions.js",
+  "tiles.js",
   "assets",
   "coreward.chgame",
 ];

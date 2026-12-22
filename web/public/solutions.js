@@ -7,7 +7,7 @@
     { name: 'Expert', title: 'Expert', startSlot: 26, start: 27, end: 49, count: 23 },
     { name: 'Super Expert', title: 'Super Expert', startSlot: 49, start: 50, end: 250, count: 201 }
   ];
-  var PALETTE = ['#000', '#fff', '#112', '#234', '#852', '#B75', '#778', '#BBC', '#435', '#657', '#311', '#FD2', '#28F', '#E23', '#1D6', '#B4F'];
+  var PALETTE = ['#012', '#123', '#235', '#458', '#758', '#4D9', '#A25', '#F46', '#C6F', '#16C', '#2CF', '#BFF', '#9AC', '#F93', '#FD5', '#FFE'];
   var GEM_TILES = 'srgatqw';
   var DIRECTION_NAMES = { U: 'Up', D: 'Down', L: 'Left', R: 'Right' };
   var TILE_INFO = [
@@ -219,109 +219,201 @@
     var all = segmentLaneOffsets(record);
     return all[k] || { move: k, lane: 0, occurrence: 0, offset: 0, dx: 0, dy: 0 };
   }
+  var PIX = CELL / 12;
+  var TILES = (root && root.CorewardTiles) || (typeof window !== 'undefined' && window.CorewardTiles) || (typeof globalThis !== 'undefined' && globalThis.CorewardTiles) || null;
+  function newGrid(w, h) {
+    var g = { w: w, h: h, d: [] };
+    for (var i = 0; i < w * h; i++) g.d[i] = -1;
+    return g;
+  }
+  function gridPut(g, x, y, c) {
+    x = Math.round(x); y = Math.round(y);
+    if (x >= 0 && x < g.w && y >= 0 && y < g.h) g.d[y * g.w + x] = c;
+  }
+  function gridRect(g, x, y, w, h, c) {
+    for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) gridPut(g, x + i, y + j, c);
+  }
+  function gridHLine(g, x, y, w, c) { for (var i = 0; i < w; i++) gridPut(g, x + i, y, c); }
+  function gridVLine(g, x, y, h, c) { for (var j = 0; j < h; j++) gridPut(g, x, y + j, c); }
+  function gridLine(g, x0, y0, x1, y1, c) {
+    var dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+    var dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+    var err = dx + dy;
+    for (;;) {
+      gridPut(g, x0, y0, c);
+      if (x0 === x1 && y0 === y1) break;
+      var e2 = 2 * err;
+      if (e2 >= dy) { err += dy; x0 += sx; }
+      if (e2 <= dx) { err += dx; y0 += sy; }
+    }
+  }
+  function gridCorners(g, x, y, size, t, c) {
+    gridHLine(g, x, y, t, c);
+    gridVLine(g, x, y, t, c);
+    gridHLine(g, x + size - t, y, t, c);
+    gridVLine(g, x + size - 1, y, t, c);
+    gridHLine(g, x, y + size - 1, t, c);
+    gridVLine(g, x, y + size - t, t, c);
+    gridHLine(g, x + size - t, y + size - 1, t, c);
+    gridVLine(g, x + size - 1, y + size - t, t, c);
+  }
+  function gridRects(g, ox, oy) {
+    var out = '';
+    for (var y = 0; y < g.h; y++) {
+      var start = -1, color = -1;
+      for (var x = 0; x <= g.w; x++) {
+        var c = x < g.w ? g.d[y * g.w + x] : -2;
+        if (c !== color) {
+          if (color >= 0) {
+            out += '<rect x="' + (ox + start * PIX) + '" y="' + (oy + y * PIX) + '" width="' + ((x - start) * PIX) + '" height="' + PIX + '" fill="' + PALETTE[color] + '"/>';
+          }
+          start = x; color = c;
+        }
+      }
+    }
+    return out;
+  }
+  function faceIndex(ch) {
+    return ch >= 'A' && ch <= 'F' ? ch.charCodeAt(0) - 65 + 10 : parseInt(ch, 16);
+  }
   function faceColor(ch) {
-    var idx = ch >= 'A' && ch <= 'F' ? ch.charCodeAt(0) - 'A'.charCodeAt(0) + 10 : parseInt(ch, 16);
-    return PALETTE[idx] || '#fff';
+    return PALETTE[faceIndex(ch)] || PALETTE[15];
+  }
+  function gridGem(g, cx, cy, radius, color) {
+    for (var dy = -radius; dy <= radius; dy++) {
+      var span = radius - Math.abs(dy);
+      for (var dx = -span; dx <= span; dx++) {
+        var shade = dx < 0 && dy <= 0 ? color + 2 : (dy > 0 && dx >= 0 ? color : color + 1);
+        gridPut(g, cx + dx, cy + dy, shade);
+      }
+    }
+    gridPut(g, cx - 1, cy - radius + 1, 15);
+  }
+  function gridCrystal(g, tile) {
+    var face = FACES[tile];
+    for (var r = 0; r < 11; r++) {
+      for (var c = 0; c < 11; c++) {
+        var ch = face[r].charAt(c);
+        if (ch !== '.') gridPut(g, 1 + c, 1 + r, faceIndex(ch));
+      }
+    }
+  }
+  function rigGrid(dx, dy, flash) {
+    var g = newGrid(16, 16);
+    gridRect(g, 2, 2, 9, 9, 13);
+    gridRect(g, 2, 2, 9, 1, 14);
+    gridRect(g, 3, 4, 7, 5, 0);
+    gridRect(g, 4, 5, 5, 2, 10);
+    gridPut(g, 4, 5, 15);
+    for (var j = 0; j < 4; j++) {
+      for (var k = j - 3; k <= 3 - j; k++) {
+        gridPut(g, 6 + dx * (4 + j) + dy * k, 6 + dy * (4 + j) + dx * k, ((j + (flash || 0)) & 1) ? 12 : 15);
+      }
+    }
+    return g;
+  }
+  function spriteTileGrid(tile, opts) {
+    if (!TILES || !TILES.first || TILES.first[tile] === undefined) return null;
+    var g = newGrid(12, 12);
+    var frame = TILES.frames[TILES.first[tile]];
+    var open = !!(opts && opts.exitOpen);
+    for (var y = 0; y < 11; y++) {
+      for (var x = 0; x < 11; x++) {
+        var ch = frame.charAt(y * 11 + x);
+        if (ch === '.') continue;
+        var c = faceIndex(ch);
+        if (tile === '>' && !open && c === 5) c = 12;
+        gridPut(g, 1 + x, 1 + y, c);
+      }
+    }
+    return g;
+  }
+  function spriteRigGrid() {
+    if (!TILES || !TILES.frames) return null;
+    var g = newGrid(12, 12);
+    var frame = TILES.frames[TILES.frames.length - 1];
+    for (var y = 0; y < 11; y++) {
+      for (var x = 0; x < 11; x++) {
+        var ch = frame.charAt(y * 11 + x);
+        if (ch !== '.') gridPut(g, 1 + x, 1 + y, faceIndex(ch));
+      }
+    }
+    return g;
+  }
+  function tileGrid(tile, index, opts) {
+    opts = opts || {};
+    var sprite = spriteTileGrid(tile, opts);
+    if (sprite) return sprite;
+    var g = newGrid(12, 12);
+    var cell = Number(index) || 0;
+    if (tile === '>') {
+      var col = opts.exitOpen ? 5 : 12;
+      gridCorners(g, 1, 1, 11, 3, col);
+      for (var j = -3; j <= 3; j++) gridVLine(g, 6 + j, 7 - Math.abs(j), 2, col);
+    } else if (tile === 'd') {
+      gridRect(g, 0, 0, 12, 12, 1);
+      gridRect(g, 1, 1, 11, 11, 2);
+      gridHLine(g, 1, 1, 10, 3);
+      gridPut(g, 3 + cell % 6, 7, 3);
+      gridPut(g, 8, 4 + cell % 5, 1);
+    } else if (tile === 'o') {
+      gridRect(g, 1, 1, 11, 11, 3);
+      gridHLine(g, 2, 1, 9, 12);
+      gridLine(g, 2, 7, 5, 4, 2);
+      gridLine(g, 6, 9, 9, 6, 2);
+    } else if (tile === '+') {
+      gridRect(g, 1, 1, 11, 11, 4);
+      gridLine(g, 2, 7, 7, 2, 12);
+      gridLine(g, 6, 10, 10, 6, 2);
+      gridLine(g, 2, 10, 10, 2, 2);
+    } else if (tile === '#') {
+      gridRect(g, 1, 1, 11, 11, 1);
+      for (var j2 = 2; j2 <= 10; j2 += 4) gridRect(g, j2, 2, 2, 9, 3);
+    } else if (tile === 's') {
+      gridGem(g, 6, 6, 5, 9);
+    } else if (tile === 'r') {
+      for (var dy = -5; dy <= 5; dy++) for (var dx = -5; dx <= 5; dx++)
+        if (dx * dx + dy * dy <= 25) gridPut(g, 6 + dx, 6 + dy, 6);
+      for (var dy2 = -4; dy2 <= 4; dy2++) for (var dx2 = -4; dx2 <= 4; dx2++)
+        if (dx2 * dx2 + dy2 * dy2 <= 16) gridPut(g, 6 + dx2, 6 + dy2, 7);
+      gridHLine(g, 3, 5, 5, 15);
+      gridVLine(g, 5, 3, 5, 15);
+      gridPut(g, 5, 5, 15);
+    } else if (tile === 'g') {
+      gridRect(g, 2, 2, 9, 9, 5);
+      gridRect(g, 4, 4, 5, 5, 1);
+      gridPut(g, 3, 3, 15);
+    } else if (FACES[tile]) {
+      gridCrystal(g, tile);
+    } else {
+      gridPut(g, 6, 6, 2);
+    }
+    if ((tile === 's' || tile === 'r' || tile === 'g') && (cell * 7) % 159 < 4) {
+      gridHLine(g, 2, 4, 5, 15);
+      gridVLine(g, 4, 2, 5, 15);
+      gridPut(g, 4, 4, 15);
+    }
+    return g;
   }
   function tileMarkup(tile, index, x, y, opts) {
     opts = opts || {};
     var info = TILE_BY_SYMBOL[tile] || { name: 'Tunnel', shape: 'rect' };
-    var cx = x + CELL / 2, cy = y + CELL / 2;
     var cls = 'tile tile-' + info.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + ' tile-shape-' + info.shape;
-    var openAttr = '';
-    var inner = '';
-    var half = CELL / 2;
+    if (tile === '>') cls += opts.exitOpen ? ' exit-open' : ' exit-closed';
+    if (tile === '@') cls += ' tile-rig';
+    var inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="' + PALETTE[0] + '"/>';
     if (tile === '@') {
-      inner = '<rect x="' + (cx - 8) + '" y="' + (cy - 8) + '" width="16" height="16" fill="#FD2" stroke="#000" stroke-width="1"/>' +
-        '<rect x="' + (cx - 8) + '" y="' + (cy - 8) + '" width="16" height="4" fill="#1D6"/>' +
-        '<rect x="' + (cx - 5) + '" y="' + (cy - 3) + '" width="10" height="6" fill="#000"/>' +
-        '<polygon points="' + (cx + 8) + ',' + cy + ' ' + (cx + 12) + ',' + (cy - 3) + ' ' + (cx + 12) + ',' + (cy + 3) + '" fill="#fff"/>';
-      cls += ' tile-rig';
-    } else if (tile === '>') {
-      var open = !!opts.exitOpen;
-      var col = open ? '#1D6' : '#28F';
-      cls += open ? ' exit-open' : ' exit-closed';
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/>' +
-        '<polyline points="' + (x + 2) + ',' + (y + 7) + ' ' + (x + 2) + ',' + (y + 2) + ' ' + (x + 7) + ',' + (y + 2) + '" fill="none" stroke="' + col + '" stroke-width="2"/>' +
-        '<polyline points="' + (x + CELL - 7) + ',' + (y + 2) + ' ' + (x + CELL - 2) + ',' + (y + 2) + ' ' + (x + CELL - 2) + ',' + (y + 7) + '" fill="none" stroke="' + col + '" stroke-width="2"/>' +
-        '<polyline points="' + (x + 2) + ',' + (y + CELL - 7) + ' ' + (x + 2) + ',' + (y + CELL - 2) + ' ' + (x + 7) + ',' + (y + CELL - 2) + '" fill="none" stroke="' + col + '" stroke-width="2"/>' +
-        '<polyline points="' + (x + CELL - 7) + ',' + (y + CELL - 2) + ' ' + (x + CELL - 2) + ',' + (y + CELL - 2) + ' ' + (x + CELL - 2) + ',' + (y + CELL - 7) + '" fill="none" stroke="' + col + '" stroke-width="2"/>' +
-        '<polygon points="' + (cx - 6) + ',' + (cy - 7) + ' ' + (cx + 3) + ',' + cy + ' ' + (cx - 6) + ',' + (cy + 7) + '" fill="none" stroke="' + col + '" stroke-width="2"/>';
-    } else if (tile === '.' || tile === '') {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/><rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + (CELL - 6) + '" height="' + (CELL - 6) + '" fill="#234"/>';
-    } else if (tile === '#') {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#311"/>' +
-        '<rect x="' + (x + 4) + '" y="' + (y + 2) + '" width="3" height="' + (CELL - 4) + '" fill="#000"/>' +
-        '<rect x="' + (x + 11) + '" y="' + (y + 2) + '" width="3" height="' + (CELL - 4) + '" fill="#000"/>' +
-        '<rect x="' + (x + 18) + '" y="' + (y + 2) + '" width="3" height="' + (CELL - 4) + '" fill="#000"/>';
-    } else if (tile === 'd') {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#852"/>' +
-        '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="3" fill="#B75"/>' +
-        '<circle cx="' + (x + 6 + (index % 5)) + '" cy="' + (y + 14) + '" r="2" fill="#B75"/>' +
-        '<circle cx="' + (x + 16) + '" cy="' + (y + 8 + (index % 4)) + '" r="2" fill="#fff"/>';
-    } else if (tile === 'o') {
-      inner = '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (CELL - 2) + '" height="' + (CELL - 2) + '" fill="#778"/>' +
-        '<rect x="' + (x + 2) + '" y="' + (y + 1) + '" width="' + (CELL - 4) + '" height="2" fill="#28F"/>' +
-        '<line x1="' + (x + 4) + '" y1="' + (y + 15) + '" x2="' + (x + 10) + '" y2="' + (y + 9) + '" stroke="#112" stroke-width="2"/>' +
-        '<line x1="' + (x + 12) + '" y1="' + (y + 18) + '" x2="' + (x + 19) + '" y2="' + (y + 12) + '" stroke="#112" stroke-width="2"/>';
-    } else if (tile === '+') {
-      inner = '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (CELL - 2) + '" height="' + (CELL - 2) + '" fill="#435"/>' +
-        '<line x1="' + (x + 3) + '" y1="' + (y + 16) + '" x2="' + (x + 15) + '" y2="' + (y + 4) + '" stroke="#BBC" stroke-width="2"/>' +
-        '<line x1="' + (x + 5) + '" y1="' + (y + 20) + '" x2="' + (x + 20) + '" y2="' + (y + 5) + '" stroke="#657" stroke-width="2"/>' +
-        '<line x1="' + (x + 3) + '" y1="' + (y + 20) + '" x2="' + (x + 20) + '" y2="' + (y + 3) + '" stroke="#657" stroke-width="1"/>';
-    } else if (tile === 's') {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/>' +
-        '<polygon points="' + cx + ',' + (cy - 10) + ' ' + (cx + 8) + ',' + cy + ' ' + cx + ',' + (cy + 10) + ' ' + (cx - 8) + ',' + cy + '" fill="#28F" stroke="#BBC" stroke-width="1"/>' +
-        '<polygon points="' + cx + ',' + (cy - 10) + ' ' + (cx + 8) + ',' + cy + ' ' + cx + ',' + cy + '" fill="#BBC"/>' +
-        '<circle cx="' + (cx - 3) + '" cy="' + (cy - 4) + '" r="1" fill="#fff"/>';
-    } else if (tile === 'r') {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#E23"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#BBC"/>' +
-        '<circle cx="' + (cx - 3) + '" cy="' + (cy - 3) + '" r="1.5" fill="#fff"/>';
-    } else if (tile === 'g') {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/>' +
-        '<rect x="' + (cx - 8) + '" y="' + (cy - 8) + '" width="16" height="16" fill="#1D6"/>' +
-        '<rect x="' + (cx - 4) + '" y="' + (cy - 4) + '" width="8" height="8" fill="#fff"/>' +
-        '<circle cx="' + (cx - 5) + '" cy="' + (cy - 5) + '" r="1" fill="#fff"/>';
-    } else if (FACES[tile]) {
-      var face = FACES[tile], cellW = CELL / 11;
-      var parts = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/>';
-      for (var r = 0; r < 11; r++) {
-        var runStart = -1, runCh = null;
-        for (var c = 0; c <= 11; c++) {
-          var ch = c < 11 ? face[r].charAt(c) : '.';
-          if (ch !== runCh) {
-            if (runCh !== null && runCh !== '.') {
-              parts += '<rect x="' + (x + runStart * cellW) + '" y="' + (y + r * cellW) + '" width="' + ((c - runStart) * cellW) + '" height="' + cellW + '" fill="' + faceColor(runCh) + '"/>';
-            }
-            runStart = c; runCh = ch;
-          }
-        }
-      }
-      // Distinct outline silhouette per crystal (shape as well as colour).
-      var outlineColor = tile === 'a' ? '#B4F' : tile === 't' ? '#FD2' : tile === 'q' ? '#E23' : '#28F';
-      if (tile === 'a') parts += '<polygon points="' + cx + ',' + (y + 1) + ' ' + (x + CELL - 2) + ',' + (cy + 2) + ' ' + (x + CELL - 5) + ',' + (y + CELL - 1) + ' ' + cx + ',' + (y + CELL - 4) + ' ' + (x + 3) + ',' + (y + CELL - 1) + ' ' + (x + 2) + ',' + (cy + 2) + '" fill="none" stroke="' + outlineColor + '" stroke-width="1"/>';
-      else if (tile === 't') parts += '<polygon points="' + cx + ',' + (y + 1) + ' ' + (x + CELL - 3) + ',' + (y + 5) + ' ' + (x + CELL - 4) + ',' + (y + CELL - 2) + ' ' + (x + 4) + ',' + (y + CELL - 2) + ' ' + (x + 3) + ',' + (y + 5) + '" fill="none" stroke="' + outlineColor + '" stroke-width="1"/>';
-      else if (tile === 'q') parts += '<polygon points="' + (x + 2) + ',' + (y + 2) + ' ' + (x + CELL - 2) + ',' + (y + 2) + ' ' + (x + CELL - 2) + ',' + (y + CELL - 2) + ' ' + (x + 2) + ',' + (y + CELL - 2) + '" fill="none" stroke="' + outlineColor + '" stroke-width="1"/>';
-      else parts += '<polygon points="' + (x + 2) + ',' + (y + 1) + ' ' + (x + CELL - 2) + ',' + (y + 1) + ' ' + (x + CELL - 5) + ',' + (y + CELL - 1) + ' ' + (x + 5) + ',' + (y + CELL - 1) + '" fill="none" stroke="' + outlineColor + '" stroke-width="1"/>';
-      inner = parts;
+      inner += '<g transform="translate(' + x + ',' + y + ')">' + gridRects(spriteRigGrid() || rigGrid(1, 0, 0), 0, 0) + '</g>';
     } else {
-      inner = '<rect x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '" fill="#112"/>';
+      inner += gridRects(tileGrid(tile, index, opts), x, y);
     }
     var tileAttr = tile === '>' ? '>' : escapeHtml(tile);
     return '<g class="' + cls + '" data-tile="' + tileAttr + '" data-shape="' + escapeHtml(info.shape) + '" data-cell="' + index + '">' + inner + '</g>';
   }
   function rigMarkup(record, state) {
     var g = cellGeometry(record, state.pos);
-    var cx = g.cx, cy = g.cy;
     return '<g class="rig rig-marker" data-shape="rig" data-tile="@" data-cell="' + state.pos + '">' +
-      '<rect x="' + (cx - 9) + '" y="' + (cy - 9) + '" width="18" height="18" fill="#FD2" stroke="#000" stroke-width="2"/>' +
-      '<rect x="' + (cx - 9) + '" y="' + (cy - 9) + '" width="18" height="5" fill="#1D6"/>' +
-      '<rect x="' + (cx - 6) + '" y="' + (cy - 3) + '" width="12" height="7" fill="#000"/>' +
-      '<rect x="' + (cx - 4) + '" y="' + (cy - 2) + '" width="8" height="3" fill="#657"/>' +
-      '<circle cx="' + (cx - 3) + '" cy="' + (cy - 1) + '" r="1" fill="#fff"/>' +
-      '<polygon points="' + (cx + 9) + ',' + cy + ' ' + (cx + 13) + ',' + (cy - 4) + ' ' + (cx + 13) + ',' + (cy + 4) + '" fill="#fff" stroke="#28F"/>' +
+      '<g transform="translate(' + g.x + ',' + g.y + ')">' + gridRects(spriteRigGrid() || rigGrid(1, 0, 0), 0, 0) + '</g>' +
       '</g>';
   }
   function renderBoardSVG(record, step, opts) {
@@ -395,7 +487,7 @@
     });
     return '<svg class="route-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="group" aria-label="' + escapeHtml(label) + '">' +
       '<title>' + escapeHtml(label) + '</title><desc>Route with ' + record.route.length + ' moves. Badges are numbered by move.</desc>' +
-      '<defs><marker id="route-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>' +
+      '<defs><marker id="route-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>' +
       '<g class="route-group">' + segs + '</g><g class="route-badges">' + badgeMarkup + '</g></svg>';
   }
   function renderTileSVG(tile, opts) {
@@ -425,20 +517,21 @@
     return {
       record: record || null,
       number: record ? record.slot + 1 : null,
-      step: 0, revealed: false, playing: false
+      step: 0, revealed: false, hint: false, playing: false
     };
   }
   function createGuide(record) { return createGuideState(record); }
   function navigateGuide(state, record) {
     state.record = record || null;
     state.number = record ? record.slot + 1 : null;
-    state.step = 0; state.revealed = false; state.playing = false;
+    state.step = 0; state.revealed = false; state.hint = false; state.playing = false;
     return state;
   }
   function selectPuzzle(state, record) { return navigateGuide(state, record); }
-  function showSolution(state) { state.revealed = true; state.step = 0; state.playing = false; return state; }
+  function showSolution(state) { state.revealed = true; state.hint = false; state.step = 0; state.playing = false; return state; }
   function showFullSolution(state) { return showSolution(state); }
-  function hideSolution(state) { state.playing = false; state.step = 0; state.revealed = false; return state; }
+  function showHint(state) { state.hint = true; return state; }
+  function hideSolution(state) { state.playing = false; state.step = 0; state.revealed = false; state.hint = false; return state; }
   function resetGuide(state) { state.playing = false; state.step = 0; return state; }
   function clampForState(state) {
     var max = state.record ? state.record.route.length : 0;
@@ -531,7 +624,7 @@
     renderLegendHTML: renderLegendHTML, renderLegendSVG: renderLegendSVG, renderTileSVG: renderTileSVG,
     createGuideState: createGuideState, createGuide: createGuide,
     navigateGuide: navigateGuide, selectPuzzle: selectPuzzle, selectGuide: navigateGuide,
-    showSolution: showSolution, showFullSolution: showFullSolution,
+    showSolution: showSolution, showFullSolution: showFullSolution, showHint: showHint,
     hideSolution: hideSolution, resetGuide: resetGuide,
     seekGuide: seekGuide, seekStep: seekStep, stepGuide: stepGuide,
     stepForward: stepForward, stepBack: stepBack, nextStep: stepForward, prevStep: stepBack,
@@ -647,15 +740,17 @@
       if (els.slider) {
         els.slider.max = String(rec.route.length);
         els.slider.value = String(state.step);
-        els.slider.disabled = !state.revealed;
+        els.slider.disabled = false;
       }
       if (els.output) els.output.textContent = 'Step ' + state.step + ' of ' + rec.route.length;
+    if (els.hintText) els.hintText.textContent = state.hint ? hintFor(rec, state.step).text : '';
       if (els.status) els.status.textContent = guideStatusText(state);
       if (els.playBtn) els.playBtn.textContent = state.playing ? 'Pause' : 'Play';
-      [els.backBtn, els.nextBtn, els.playBtn, els.resetBtn].forEach(function (b) { if (b) b.disabled = !state.revealed; });
-      if (els.backBtn) els.backBtn.disabled = !state.revealed || state.step <= 0;
-      if (els.nextBtn) els.nextBtn.disabled = !state.revealed || state.step >= rec.route.length;
-      if (els.hideBtn) els.hideBtn.disabled = !state.revealed;
+      if (els.playBtn) els.playBtn.disabled = !state.revealed;
+      if (els.backBtn) els.backBtn.disabled = state.step <= 0;
+      if (els.nextBtn) els.nextBtn.disabled = state.step >= rec.route.length;
+      if (els.resetBtn) els.resetBtn.disabled = false;
+      if (els.hideBtn) els.hideBtn.disabled = !(state.revealed || state.hint);
       if (els.prevPuzzle) {
         var n = rec.slot + 1;
         els.prevPuzzle.href = '#' + Math.max(1, n - 1);
@@ -705,9 +800,9 @@
     window.addEventListener('hashchange', applyHash);
     window.addEventListener('popstate', applyHash);
     if (els.showBtn) els.showBtn.addEventListener('click', function () { showSolution(state); render(); });
-    if (els.hideBtn) els.hideBtn.addEventListener('click', function () { hideSolution(state); if (els.hintText) els.hintText.textContent = ''; render(); });
+    if (els.hideBtn) els.hideBtn.addEventListener('click', function () { hideSolution(state); render(); });
     if (els.hintBtn) els.hintBtn.addEventListener('click', function () {
-      if (state.record && els.hintText) els.hintText.textContent = hintFor(state.record, state.step).text;
+      if (state.record) { showHint(state); render(); }
     });
     if (els.backBtn) els.backBtn.addEventListener('click', function () { stepBack(state); render(); });
     if (els.nextBtn) els.nextBtn.addEventListener('click', function () { stepForward(state); render(); });

@@ -11,6 +11,7 @@ const pub = path.join(root, 'public');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const PLAYER_URL = 'https://play.chgame.website/CHGame_Emulator.html';
 const indexHtml = read(path.join(pub, 'index.html'));
+const articles = ['compression.html', 'making.html'].map(file => read(path.join(pub, file)));
 const solutionsHtml = read(path.join(pub, 'solutions.html'));
 const css = read(path.join(pub, 'site.css'));
 const playerJs = read(path.join(pub, 'player.js'));
@@ -32,7 +33,7 @@ function walk(dir) {
 }
 
 test('semantic basics both pages', () => {
-  for (const html of [indexHtml, solutionsHtml]) {
+  for (const html of [indexHtml, solutionsHtml, ...articles]) {
     assert.match(html, /<!DOCTYPE html>/i);
     assert.match(html, /<html lang="en">/);
     assert.match(html, /<header[\s>]/);
@@ -48,7 +49,11 @@ test('semantic basics both pages', () => {
 
 test('shared exact header nav footer', () => {
   for (const tag of ['header', 'footer']) {
-    assert.equal(extract(indexHtml, tag), extract(solutionsHtml, tag), tag + ' identical');
+    for (const html of [solutionsHtml, ...articles]) {
+      assert.equal(extract(indexHtml, tag), extract(html, tag), tag + ' identical');
+      assert.ok(extract(html, tag).includes('./compression.html'));
+      assert.ok(extract(html, tag).includes('./making.html'));
+    }
   }
   const header = extract(indexHtml, 'header');
   assert.match(header, /<a href="\.\/index\.html">Play<\/a>/);
@@ -168,7 +173,7 @@ test('local assets exist and referenced, no external/scripts in svg', () => {
     assert.doesNotMatch(svg, /<script|href="http|https?:\/\/(?!www\.w3\.org)/);
     // xmlns w3 is identifier only; strip before external check already handled
   }
-  for (const page of [indexHtml, solutionsHtml]) assert.match(page, /class="masthead"/);
+  for (const page of [indexHtml, solutionsHtml, ...articles]) assert.match(page, /class="masthead"/);
   assert.ok(css.includes('./assets/driller.png'));
   const sheet = fs.readFileSync(path.join(pub, 'assets/driller.png'));
   // PNG IHDR dimensions for nine full-resolution frames.

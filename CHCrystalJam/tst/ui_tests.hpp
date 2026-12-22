@@ -36,7 +36,7 @@ inline int run() {
     const uint8_t bounds[] = {0,8,26,49,250};
     const char* titles[] = {"TUTORIAL","MEDIUM","EXPERT","SUPER EX"};
     const char* shorts[] = {"L","M","EX","SX"};
-    check(ui::GROUP_COUNT == 4 && ui::MENU_COUNT == 5, "four tiers plus music");
+    check(ui::GROUP_COUNT == 4 && ui::MENU_COUNT == 6, "four tiers plus music and shuffle");
     progress::Data completed{};
     for (uint8_t g = 0; g < ui::GROUP_COUNT; ++g) {
         const int count = bounds[g+1] - bounds[g];
@@ -70,18 +70,28 @@ inline int run() {
     {
         ui::State menu{};
         menu.screen = ui::MENU;
-        menu.menuChoice = ui::GROUP_STORY;
-        ui::moveMenu(menu, -1);
+        menu.menuChoice = ui::GROUP_SUPER;
+        ui::moveMenu(menu, 1);
         check(menu.menuChoice == ui::MENU_MUSIC, "menu navigation reaches music option");
         bool muted = false;
+        bool shuffle = true;
         progress::Data progress{};
-        ui::confirmMenu(menu, progress, muted);
+        ui::confirmMenu(menu, progress, muted, shuffle);
         check(muted && menu.screen == ui::MENU, "music off stays in the menu");
-        ui::confirmMenu(menu, progress, muted);
+        ui::confirmMenu(menu, progress, muted, shuffle);
         check(!muted && menu.screen == ui::MENU, "music on stays in the menu");
         ui::moveMenu(menu, 1);
+        check(menu.menuChoice == ui::MENU_SHUFFLE,
+              "shuffle setting follows music in the menu");
+        ui::confirmMenu(menu, progress, muted, shuffle);
+        check(!shuffle && menu.screen == ui::MENU,
+              "shuffle off stays in the menu");
+        ui::confirmMenu(menu, progress, muted, shuffle);
+        check(shuffle && menu.screen == ui::MENU,
+              "shuffle on stays in the menu");
+        ui::moveMenu(menu, 1);
         check(menu.menuChoice == ui::GROUP_STORY,
-              "menu navigation wraps from music to tutorial");
+              "menu navigation wraps from shuffle to tutorial");
     }
     {
         progress::Data prog{};

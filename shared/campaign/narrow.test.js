@@ -4,6 +4,7 @@ const assert=require("node:assert/strict");
 const G=require("./rules.js");
 
 test("numeric offsets resolve against row width without wrapping",()=>{
+    assert.equal(G.next(0, 4, 3, 3), -1); // No diagonal jumps.
     // Width 1 can only move vertically.
     assert.equal(G.next(0,-1,1,4),-1);
     assert.equal(G.next(1,-1,1,4),0);

@@ -19,16 +19,16 @@ rules, generated boards and host exporters live in `shared/campaign/`.
 | START (short release) | Pause menu: Resume, Restart, Level Select |
 | Left / Right while paused | Switch tracks immediately |
 | A on Music in the main menu | Switch music on or off for this session |
+| A on Shuffle in the main menu | Toggle track shuffle for this session |
 | SELECT while paused | Mute or unmute music for this session |
 | START (hold 3 s) | Return to the CHGame menu (system behavior) |
 
 The main menu shows separate Tutorial, Medium, Expert and Super Expert
-completion totals. Each tier opens at its first unsolved puzzle. CRJM version 3 preserves the original 42 assignments
-and migrates valid v2 saves on the next new win. The 32-byte completion
+completion totals. Each tier opens at its first unsolved puzzle. Only CRJM version 3 saves are loaded. Older saves start a fresh campaign. The 32-byte completion
 bitmap lives in the two shared flash pages
 (0xF500/0xF600) with no reserved storage. Another CHGame game that saves can
 overwrite it, so expect progress loss when another game first saves. A failed
-write keeps completion in RAM and shows `UNSAVED` without retrying. The Coreward theme loops until the first puzzle starts. Then eleven gameplay tracks rotate about every three minutes and keep playing through pauses and menus. Two original puzzle-techno tracks in the viewer (Prism and Facet) are marked as made by DeepSeek. Open the [track viewer](CHCrystalJam/prototypes/music/index.html) or see the [soundtrack and preview instructions](CHCrystalJam/docs/chgame-firmware.md#soundtrack). Run `make music-viewer` in `CHCrystalJam/` to generate the ignored `tracks.js` bundle first.
+write keeps completion in RAM and shows `UNSAVED` without retrying. The Coreward theme loops until the first puzzle starts. Shuffle is on by default. With shuffle off before starting, playback begins with Drift and follows the listed order. Changing shuffle never interrupts the current song. Songs change at the loop ending nearest two minutes and keep playing through pauses and menus. Two original puzzle-techno tracks in the viewer (Prism and Facet) are marked as made by DeepSeek. Open the [track viewer](CHCrystalJam/prototypes/music/index.html) or see the [soundtrack and preview instructions](CHCrystalJam/docs/chgame-firmware.md#soundtrack). Run `make music-viewer` in `CHCrystalJam/` to generate the ignored `tracks.js` bundle first.
 No SD card or bootloader change is required.
 
 Open [Coreward](CHCrystalJam/prototypes/drill/index.html#play) in a browser to try

@@ -61,14 +61,13 @@ to the next byte. Replace the start with a tunnel.
 
 The 250 boards occupy 6,589 bytes. The handheld computes each tier from
 the permanent slot ranges, so the linker can omit the presentation tables.
-The Rev0 binary uses 49,828 bytes and Rev1 uses 49,880 bytes, leaving
-604 and 552 bytes respectively before the shared save pages.
-The [campaign test](../tst/campaign250.js) checks the generated header,
-every primary route and all 201 Super Expert alternate routes. Running
-`node tools/compression/bench.js --stress` followed by
-`sh tools/compression/timing.sh` measured 402 µs mean and 598 µs maximum
-on the emulator for the 250-slot production decoder. This measures lookup
-and decode alone. Replay and drawing take additional time.
+The exporter emits the largest board area and energy alongside the pack.
+When all records have short headers, the cartridge skips records by their
+one-byte lengths and trusts the generated tile stream. Only use this path
+for the built-in data. Host and stress builds use the checked reader for
+external fixtures. The [campaign test](../tst/campaign250.js) compares
+both builds with every exported board and replays the primary and alternate
+routes with undo.
 
 ### Speaker timing
 
@@ -88,6 +87,25 @@ Run `python3 tools/art/pack-driller.py` from CHCrystalJam with Pillow to
 regenerate `src/driller.hpp`. The script also documents how to rebuild
 the sheet from the model. The firmware reads 646 bytes of runs and 18
 bytes of offsets directly from flash.
+
+### Puzzle sprites
+
+The screen uses 16 colors. Each tile type shares four palette entries across
+its frames. Gems use three visible colors plus transparency. The white glint
+draws separately. Each of the seven gems turns through 12 views at 30-degree
+intervals, holding the front and back for three beats each. The overview
+shows the front faces. The amethyst arrow stays clockwise on both faces.
+
+The 91 terrain, portal and gem frames share 79 unique shapes. Each shape
+stores 121 two-bit pixels in 31 bytes, low bits first. Shapes, the 91-byte
+frame map and 56 bytes of palettes take 2,596 bytes. Tile offsets and turn
+timing add 30 bytes. The gameplay driller keeps its ten palette entries at
+four bits per pixel in 61 bytes, bringing the total to 2,687 bytes.
+
+Run `python3 tools/art/pack-tiles.py` from CHCrystalJam with Pillow to
+regenerate `src/tiles.hpp` and `../shared/campaign/tiles.js`. Run
+`node --test ../shared/campaign/tiles.test.js` to check that the decoded
+handheld frames match the browser sprites.
 
 ### Earlier compression comparisons
 
@@ -115,18 +133,25 @@ independently.
 ## Soundtrack
 
 Open the [track viewer](../prototypes/music/index.html) directly in a browser.
-Choose a song and press Play. Playback advances through all twelve previews.
+Choose a song and press Play. Playback advances through all eleven previews.
 Check Repeat track to stay on one song. Drag across the four channel lanes
 to seek. Each lane shows peak volume per 20 ms of playback.
 
 The handheld plays four-channel ATMlib2 full scores (0x03) from flash.
-Coreward loops until the first puzzle starts. Choose
-Music and press A to toggle sound. SELECT while paused controls the same
-setting. Music starts enabled on boot and saves contain only completion bits.
+Coreward loops until the first puzzle starts. Choose Music and press A to
+toggle sound. The Shuffle row directly below it toggles automatic track
+shuffling. Both settings start enabled and last for the session; saves contain
+only completion bits. SELECT while paused toggles sound.
 
-Gameplay starts with Drift. Each track repeats for the number of whole
-loops closest to three minutes. The tracker repeats on the same tick until the
-last pass, then silences the voices and leaves the end cue pending.
+The first button press on the splash screen seeds the shuffle with
+`micros()`. With Shuffle on, automatic playback visits all ten songs before
+reshuffling and avoids repeating the last song across shuffles. With Shuffle
+off before starting, the first song is Drift and playback follows the table
+order. Changing Shuffle affects the next track only and never interrupts the
+current song. Each song plays complete loops nearest two minutes, so track
+boundaries range from 103.68 to 143.42 seconds. The tracker
+repeats on the same tick until the last pass, then silences the voices and
+leaves the end cue pending.
 The next frame loads the next track without replaying the outgoing downbeat.
 Pausing, retrying, opening the main menu, and choosing a new
 puzzle all keep playback running. Left or Right in the pause menu
@@ -134,22 +159,21 @@ switches tracks immediately when sound is on.
 
 | Track | Style | Bars | Loop duration | Passes | Score bytes |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Drift | Liquid breakbeat | 24 | 34.56 s | 5 | 1,013 |
-| Magma | Hard dance | 24 | 33.41 s | 5 | 679 |
-| Prism | Punchy minimal techno | 24 | 40.32 s | 4 | 1,246 |
-| Shaft | Electro funk | 24 | 47.81 s | 4 | 1,019 |
-| Basalt | Detroit techno | 24 | 43.78 s | 4 | 703 |
-| Ratchet | Electro breaks | 24 | 35.71 s | 5 | 786 |
-| Strata | Detroit techno | 24 | 43.20 s | 4 | 751 |
-| Facet | Melodic arp techno | 24 | 47.23 s | 4 | 1,899 |
-| Pivot | Electro funk | 16 | 31.49 s | 6 | 683 |
-| Cascade | Liquid breakbeat | 32 | 47.62 s | 4 | 937 |
-| Auger | Drum and bass | 32 | 41.47 s | 4 | 847 |
+| Drift | Liquid breakbeat | 24 | 34.56 s | 3 | 1,013 |
+| Magma | Hard dance | 24 | 33.41 s | 4 | 679 |
+| Prism | Punchy minimal techno | 24 | 40.32 s | 3 | 1,246 |
+| Shaft | Electro funk | 24 | 47.81 s | 3 | 1,019 |
+| Basalt | Detroit techno | 24 | 43.78 s | 3 | 703 |
+| Ratchet | Electro breaks | 24 | 35.71 s | 3 | 786 |
+| Strata | Detroit techno | 24 | 43.20 s | 3 | 751 |
+| Facet | Melodic arp techno | 24 | 47.23 s | 3 | 1,899 |
+| Cascade | Liquid breakbeat | 32 | 47.62 s | 3 | 937 |
+| Auger | Drum and bass | 32 | 41.47 s | 3 | 847 |
 
 The viewer opens with **Coreward**, the 47.23-second title theme.
 It stretches Drift’s A–C–E–D motif over a low D, adds a second pulse voice
 in the gaps, then drops the percussion before looping. Its optimized score uses 1,036 bytes.
-The eleven gameplay scores use 10,563 bytes combined.
+The ten gameplay scores use 9,880 bytes combined.
 
 Magma leaves a beat of space after a snare swell. Its tracker rate of 68
 gives 29 control ticks per step at 2 kHz, or 172.4 BPM at 24 steps per beat.
@@ -159,15 +183,15 @@ bars 16 and 32, with a low E pedal and a high answer between them.
 
 The viewer credits Prism and Facet to DeepSeek. Facet is the effect showcase:
 sustained pulse arpeggios, volume-swell pads with slide automation, vibrato
-lead and tremolo pads, plus retriggered noise fills. The handheld keeps the
-order in the table. `tools/music/themes.py` reads
+lead and tremolo pads, plus retriggered noise fills. Manual skips in the pause menu follow the
+order in the table. Each song loaded this way counts toward the shuffle. `tools/music/themes.py` reads
 the boards in `tst/coreward_traces.txt` and writes the shared native patterns
 to `src/music/themes.hpp`. Run `make music-themes` after changing a seed.
 The handheld reads the compiled scores directly from flash.
 
 `make music-themes` also runs `make music-generate`. The host compiler uses
 the sibling `../../ch-atm-fx/tools/tracker` optimizer and the vendored
-player to verify all twelve tracks. Staged headers and `report.txt` go in
+player to verify all eleven tracks. Staged headers and `report.txt` go in
 `build/music/`. The report includes peak commands and maximum call depth.
 The current set peaks at 44 of 64 commands per tick and two nested calls.
 These are interpreter limits. Check interrupt timing separately on hardware.
@@ -185,14 +209,11 @@ builds use the staged headers directly.
 - **Basalt** reads eight columns from two Story 1 rows per 16-step bar.
   Dirt, stone and basalt use their cutting costs to set pitch, accent and
   gate length. The kick stays steady as the layers change.
-- **Pivot** turns its four-beat riff by one beat at a time, following
-  Story 5’s clockwise amethyst turn. The distance to the sapphire below
-  the amethyst sets the second kick in the opening groove.
 
 From CHCrystalJam, run `make music-test` with a C/C++ compiler and Python 3.
 The test plays each arrangement twice through the tracker and mixer. It
 compares channel volumes, checks the end cue and exercises pause, resume,
-mute, skipping and automatic rotation. One complete pass per song is written
+mute, manual skips and two full shuffled playlists. One complete pass per song is written
 to `build/music/*.pcm` with its channel trace. Check buzzer tone and save-time
 interruptions on hardware.
 
@@ -201,27 +222,52 @@ and run `make music-promote music-viewer` to test and regenerate `prototypes/mus
 The offline bundle embeds the audio and channel levels for the browser; no
 separate WAV preview files are written.
 
-The local CH-ATM2 demo (`../ch-atm-fx` from the repository root) uses
-AtmFx 0.1.0. The synth in `src/vendor/AtmFx` is a snapshot of the sibling
-`../AtmFx/src` with its BSD-3-Clause LICENSE, NOTICE and library.properties.
-The host oscillator stub in `tst/atmfx` comes from the same library.
-When refreshing, rename `atmfx/tracker.inc` to `tracker.h` and adjust its
-include in `atm_synth.c` so Arduino copies the file into sketch builds.
-Preserve Coreward’s local `atmfx_play_tracker_passes` extension for finite
-playback. The title and the optimizer use unlimited repeats (zero passes).
-Only AtmFx drives the buzzer. Both linked images contain tracker_tick and
-omit the compact stream reader and SD fetcher. No foreground refill is needed.
+The local CH-ATM2 demo (`../ch-atm-fx` from the repository root) owns the
+canonical AtmFx 0.1.0 library in `AtmFx/`. The synth in `src/vendor/AtmFx` is
+a snapshot of `../ch-atm-fx/AtmFx/src` with its BSD-3-Clause LICENSE, NOTICE
+and library.properties. The host oscillator stub in `tst/atmfx` comes from the
+same library. Preserve Coreward's local `atmfx_play_tracker_passes` extension
+for finite playback. The title and the optimizer use unlimited repeats (zero
+passes). Refresh the snapshot from CH-ATM2 by copying the library source; no
+file renames are needed. Only AtmFx drives the buzzer. Both linked images
+contain tracker_tick and omit the compact stream reader and SD fetcher. No
+foreground refill is needed.
 
-| Board | Binary with all 12 scores | Free below 50,432 | Static RAM | RAM free |
+| Board | Binary with 11 scores | Free below 50,432 | Static RAM | RAM free |
 | --- | ---: | ---: | ---: | ---: |
-| Rev0 | 49,868 | 564 | 17,352 | 1,064 |
-| Rev1 | 49,912 | 520 | 17,344 | 1,072 |
+| Rev0 | 50,420 | 12 | 12,828 | 5,588 |
+| Rev1 | 50,400 | 32 | 12,820 | 5,596 |
+
+These measurements use `make size` with the default `USB=serial`.
+Both boards support USB uploads and the USB serial console.
+
+The close-view ripple follows the reaction queue and keeps dim corners visible
+between pulses. Successful gem cuts scatter four colored specks for ten frames.
+Collecting the final gem expands a white cross with green endpoints from the
+exit. Minimum-energy wins show `PERFECT` and other wins show `SOLVED`. The energy
+HUD blinks at one remaining energy while gems remain. Bedrock and unaffordable
+cuts briefly shake the drill. Gems have a separate white glint. The drill bit
+flashes during idle. Whole-board overview uses a compact centered layout when
+the board fits at its minimum scale. Main-menu Music and Shuffle settings use
+compact adjacent rows. Completing all 250 levels turns the splash logo gold and
+keeps its Lemon glint. The host check
+`node tst/campaign250.js --verify-perfect-clear` verifies the energy minima
+used by the `PERFECT` label with the exact solver.
+
+The menu plays a short click when an item is chosen. A cut that removes one or
+more gems plays a gem chime, including the final gem. Successful undo plays a
+descending tone. Mute suppresses sound effects and music. Music continues
+through menus and pauses. The pause menu shows four live channel meters that
+read zero while muted. A win transition also plays a quiet 100 ms accent over
+the tracker without changing its playhead. The accent mixer hook is a local AtmFx extension in
+`src/vendor/AtmFx/atmfx/mixer.h` and `src/vendor/AtmFx/ch_osc.cpp`. Preserve it
+when refreshing the vendor snapshot.
 
 ## Runtime boundaries
 
 * CHCrystalJam.ino owns boot, button edges and repeat timing, frame pacing,
   audio and flash I/O. Keep the existing wait/draw/flush sequence.
-* src/levels.hpp handles bounded record reads. src/game.hpp owns deterministic
+* src/levels.hpp reads the generated campaign. src/game.hpp owns deterministic
   input, walking, targeting, drilling, undo, restart and victory. Share one
   reaction calculation between preview and commit. Follow the queue order in
   [rules.js](../../shared/campaign/rules.js). First pulse sets direction, each tile
@@ -233,10 +279,12 @@ omit the compact stream reader and SD fetcher. No foreground refill is needed.
   mapping uses Select for zoom and a short Start release for a pause menu
   with Resume, Restart and Level Select. Preserve the system Start hold.
 * src/render.hpp draws board, rig, target, HUD, selector and win overlay from
-  read-only state. Center small levels. Use a scrolling 12×9 viewport at
-  10 pixels per tile and an overview that fits the board where possible.
+  read-only state. Center small levels. Use a scrolling 9×8 viewport at
+  12 pixels per tile and an overview that fits the board where possible.
   A 30×30 board fits at four pixels per tile with eight rows for the HUD.
-  For very long boards, scroll at the smallest readable scale.
+  For very long boards, scroll at the smallest readable scale. The close-view
+  hint lists B Undo, Select Map and Start Pause. Overview retains Select Back
+  to Drill.
 
 ### Toggle zoom
 
@@ -256,7 +304,8 @@ rejected strikes. Ten bits cover cell 899 and two bits cover direction.
 On B with history, pop the last cut, decode the original puzzle from flash
 into the live buffer, then reapply each remaining cut from its recorded
 origin and aim in order. Use the same deterministic rules and recompute
-energy. Suppress history writes, effects, audio and save triggers. Finally
+energy. The normal drill action rewrites each history entry immediately
+after reading it. Effects, audio and saves run outside the replay. Finally
 set position and aim from the popped entry. This restores the free walking
 before that cut and discards walking after it. Clear transient effects.
 New cuts append at the shortened history length. This depends on walking
@@ -269,18 +318,17 @@ device latency separately for a 900-cell board and up to 253 replayed cuts.
 If needed, spread replay over frames while keeping the partial board hidden
 and game input suspended.
 
-The starter leaves 6,656 bytes of static/heap RAM and a separate 2 KB stack.
+The built-in campaign needs at most 130 cells and 10 energy. Each paid cut
+consumes at least one energy, so ten history entries suffice.
 
-| Static array budget | Bytes |
-| --- | ---: |
-| Mutable byte tiles | 900 |
-| Queue of 900 packed 16-bit cell and incoming direction pairs | 1,800 |
-| Queued mask, marking each cell on insertion | 113 |
-| 254 two-byte paid cuts | 508 |
-| Total | 3,321 |
+| Game arrays | Cartridge bytes | Stress build bytes |
+| --- | ---: | ---: |
+| Mutable byte tiles | 130 | 900 |
+| Reaction and sapphire traversal queues | 520 | 3,600 |
+| Two cell masks | 34 | 226 |
+| Two-byte paid cuts | 20 | 508 |
+| Total | 704 | 5,234 |
 
-The remaining 3,335 bytes must cover progress, state, any additional group
-traversal scratch, effects and library growth. Validate in both linked builds.
 Test indices 255, 256 and 899, rectangular boundaries, overlapping reactions,
 full-queue chains, branching after undo and undo after offscreen clears.
 Check one zoom toggle per press, including a held button and undo in overview.
@@ -290,8 +338,8 @@ Check one zoom toggle per press, including a held button and undo in overview.
 Use onboard flash only. No SD card or custom bootloader is required.
 Save one **completion bit** per permanent slot. In-game energy and host
 solver costs stay out of the save. Use CRJM version 3 with a 32-byte payload
-for 250 slots. If v3 is unavailable, copy a valid v2 payload into the low
-16 bytes, clear the rest and persist v3 on the next new completion. Version 1 belongs to Spark and is ignored.
+for 250 slots. Ignore all other versions. Leave incompatible records untouched
+on boot and write only new progress after a win.
 CHGame handles CRC, sequence and page rotation. The two shared pages
 provide one 244-byte payload with redundancy. Other games can overwrite it.
 

@@ -19,11 +19,14 @@ function makePublic(dir, omit) {
   const pub = path.join(dir, 'public');
   fs.mkdirSync(path.join(pub, 'assets'), { recursive: true });
   const files = {
+    'compression.html': '<html>compression</html>',
+    'making.html': '<html>making</html>',
     'index.html': '<html>home</html>',
     'solutions.html': '<html>solutions</html>',
     'site.css': 'body{}',
     'player.js': '// player',
     'solutions.js': '// solutions',
+    'tiles.js': '// tiles',
     'assets/x.svg': '<svg/>',
   };
   for (const [name, body] of Object.entries(files)) {
@@ -52,8 +55,8 @@ test('buildProject copies only public files + maps.json, clears stale out', (t) 
 
   const result = buildProject({ repoRoot: REPO, publicDir: pub, outDir });
   assert.deepEqual(listFiles(outDir).sort(), [
-    'assets/x.svg', 'coreward.chgame', 'index.html', 'maps.json',
-    'player.js', 'site.css', 'solutions.html', 'solutions.js',
+    'assets/x.svg', 'compression.html', 'coreward.chgame', 'index.html', 'making.html', 'maps.json',
+    'player.js', 'site.css', 'solutions.html', 'solutions.js', 'tiles.js',
   ]);
   assert.deepEqual(fs.readFileSync(path.join(outDir, 'coreward.chgame')),
     fs.readFileSync(path.join(WEB, 'public', 'coreward.chgame')));

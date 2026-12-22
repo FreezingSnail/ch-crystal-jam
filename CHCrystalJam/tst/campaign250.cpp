@@ -44,6 +44,7 @@ int main() {
         replay(s, i, alternate);
         if (i < 249) assert(progress::recordWin(p, i));
     }
+#ifndef CH_BUILTIN_ONLY
     std::vector<uint8_t> large;
     unsigned byte;
     while (std::cin >> byte) large.push_back(byte);
@@ -56,6 +57,7 @@ int main() {
     game::pressA(s);
     assert(s.energy == 252 && s.gemsLeft == 0 && s.pos == 1);
     assert(game::undo(s) && s.gemsLeft == 3 && s.energy == 254);
+#endif
     assert(progress::nextUnsolved(p) == 249);
     ui::init(u, s, p, 248);
     ui::openSelector(u);

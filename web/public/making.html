@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coreward — Making Coreward</title>
+<meta name="description" content="How the browser puzzles, Lowpoly Modeler artwork and ATM soundtrack came together on CHGame.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="masthead" aria-hidden="true"></div>
+<p class="site-title">COREWARD</p>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./compression.html">Compression</a></li>
+<li><a href="./making.html">Making Coreward</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<article class="build-story">
+<h1>Making Coreward</h1>
+<p>Coreward began with a mining experiment on a circular map. The game that shipped asks a smaller question on every turn. Can you reach every crystal and still afford to drill your way out?</p>
+<section class="panel">
+<h2>From browser to handheld</h2>
+<p>The browser prototype gave us a place to try layouts and chain reactions. Walking through a tunnel is free. Drilling costs energy, so opening one well-placed tunnel can change the rest of a solution.</p>
+<p>The campaign exporter packs the same 250 boards for the C++ game on both revisions of CHGame. An exact solver checks the minimum energy for each perfect clear. On the handheld, a single bit remembers whether you finished each puzzle, so the whole campaign fits in 32 bytes of save data.</p>
+</section>
+<section class="panel">
+<h2>Lowpoly Modeler</h2>
+<p>Look at the spinning drill above. The camera moves around the model in 22.5-degree steps. An orthographic view keeps the near and far wheels at the same scale, and turning off antialiasing keeps the paint colors distinct.</p>
+<p>The gameplay drill comes from the side view in the middle of that turn. The tile packer samples it onto an 11 × 11 grid and redraws the nose so you can tell which way you’re aiming.</p>
+<p><a href="./compression.html">Compare the renders with the packed sprites</a></p>
+</section>
+<section class="panel">
+<h2>ATM music on a buzzer</h2>
+<p>The title theme and ten puzzle tracks live in flash as four-channel ATMlib2 scores. AtmFx reads the notes and effects and synthesizes the sound as you play. Pause during a puzzle and the four meters show what each channel is doing.</p>
+<p>The music tools use puzzle traces to generate shared patterns. Before the scores go into the game, a host build plays through all eleven with the same player used on the handheld. The busiest tick executes 44 of the player’s 64 allowed commands.</p>
+</section>
+<section class="panel">
+<h2>LLM sessions behind the soundtrack</h2>
+<p>The track viewer credits DeepSeek with two pieces. Both use 24 bars, but they spend their space differently. Use Left or Right in the pause menu to cycle through the tracks.</p>
+<h3>Prism · 1,246 bytes</h3>
+<p>A punchy, minimal techno loop. Listen for how quickly the beat comes back around. One pass lasts 40.32 seconds.</p>
+<h3>Facet · 1,899 bytes</h3>
+<p>Listen for the pulsing arpeggios against the swelling chords. The lead bends with vibrato while the backing pulses in volume. Rapid bursts of noise fill the gaps. One pass lasts 47.23 seconds.</p>
+</section>
+<p><a href="./index.html">Play Coreward</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<p>Coreward</p>
+<nav aria-label="Footer">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./compression.html">Compression</a></li>
+<li><a href="./making.html">Making Coreward</a></li>
+</ul>
+</nav>
+<p>An original crystal-drilling puzzle game for CHGame.</p>
+</footer>
+</body>
+</html>

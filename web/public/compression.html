@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coreward — Sprite compression</title>
+<meta name="description" content="See how Coreward packs rotating sprites, puzzle tiles and 250 boards into flash.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="masthead" aria-hidden="true"></div>
+<p class="site-title">COREWARD</p>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./compression.html">Compression</a></li>
+<li><a href="./making.html">Making Coreward</a></li>
+</ul>
+</nav>
+</header>
+<main id="main">
+<article class="build-story">
+<h1>Sprite compression</h1>
+<p>The title screen shows the drill turning through 16 angles. The cartridge stores nine. Once the drill turns halfway around, the player sees the same intermediate views in reverse order, flipped horizontally.</p>
+<section class="panel">
+<h2>From model to 20 × 14 pixels</h2>
+<figure>
+<img src="./assets/driller.png" alt="Nine views of the drill rig at 22.5-degree intervals">
+<figcaption>Lowpoly Modeler renders, 120 × 120 pixels each</figcaption>
+</figure>
+<figure>
+<img src="./assets/driller-packed.png" alt="The same nine views reduced to chunky pixels with bright lamps and a cyan visor">
+<figcaption>Menu sprite sheet, enlarged to show individual pixels</figcaption>
+</figure>
+<p>The packer crops each view to 120 × 84 pixels. Each block of 6 × 6 samples votes for one color. Bright details like the visor glint get two votes per sample so they survive the reduction.</p>
+</section>
+<section class="panel">
+<h2>One byte can draw 16 pixels</h2>
+<p>The first frame starts with 25 transparent pixels. Run-length encoding stores them as two bytes, <code>FF 8F</code>. The right digit is the color, where hexadecimal F means transparent. The left digit counts extra copies after the first pixel.</p>
+<p><code>FF</code> draws 16 transparent pixels and <code>8F</code> draws nine more. The first row is only 20 pixels wide, so the run continues onto the next row.</p>
+<p>At four bits per pixel, nine frames would take 1,260 bytes. The runs take 646 bytes, plus 18 bytes for the starting positions of the frames. That’s <strong>664 bytes total</strong>, a 47% saving.</p>
+</section>
+<section class="panel">
+<h2>Seven gems share their shapes</h2>
+<p>Each gem turns through 12 views. Its frames share a palette of three colors and transparency. The renderer adds the white glint separately. That leaves just four choices per pixel, so a single byte holds four pixels.</p>
+<p>An 11 × 11 shape needs 31 bytes. The packer compares the pixel patterns before applying color, so two frames with different palettes can point to the same shape.</p>
+<ul>
+<li>79 unique shapes × 31 bytes = 2,449 bytes</li>
+<li>91 frame references and 14 four-color palettes = 147 bytes</li>
+<li>Tile offsets and rotation timing = 30 bytes</li>
+<li>Gameplay drill with ten palette entries = 61 bytes</li>
+</ul>
+<p>That brings the terrain, portal, gems and gameplay drill to <strong>2,687 bytes</strong>. The drill gets four bits per pixel to keep its extra colors.</p>
+</section>
+<section class="panel">
+<h2>250 puzzles in 6,589 bytes</h2>
+<p>The boards use shorter codes for common terrain. Basalt takes one bit (<code>0</code>) and stone takes two (<code>10</code>). A row of eight basalt tiles fits in a single byte. Rarer tiles like the exit take six bits. Each board records its length so the game can skip straight past earlier puzzles and unpack only the one you picked.</p>
+</section>
+<p>Next up · <a href="./making.html">Making Coreward</a></p>
+</article>
+</main>
+<footer class="site-footer">
+<p>Coreward</p>
+<nav aria-label="Footer">
+<ul>
+<li><a href="./index.html">Play</a></li>
+<li><a href="./solutions.html">Solutions</a></li>
+<li><a href="./compression.html">Compression</a></li>
+<li><a href="./making.html">Making Coreward</a></li>
+</ul>
+</nav>
+<p>An original crystal-drilling puzzle game for CHGame.</p>
+</footer>
+</body>
+</html>

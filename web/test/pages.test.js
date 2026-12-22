@@ -183,6 +183,7 @@ test('CI inputs exist in a clean checkout and need no host-only files', () => {
     'web/public/site.css',
     'web/public/player.js',
     'web/public/solutions.js',
+    'web/public/tiles.js',
     'web/public/coreward.chgame',
     'web/public/assets/driller.png',
     'web/public/assets/favicon.svg',
@@ -255,6 +256,8 @@ test('production player URL is fixed single HTTPS value, guide needs no emulator
 test('clean build + loopback serving at origin and nested prefix + fixture player', async (t) => {
   const { buildProject } = require('../build');
   const player = require(path.join(PUB, 'player.js'));
+  global.window = global;
+  require(path.join(REPO, 'shared', 'campaign', 'tiles.js'));
   const S = require(path.join(PUB, 'solutions.js'));
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'coreward-pages-test-'));
@@ -327,15 +330,15 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
   };
 
   for (const prefix of prefixes) {
-    const files = ['index.html', 'solutions.html', 'site.css', 'player.js', 'solutions.js',
+    const files = ['index.html', 'solutions.html', 'compression.html', 'making.html', 'site.css', 'player.js', 'solutions.js', 'tiles.js',
       'maps.json', 'coreward.chgame', ...listFiles(path.join(outDir, 'assets')).map((a) => `assets/${a}`)];
     for (const rel of files) {
       const res = await fetchOk(`${origin}${prefix}/${rel}`);
       const body = Buffer.from(await res.arrayBuffer());
       assert.deepEqual(body, fs.readFileSync(path.join(outDir, rel)), `${prefix}/${rel} bytes match artifact`);
     }
-    // relative links in both documents resolve inside this prefix
-    for (const doc of ['index.html', 'solutions.html']) {
+    // relative links in all documents resolve inside this prefix
+    for (const doc of ['index.html', 'solutions.html', 'compression.html', 'making.html']) {
       const docUrl = `${origin}${prefix}/${doc}`;
       const html = await (await fetchOk(docUrl)).text();
       // no accidental root-relative references

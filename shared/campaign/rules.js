@@ -217,10 +217,7 @@
         if(d===width) return stepDir(i,"down",width,height);
         if(d===-1) return stepDir(i,"left",width,height);
         if(d===1) return stepDir(i,"right",width,height);
-        if(width<3) return -1;
-        // Preserve legacy arbitrary offsets on normal (>=3 wide) boards.
-        const j=i+d;
-        return j<0||j>=width*height||Math.abs(i%width-j%width)>1?-1:j;
+        return -1;
     }
     function viewport(s) {
         return {

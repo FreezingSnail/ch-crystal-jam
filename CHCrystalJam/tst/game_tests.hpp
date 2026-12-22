@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "game.hpp"
+#include "fixture_pack.hpp"
 
 namespace game_tests {
 namespace detail {
@@ -26,65 +27,6 @@ inline void expect(bool condition, const std::string& message) {
   if (!condition) {
     failures++;
     std::cout << "FAIL " << message << "\n";
-  }
-}
-
-inline void writeU16(std::vector<uint8_t>& bytes, size_t index,
-                     uint16_t value) {
-  bytes[index] = static_cast<uint8_t>(value & 0xff);
-  bytes[index + 1] = static_cast<uint8_t>((value >> 8) & 0xff);
-}
-
-struct BitWriter {
-  std::vector<uint8_t> bytes;
-  uint8_t current = 0;
-  int used = 0;
-
-  void write(uint32_t value, int bits) {
-    for (int i = bits - 1; i >= 0; --i) {
-      current = static_cast<uint8_t>(
-          (current << 1) | ((value >> i) & 1u));
-      used++;
-      if (used == 8) {
-        bytes.push_back(current);
-        current = 0;
-        used = 0;
-      }
-    }
-  }
-
-  void finish() {
-    if (used != 0) {
-      bytes.push_back(
-          static_cast<uint8_t>((current << (8 - used)) & 0xff));
-      current = 0;
-      used = 0;
-    }
-  }
-};
-
-inline int idForSymbol(char symbol) {
-  switch (symbol) {
-    case '@':
-      return 0;
-    case '>':
-      return 1;
-    case 'd':
-      return 2;
-    case '#':
-      return 3;
-    case 's':
-      return 4;
-    case 'r':
-      return 5;
-    case 'g':
-      return 6;
-    case 'a':
-      return 7;
-    case '.':
-      return 8;
-    default:
-      return -1;
   }
 }
 
@@ -116,50 +58,13 @@ inline uint8_t tileForSymbol(char symbol) {
   }
 }
 
-inline bool writeSymbol(BitWriter& writer, char symbol) {
-  if (symbol == '+') {
-    writer.write(0, 1);
-    return true;
-  }
-  if (symbol == 'o') {
-    writer.write(2, 2);
-    return true;
-  }
-  const int id = idForSymbol(symbol);
-  if (id < 0) return false;
-  writer.write(3, 2);
-  writer.write(static_cast<uint32_t>(id), 5);
-  return true;
-}
-
 inline std::vector<uint8_t> makeSinglePack(const std::string& cells,
                                            int width, int height,
                                            int energy,
                                            const std::string& label) {
-  std::vector<uint8_t> record;
-  record.push_back(static_cast<uint8_t>(width));
-  record.push_back(static_cast<uint8_t>(height));
-  record.push_back(static_cast<uint8_t>(energy));
-  BitWriter writer;
-  bool symbolsOk = true;
-  for (char symbol : cells) {
-    if (!writeSymbol(writer, symbol)) {
-      symbolsOk = false;
-      expect(false, label + " unsupported symbol " +
-                            std::string(1, symbol));
-      break;
-    }
-  }
-  expect(symbolsOk, label + " symbols encode");
-  writer.finish();
-  record.insert(record.end(), writer.bytes.begin(), writer.bytes.end());
-  std::vector<uint8_t> pack(4 + record.size(), 0);
-  writeU16(pack, 0, 0);
-  writeU16(pack, 2, static_cast<uint16_t>(record.size()));
-  for (size_t i = 0; i < record.size(); ++i) {
-    pack[4 + i] = record[i];
-  }
-  return pack;
+  const auto record = fixture_pack::makeRecord(width, height, energy, cells);
+  expect(!record.empty(), label + " symbols encode");
+  return fixture_pack::singlePack(record);
 }
 
 inline std::string locateFixture() {

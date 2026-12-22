@@ -142,23 +142,25 @@ test("catalog-state stores stable 250-slot bits independently of presentation or
   state.setSolved(hexBits, 127, true);
   assert.equal(state.encode(hexBits), "00".repeat(15) + "80" + "00".repeat(16));
 
-  // Four little-endian uint32 words map to the same bytes/layout.
-  const words = [0, 0, 0, 0];
+  // Eight little-endian uint32 words map to the same bytes/layout.
+  const words = Array(8).fill(0);
   assert.equal(state.setSolved(words, 0, true), true);
-  assert.deepEqual(words, [1, 0, 0, 0]);
+  assert.deepEqual(words, [1, 0, 0, 0, 0, 0, 0, 0]);
   assert.equal(state.setSolved(words, 32, true), true);
   assert.equal(state.setSolved(words, 63, true), true);
-  assert.deepEqual(words, [1, 0x80000001, 0, 0]);
+  assert.deepEqual(words, [1, 0x80000001, 0, 0, 0, 0, 0, 0]);
   const wordHex = "0100000001000080" + "00".repeat(24);
   assert.equal(state.encode(words), wordHex);
   assert.equal(state.encode(state.fromWords(words)), wordHex);
-  assert.deepEqual(state.toWords(wordHex), [...words,0,0,0,0]);
-  assert.deepEqual(state.decodeWords(wordHex), [...words,0,0,0,0]);
+  assert.deepEqual(state.toWords(wordHex), words);
+  assert.deepEqual(state.decodeWords(wordHex), words);
   assert.equal(state.encodeWords(words), wordHex);
-  const migrated = state.parse("01"+"00".repeat(15));
-  assert.ok(state.isSolved(migrated,0));
-  assert.ok(state.setSolved(migrated,249));
-  assert.ok(state.isSolved(state.parse(state.encode(migrated)),249));
+  assert.throws(() => state.parse("01"+"00".repeat(15)));
+  assert.throws(() => state.fromWords([1,0,0,0]));
+  const current = state.parse(wordHex);
+  assert.ok(state.isSolved(current,0));
+  assert.ok(state.setSolved(current,249));
+  assert.ok(state.isSolved(state.parse(state.encode(current)),249));
   const fullCatalog = Array.from({ length: 250 }, (_, slot) => ({ slot }));
   const last = fullCatalog[249];
   const navigationBits = state.parse(state.EMPTY);
@@ -168,9 +170,9 @@ test("catalog-state stores stable 250-slot bits independently of presentation or
   assert.equal(state.setSolved(navigationBits, selectNext.slot), true);
   assert.equal(state.collectionDone(navigationBits, fullCatalog), 2);
   assert.equal(state.nextUnsolved(navigationBits, fullCatalog, 249).slot, 0);
-  assert.equal(state.encode(state.parse(state.encode(migrated))), state.encode(migrated));
+  assert.equal(state.encode(state.parse(state.encode(current))), state.encode(current));
   assert.equal(last.slot, 249);
-  assert.throws(()=>state.setSolved(migrated,250));
+  assert.throws(()=>state.setSolved(current,250));
   assert.throws(() => state.parse("abc"));
   assert.throws(() => state.setSolved(state.EMPTY, 0, true), /mutable/);
 });
@@ -266,6 +268,15 @@ test("device and catalog exporters preserve slots with Story and Bonus fixtures"
       headerArray(artifacts.header, "SLOT_LABEL_NUMBER"),
       artifacts.labelNumbers,
     );
+    assert.deepEqual(
+      headerArray(artifacts.header, "PERFECT_CLEAR_SPARE_PACKED"),
+      artifacts.sparePacked,
+    );
+    assert.equal(artifacts.spares.length, artifacts.levels.length);
+    for (let slot = 0; slot < artifacts.spares.length; slot++) {
+      const packed = artifacts.sparePacked[slot >> 2];
+      assert.equal((packed >> ((slot & 3) * 2)) & 3, artifacts.spares[slot]);
+    }
 
     // The original 42 records and labels are byte-for-byte and value-for-value
     // unchanged.

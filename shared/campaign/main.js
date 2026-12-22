@@ -35,16 +35,19 @@
         ?slotState.collectionDone(catalogSlots,set.levels)
         :set.wins.toString(2).split("1").length-1;
     let s=G.create(), map=null, solved=0, tick=0, action=0;
+    const renderFx={rejectAt:-10000,undoAt:-10000,undoCells:[]};
+    function clearRenderFx() {
+        renderFx.rejectAt=-10000;
+        renderFx.undoAt=-10000;
+        renderFx.undoCells=[];
+    }
     let catalogSlots=slotState.parse(slotState.EMPTY);
     try {
         for(const set of sets) if(!set.stableSlots)
             set.wins=Number(localStorage.getItem(set.slot))&((1<<set.levels.length)-1);
+        solved=Number(localStorage.getItem(slot))&((1<<total)-1);
         const savedSlots=localStorage.getItem(catalogSlot);
         if(savedSlots!=null) catalogSlots=slotState.parse(savedSlots);
-        const saved=localStorage.getItem(slot);
-        // Carry over the unchanged slide and cascade puzzles only.
-        solved=saved==null ? (Number(localStorage.getItem("coreward.puzzles.v1"))&504)<<6
-            : Number(saved)&((1<<total)-1);
     } catch {}
     function saveCatalogSlots() {
         try {localStorage.setItem(catalogSlot,slotState.encode(catalogSlots));} catch {}
@@ -175,6 +178,7 @@
         });
     }
     function launch(m,l,sample=null) {
+        clearRenderFx();
         overview=false; map=null; s=G.create(m,l,sample);
         el("hint").open=el("proof").open=false;
         held.clear();
@@ -182,6 +186,7 @@
         describe();
     }
     function input(key) {
+        if(key==="start"||key==="select") clearRenderFx();
         if(key==="zoom" || overview) {
             if(!zoom.hidden && (key==="zoom" || key==="b" || key==="back")) {
                 overview=!overview;
@@ -197,6 +202,7 @@
             else if(key==="left"||key==="right") map.mode=(map.mode+(key==="left"?G.modes.length-1:1))%G.modes.length;
             else if(key==="up"||key==="down") map.level=(map.level+(key==="up"?2:1))%3;
         } else if(s.won && key==="a") {
+            clearRenderFx();
             if(s.sample) {
                 const set=collection(s.sample), samples=set.levels;
                 let next;
@@ -216,7 +222,18 @@
             if(!n||n===G.SLIDE*3) map={mode:s.mode,level:s.level};
             else return launch(Math.floor(n/3),n%3);
         } else {
+            const beforeHistory=s.history.length;
+            const beforeBoard=key==="b"?s.board.slice():null;
+            const target=key==="a"&&G.mining(s.mode)?G.target(s):null;
             G.input(s,key);
+            if(target&&s.history.length===beforeHistory&&(target.cost===Infinity||target.cost>s.left))
+                renderFx.rejectAt=tick;
+            if(key==="b"&&s.history.length<beforeHistory) {
+                renderFx.undoCells=[];
+                for(let i=0;i<s.board.length;i++)
+                    if(beforeBoard[i]!==s.board[i]&&G.gem(s.board[i])) renderFx.undoCells.push(i);
+                renderFx.undoAt=tick;
+            }
             if(s.won&&s.sample) {
                 const set=collection(s.sample);
                 if(set.stableSlots) {
@@ -257,7 +274,7 @@
             }
             if(k) {if(!overview && k!=="zoom") action=tick;input(k);}
         }
-        drawPuzzle(s,map,solved,tick,tick-action,overview);
+        drawPuzzle(s,map,solved,tick,tick-action,overview,renderFx);
         requestAnimationFrame(loop);
     }
     const first=sets[0].levels[0];

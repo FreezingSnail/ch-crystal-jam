@@ -4,12 +4,29 @@
     const {pixels,p,box,disc,line,text,center,gem,brackets,sparkle,present}=pixelScreen(document.getElementById("puzzle"),{8:"#cc66ff",16:"#ff88cc"});
 
     const shade=[11,7,5,14,12];
+    // Latitude rings from tools/art/planet.lowpoly, north to south.
+    const {crust,frames,first,turn}=window.CorewardTiles;
+    const sprites=frames.map(frame=>Uint8Array.from(frame,c=>parseInt(c,16)||0));
+    // Nearest source pixel at each tile scale, shared by both axes.
+    const samples=Array.from({length:14},(_,size)=>
+        Array.from({length:size-1},(_,i)=>Math.floor((i*11+5)/(size-1))));
+    let lastState=null, lastGems=null, lastWon=false, portalStart=-10000, winStart=-1;
+    // Cache the orthographic projection. Only the longitude changes each tick.
+    const globe=[];
+    for(let y=-42;y<=42;y++) {
+        const radius=Math.sqrt(43*43-y*y);
+        const band=Math.max(0,Math.min(11,Math.floor(6+Math.asin(y/43)/.24)));
+        for(let x=1-Math.ceil(radius);x<radius;x++) {
+            const longitude=20+10*Math.asin(x/radius)/Math.PI;
+            globe.push({x:64+x,y:56+y,band,longitude});
+        }
+    }
     function planet(s,solved,t) {
         for(let i=0;i<100;i++) p(i*31%128,12+i*i%86,i%7?2:12);
-        for(let y=13;y<=99;y++) for(let x=21;x<=107;x++) {
-            const u=x-64,v=y-56,r=Math.hypot(u,v);
-            const d=r+1.6*Math.sin(Math.atan2(v,u)*8+r*.2)+x*y%3;
-            if(r<43) p(x,y,r>42?11:d>36?3:d>32?2:d>27?1:d>25?4:d>17?2:d>11?6:d>6?7:14);
+        const turn=(t%480)/24;
+        for(const {x,y,band,longitude} of globe) {
+            const sector=Math.floor(longitude+turn)%20;
+            p(x,y,crust[band][sector]);
         }
         gem(64,56,5,13);
         [[-32,-28],[32,-28],[0,42],[-40,13],[40,13]].forEach(([dx,dy],m)=>{
@@ -27,112 +44,37 @@
         center(108,(s.level+1)+"  "+G.levels[s.mode][s.level].name);
         center(119,"Z PLAY  C BACK",14);
     }
-    // Hex palette indices match the handheld crystal faces.
-    const faces={
-        a:[
-            "...88888...",
-            "..8FF8888..",
-            ".8F8844488.",
-            "8884FFF4488",
-            "884F444F448",
-            "84F444FFF48",
-            "8444444F448",
-            ".844444448.",
-            ".488444884.",
-            "..4488844..",
-            "....444...."
-        ],
-        t:[
-            ".....F.....",
-            "....EFE....",
-            "D...EFE...D",
-            "FE.DDED.DEF",
-            "FED.DED.DEF",
-            "DEEDDEDDDED",
-            ".DEEDEDEED.",
-            "..DEEEEED..",
-            "...DDDDD...",
-            "....6D6....",
-            ".....6....."
-        ],
-        q:[
-            ".77.....77.",
-            "7FF7...7FF7",
-            "7F887.788F7",
-            ".788878887.",
-            "..788F887..",
-            "...7FFF7...",
-            "..678F876..",
-            ".678878876.",
-            "67887.78876",
-            "6776...6776",
-            ".66.....66."
-        ],
-        w:[
-            "BFFB...BFFB",
-            "BFFB...BFFB",
-            "BFAAB.BFAB9",
-            "ABBAABFAB99",
-            ".9ABAFAA99.",
-            "..99BFA99..",
-            "...9BFA9...",
-            "...9BFA9...",
-            "....BA9....",
-            "....BA9....",
-            ".....9....."
-        ],
-    };
-    const crystalColors={a:8,t:13,q:7,w:11};
-    function drawCrystal(x,y,tile,r) {
-        if(r<2) {
-            box(x-r,y-r,2*r+1,2*r+1,crystalColors[tile]);
-            if(r) p(x,y,15);
-            return;
+    function drawSprite(x,y,size,i,v,t,open) {
+        let index=first[v];
+        if(index===undefined) return;
+        const spin=index>=7 && t!==null;
+        const tick=t===null?0:t%160, phase=tick+i*7;
+        if(spin) index+=turn[Math.floor(phase/5)&15];
+        if(v===">" && open) index+=Math.floor(tick/5)%3;
+        const frame=sprites[index];
+        const n=size-1, sample=samples[size];
+        for(let j=0;j<n;j++) {
+            const row=sample[j];
+            for(let k=0;k<n;k++) {
+                const c=frame[row*11+sample[k]];
+                if(c) p(x+k,y+j,v===">" && !open && c===5?12:c);
+            }
         }
-        const sample=i=>Math.round(i*5/r);
-        for(let j=0;j<=2*r;j++) for(let i=0;i<=2*r;i++) {
-            const c=faces[tile][sample(j)][sample(i)];
-            if(c!==".") p(x+i-r,y+j-r,parseInt(c,16));
-        }
+        if(spin && (i*11+tick)%160<4) sparkle(x+3,y+3,15);
     }
     function drawTile(xy,i,v,t,open,drop=0) {
-        const [x,base]=xy(i),y=base+drop;
-        if(v==="d") {
-            box(x-6,y-6,12,12,1);
-            box(x-5,y-5,11,11,2);
-            box(x-5,y-5,10,1,3);
-            p(x-3+i%6,y+1,3);
-            p(x+2,y-2+i%5,1);
-        } else if(v==="o") {
-            box(x-5,y-5,11,11,3);
-            box(x-4,y-5,9,1,12);
-            line(x-4,y+1,x-1,y-2,2);
-            line(x,y+3,x+3,y,2);
-        } else if(v==="#") {
-            box(x-5,y-5,11,11,1);
-            for(let j=-4;j<=4;j+=4) box(x+j,y-4,2,9,3);
-        } else if(v==="+") {
-            box(x-5,y-5,11,11,4); line(x-4,y+1,x+1,y-4,12);
-            line(x,y+4,x+4,y,2); line(x-4,y+4,x+4,y-4,2);
-        } else if(v===">") {
-            brackets(x,y,5,open?5:12);
-            for(let j=-3;j<=3;j++) box(x+j,y+1-Math.abs(j),1,2,open?5:12);
-        } else if(v==="s") gem(x,y,5,9);
-        else if(v==="r") {disc(x,y,5,6);disc(x,y,4,7);sparkle(x-1,y-1,15);}
-        else if(v==="g") {
-            box(x-4,y-4,9,9,5); box(x-2,y-2,5,5,1); p(x-3,y-3,15);
-        } else if(faces[v]) drawCrystal(x,y,v,5);
-        else p(x,y,2);
-        if(!faces[v]&&G.gem(v) && (i*7+t)%159<4) sparkle(x-2,y-2,15);
+        const [x,y]=xy(i);
+        drawSprite(x-5,y-5+drop,12,i,v,t,open);
     }
-    function board(s,t,age) {
+    function board(s,t,age,fx={},perfect=false) {
         const n=G.count(s), m=s.mode, mining=G.mining(m);
         const view=G.viewport(s), w=s.width;
         const xy=i=>[16+(i%w-view.x)*12,21+(Math.floor(i/w)-view.y)*12];
         const visible=i=>i%w>=view.x&&i%w<view.x+9&&Math.floor(i/w)>=view.y&&Math.floor(i/w)<view.y+8;
         const tile=(...args)=>drawTile(xy,...args);
         const target=mining?G.target(s):null;
-        text(3,3,(mining?"ENERGY ":m===G.SLIDE?"SLIDES ":"CUTS ")+s.left,14);
+        const energyInk=mining&&n>0&&s.left<=1?(t&15)<8?7:14:14;
+        text(3,3,(mining?"ENERGY ":m===G.SLIDE?"SLIDES ":"CUTS ")+s.left,energyInk);
         center(3,s.sample?s.sample.profile:(m+1)+"-"+(s.level+1),shade[m]);
         text(91,3,"GEMS "+n,11);
         box(0,11,128,1,2);
@@ -141,21 +83,28 @@
         for(let i=0;i<board.length;i++) {
             if(!visible(i)) continue;
             tile(i,board[i],t,!n);
-            if(mining && board[i]==="s") {
-                const [x,y]=xy(i);
-                if(board[G.next(i,1,w,s.height)]==="s") box(x+4,y-1,5,3,10);
-                if(board[G.next(i,w,w,s.height)]==="s") box(x-1,y+4,3,5,10);
-            }
         }
         if(fall) for(const piece of fall.pieces) {
             const fraction=Math.max(0,(age%14-3)/10);
             tile(piece.from,piece.tile,t,false,Math.round((piece.to-piece.from)/9*12*fraction*fraction));
         }
         if(mining) {
-            for(const i of target.hit) {
-                if(!visible(i)) continue;
+            target.hit.forEach((i,index)=>{
+                if(!visible(i)) return;
                 const [u,v]=xy(i);
-                brackets(u,v,5,t%36<25?14:13);
+                // Ripple the predicted chain in its deterministic footprint order.
+                const phase=(Math.floor((t%160)/2)+12-((index*2)%12))%12;
+                brackets(u,v,5,phase<6?14:6);
+            });
+        }
+        if(!n) {
+            const exit=s.board.indexOf(">"), col=exit%w, row=Math.floor(exit/w);
+            if(exit>=0&&!visible(exit)) {
+                const cx=16+(col-view.x)*12, cy=21+(row-view.y)*12;
+                if(col<view.x) box(10,Math.max(16,Math.min(107,cy)),2,3,5);
+                else if(col>=view.x+9) box(116,Math.max(16,Math.min(107,cy)),2,3,5);
+                if(row<view.y) box(Math.max(11,Math.min(114,cx)),15,3,2,5);
+                else if(row>=view.y+8) box(Math.max(11,Math.min(114,cx)),109,3,2,5);
             }
         }
         if(m!==G.CASCADE) {
@@ -177,9 +126,20 @@
                 x=Math.round(u+(x-u)*f);
                 y=Math.round(v+(y-v)*f);
             }
-            box(x-4,y-4,9,9,13); box(x-4,y-4,9,1,14);
-            box(x-3,y-2,7,5,0); box(x-2,y-1,5,2,10); p(x-2,y-1,15);
-            for(let j=0;j<4;j++) for(let k=j-3;k<=3-j;k++) p(x+dx*(4+j)+dy*k,y+dy*(4+j)+dx*k,(j+(cutting?age:0))%2?12:15);
+            // The left-facing menu profile rotates with the aim. Only the bit flashes.
+            const idleSpin=(t%160)%96;
+            const bitPhase=cutting?t>>1:idleSpin<8?idleSpin>>1:0;
+            const rig=sprites[sprites.length-1];
+            const rejectAge=t-(fx.rejectAt??-10000);
+            const shake=rejectAge>=0&&rejectAge<6?(rejectAge&1?1:-1):0;
+            for(let i=0;i<121;i++) {
+                let color=rig[i];
+                if(!color) continue;
+                let u=i%11-5, v=Math.floor(i/11)-5;
+                if(u < -1 && (bitPhase&1)) color=color===12?15:12;
+                if(dx>0 || dy>0) u=-u;
+                p(x+(dx?u:v)+shake,y+(dx?v:u),color);
+            }
             let dest=G.next(s.pos,s.aim,w,s.height);
             if(m===G.SLIDE) {
                 let i=dest;
@@ -198,10 +158,25 @@
             if(a>=15) continue;
             const [x,y]=xy(e.i);
             if(a<0) { if(m!==G.CASCADE) tile(e.i,e.tile,t,false); continue; }
-            for(let k=0;k<6;k++) {
-                const angle=e.i+k*1.047;
-                const color=crystalColors[e.tile]||({s:10,r:7,g:5,a:4,d:3,o:12,"+":4})[e.tile]||14;
-                box(x+Math.cos(angle)*a*.7,y+Math.sin(angle)*a*.7,2,2,k%2?color:14);
+            const color=({s:10,r:7,g:5,a:8,t:13,q:7,w:11,d:3,o:12,"+":4})[e.tile]||14;
+            for(let k=0;k<4;k++) {
+                const angle=e.i*.37+k*Math.PI/2;
+                const distance=1+a*.65;
+                p(Math.round(x+Math.cos(angle)*distance),Math.round(y+Math.sin(angle)*distance),k%2?color:14);
+            }
+        }
+        const undoAge=t-(fx.undoAt??-10000);
+        if(undoAge>=0&&undoAge<6) for(const i of fx.undoCells||[]) if(visible(i)) sparkle(...xy(i),15);
+        const portalAge=t-portalStart;
+        if(portalAge>=0&&portalAge<16) {
+            const exit=s.board.indexOf(">"), [x,y]=xy(exit);
+            if(exit>=0&&visible(exit)) {
+                const radius=1+Math.floor(portalAge/4);
+                sparkle(x,y,15);
+                for(let d=-radius;d<=radius;d++) {
+                    p(x+d,y,15); p(x,y+d,15);
+                }
+                p(x-radius,y,5);p(x+radius,y,5);p(x,y-radius,5);p(x,y+radius,5);
             }
         }
         const stuck=!s.left && (!mining||n>0);
@@ -215,17 +190,21 @@
         center(113,s.message||(stuck?"X UNDO  ENTER RETRY":hint),stuck?7:15);
         center(122,!n&&mining?"REACH THE GREEN EXIT":"X UNDO   C PLANET",!n&&mining?5:12);
         if(s.won && age>=Math.max(0,...s.effects.map(e=>e.delay+10))) {
-            box(11,42,106,42,5);box(12,43,104,40,0);
-            center(49,"PUZZLE SOLVED",5);
-            center(61,(s.sample||G.levels[m][s.level]).name,15);
-            center(73,"Z NEXT   C PLANET",14);
+            const entrance=Math.min(10,Math.max(0,t-winStart));
+            const h=Math.round(42*entrance/10), top=63-Math.floor(h/2);
+            box(11,top,106,h,5);box(12,top+1,104,Math.max(0,h-2),0);
+            if(entrance>=6) {
+                center(49,perfect?"PERFECT":"PUZZLE SOLVED",5);
+                center(61,(s.sample||G.levels[m][s.level]).name,15);
+                center(73,"Z NEXT   C PLANET",14);
+            }
         }
     }
     function fullMap(s) {
         const {width:w,height:h}=s;
-        const size=Math.floor(Math.min(124/w,104/h));
+        const size=Math.floor(Math.min(13,124/w,104/h));
         const left=Math.floor((128-w*size)/2), top=Math.floor((128-h*size)/2);
-        const r=Math.floor((size-2)/2), rock={"#":1,d:2,o:3,"+":4};
+        const r=Math.floor((size-2)/2);
         const n=G.count(s);
         text(3,3,"ENERGY "+s.left,14);
         center(3,"FULL MAP",15);
@@ -233,25 +212,8 @@
         s.board.forEach((v,i)=>{
             const u=left+i%w*size, a=top+Math.floor(i/w)*size;
             const x=u+r,y=a+r;
-            if(rock[v]) {
-                box(u,a,size-1,size-1,rock[v]);
-                if(v==="+") line(x-r,y+r,x+r,y-r,12);
-                if(v==="o") box(u+1,a,size-3,1,12);
-            } else if(v==="s") {
-                for(let j=-r;j<=r;j++) {
-                    const half=r-Math.abs(j);
-                    box(x-half,y+j,2*half+1,1,10);
-                }
-            } else if(v==="r") disc(x,y,r,7);
-            else if(v==="g") {
-                box(x-r,y-r,2*r+1,2*r+1,5);
-                box(x-1,y-1,3,3,0);
-            } else if(faces[v]) drawCrystal(x,y,v,r);
-            else if(v===">") {
-                const color=n?15:5;
-                line(x-r,y+r,x,y-r,color);
-                line(x,y-r,x+r,y+r,color);
-            }
+            const inset=size===12?1:0;
+            drawSprite(u+inset,a+inset,size,i,v,null,!n);
             if(i===s.pos) {
                 box(x-r,y-r,2*r+1,2*r+1,13);
                 box(x-r+1,y-1,2*r-1,3,0);
@@ -260,11 +222,23 @@
         });
         center(120,"M OR X  BACK TO DRILL",14);
     }
-    window.drawPuzzle=(s,map,solved,t,age,overview)=>{
+    window.drawPuzzle=(s,map,solved,t,age,overview,fx)=>{
+        const gems=s?G.count(s):null;
+        if(s!==lastState) { lastState=s; lastGems=gems; lastWon=!!s?.won; winStart=s?.won?t-10:-1; portalStart=-10000; }
+        else if(s) {
+            if(lastGems>0&&gems===0&&G.mining(s.mode)) portalStart=t;
+            if(s.won&&!lastWon) winStart=t;
+            if(gems>0) portalStart=-10000;
+            lastGems=gems; lastWon=s.won;
+        }
+        const sample=s?.sample;
+        const minimum=sample?.minimum??(sample?.collection==="bonus"&&sample.profile==="Expert"&&
+            sample.slot>=26&&sample.slot<=48?9:null);
+        const perfect=!!s?.won&&Number.isFinite(minimum)&&sample.limit-s.left===minimum;
         pixels.fill(0);
         if(map) planet(map,solved,t);
         else if(overview) fullMap(s);
-        else board(s,t,age);
+        else board(s,t,age,fx,perfect);
         present();
     };
 })();

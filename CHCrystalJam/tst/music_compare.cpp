@@ -160,7 +160,7 @@ bool compareSong(const std::string &name, SongResult &result) {
 int main() {
     const char *title = "coreward";
     const char *gameplay[] = {
-        "drift",  "strata", "shaft",  "cascade", "basalt", "pivot",
+        "drift",  "strata", "shaft",  "cascade", "basalt",
         "prism",  "facet",  "auger",  "magma",   "ratchet",
     };
 
@@ -193,6 +193,6 @@ int main() {
                 static_cast<unsigned long long>(titleResult.optimizedBytes),
                 static_cast<long long>(titleResult.originalBytes -
                                        titleResult.optimizedBytes));
-    std::puts("PASS: all 12 tracks match PCM and channel volumes with no score growth");
+    std::puts("PASS: all 11 tracks match PCM and channel volumes with no score growth");
     return 0;
 }

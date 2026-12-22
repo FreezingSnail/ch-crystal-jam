@@ -9,7 +9,7 @@ namespace game {
 
 constexpr uint16_t MAX_CELLS = levels::MAX_CELLS;
 constexpr uint16_t INVALID_CELL = 0xFFFF;
-constexpr uint8_t MAX_CUTS = 254;
+constexpr uint8_t MAX_CUTS = levels::BUILTIN_ONLY ? levels::builtin::MAX_ENERGY : 254;
 
 enum Dir : uint8_t { UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3, NE, SE, SW, NW };
 enum Msg : uint8_t {
@@ -29,10 +29,10 @@ struct Target {
 struct State {
   uint8_t board[MAX_CELLS];
   uint16_t queue[MAX_CELLS];              // packed (cell << 3) | dir code
-  uint8_t queued[(MAX_CELLS + 7) / 8];     // 113 bytes
+  uint8_t queued[(MAX_CELLS + 7) / 8];
   uint8_t groupSeen[(MAX_CELLS + 7) / 8];  // 113 bytes
   uint16_t groupQueue[MAX_CELLS];          // exact BFS order scratch
-  uint16_t cuts[MAX_CUTS];                 // 508 bytes
+  uint16_t cuts[MAX_CUTS];
   const uint8_t* pack;
   uint16_t packSize;
   uint16_t levelCount;
@@ -46,7 +46,6 @@ struct State {
   uint8_t cutCount;
   uint16_t gemsLeft;
   uint16_t previewCount;
-  uint16_t queuedTail;  // queue entries whose bits are set in queued mask
   uint8_t msg;
   uint8_t msgArg;
   bool won;
@@ -122,21 +121,6 @@ inline void footprintAdd(State& s, uint16_t& tail, uint16_t cell, Dir dir) {
   tail++;
 }
 
-// Clear only the bits set by the previous footprint when it was small; fall
-// back to clearing the whole 113-byte mask for large footprints.
-inline void clearQueuedMask(State& s) {
-  if (s.queuedTail > 0 && s.queuedTail <= 64) {
-    for (uint16_t i = 0; i < s.queuedTail; ++i) {
-      const uint16_t cell = static_cast<uint16_t>(s.queue[i] >> 3);
-      s.queued[cell >> 3] = static_cast<uint8_t>(
-          s.queued[cell >> 3] & static_cast<uint8_t>(~(1u << (cell & 7u))));
-    }
-  } else {
-    clearMask(s.queued);
-  }
-  s.queuedTail = 0;
-}
-
 }  // namespace detail
 
 inline bool load(State& s, const uint8_t* pack, uint16_t packSize,
@@ -164,7 +148,6 @@ inline bool load(State& s, const uint8_t* pack, uint16_t packSize,
   s.msgArg = 0;
   s.previewCount = 0;
   detail::clearMask(s.queued);
-  s.queuedTail = 0;
   uint16_t gems = 0;
   for (uint16_t i = 0; i < info.cells; ++i) {
     if (isGem(s.board[i])) gems++;
@@ -226,7 +209,7 @@ inline Target target(const State& s) {
 }
 
 inline uint16_t computeFootprint(State& s, uint16_t cell, Dir dir) {
-  detail::clearQueuedMask(s);
+  detail::clearMask(s.queued);
   if (cell >= s.cells || cell >= MAX_CELLS) return 0;
   uint16_t tail = 0;
   detail::footprintAdd(s, tail, cell, dir);
@@ -298,7 +281,6 @@ inline uint16_t computeFootprint(State& s, uint16_t cell, Dir dir) {
       }
     }
   }
-  s.queuedTail = tail;
   return tail;
 }
 
@@ -377,54 +359,16 @@ inline bool undo(State& s) {
     s.msgArg = 0;
     return false;
   }
-  const uint16_t popped = s.cuts[s.cutCount - 1];
-  s.cutCount--;
-  levels::Info info;
-  if (!levels::decode(s.pack, s.packSize, s.levelCount,
-                      static_cast<uint16_t>(s.slot), s.board, MAX_CELLS,
-                      info)) {
-    return false;
-  }
-  s.cells = info.cells;
-  s.width = info.width;
-  s.height = info.height;
-  s.pos = info.start;
-  s.aim = RIGHT;
-  s.energy = info.energy;
-  s.energyMax = info.energy;
-  uint16_t gems = 0;
-  for (uint16_t i = 0; i < info.cells; ++i) {
-    if (isGem(s.board[i])) gems++;
-  }
-  s.gemsLeft = gems;
-  s.won = false;
-  s.msg = MSG_NONE;
-  s.msgArg = 0;
-  s.previewCount = 0;
-
-  for (uint8_t i = 0; i < s.cutCount; ++i) {
+  // restart resets cutCount but leaves the history array intact. pressA
+  // rewrites only the entry just read, so replay needs no second buffer.
+  const uint8_t keep = s.cutCount - 1;
+  const uint16_t popped = s.cuts[keep];
+  if (!restart(s)) return false;
+  for (uint8_t i = 0; i < keep; ++i) {
     const uint16_t entry = s.cuts[i];
-    const uint16_t origin = static_cast<uint16_t>(entry >> 2);
-    const Dir dir = static_cast<Dir>(entry & 3u);
-    s.pos = origin;
-    s.aim = static_cast<uint8_t>(dir);
-    const uint16_t targetCell = nextCell(origin, dir, s.width, s.height);
-    if (targetCell == INVALID_CELL || targetCell >= s.cells) return false;
-    const uint8_t cost = tileCost(s.board[targetCell]);
-    if (cost == 0xFF || s.energy < cost) return false;
-    s.energy = static_cast<uint8_t>(s.energy - cost);
-    const uint16_t queuedCount = computeFootprint(s, targetCell, dir);
-    for (uint16_t idx = 0; idx < queuedCount; ++idx) {
-      const uint16_t cell = static_cast<uint16_t>(s.queue[idx] >> 3);
-      const uint8_t tile = s.board[cell];
-      if (tile == levels::TUNNEL || tile == levels::EXIT ||
-          tile == levels::BEDROCK) {
-        continue;
-      }
-      if (isGem(tile) && s.gemsLeft > 0) s.gemsLeft--;
-      s.board[cell] = levels::TUNNEL;
-    }
-    s.pos = targetCell;
+    s.pos = entry >> 2;
+    s.aim = entry & 3;
+    pressA(s);
   }
 
   s.pos = static_cast<uint16_t>(popped >> 2);

@@ -39,7 +39,6 @@ const SongMeta kMeta[] = {
     {"SHAFT", "shaft", music::shaftTicks},
     {"CASCADE", "cascade", music::cascadeTicks},
     {"BASALT", "basalt", music::basaltTicks},
-    {"PIVOT", "pivot", music::pivotTicks},
     {"PRISM", "prism", music::prismTicks},
     {"FACET", "facet", music::facetTicks},
     {"AUGER", "auger", music::augerTicks},

@@ -29,7 +29,6 @@
   }
 
   function parseHex(hex) {
-    if (typeof hex === "string" && hex.length === 32) hex = hex.padEnd(64, "0");
     if (typeof hex !== "string" || !/^[0-9a-fA-F]{64}$/.test(hex)) {
       throw new Error("Expected a 64-character hexadecimal slot bitmap");
     }
@@ -43,10 +42,10 @@
   function fromWords(words) {
     if (
       !Array.isArray(words) ||
-      ![4,8].includes(words.length) ||
+      words.length !== 8 ||
       !words.every((word) => Number.isInteger(word))
     ) {
-      throw new Error("Expected four or eight uint32 words");
+      throw new Error("Expected eight uint32 words");
     }
     const bytes = new Uint8Array(BYTE_COUNT);
     for (let k = 0; k < 8; k++) {
@@ -68,7 +67,7 @@
       }
       return new Uint8Array(bits.buffer, bits.byteOffset, BYTE_COUNT);
     }
-    if (Array.isArray(bits) && [4,8].includes(bits.length)) return fromWords(bits);
+    if (Array.isArray(bits) && bits.length === 8) return fromWords(bits);
     if (Array.isArray(bits) && bits.length === BYTE_COUNT) {
       return Uint8Array.from(bits);
     }
@@ -137,8 +136,7 @@
       else bits[byteIndex] &= ~mask;
       return true;
     }
-    if (Array.isArray(bits) && [4,8].includes(bits.length)) {
-      if(bits.length===4 && slot>=128) throw new Error("High slots require eight words");
+    if (Array.isArray(bits) && bits.length === 8) {
       const wordIndex = slot >> 5;
       const wordMask = 1 << (slot & 31);
       const word = bits[wordIndex] >>> 0;

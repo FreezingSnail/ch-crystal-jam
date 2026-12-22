@@ -64,10 +64,7 @@ inline int run() {
         check(std::memcmp(&reordered, &expectedHigh, sizeof high) == 0,
               "completion bits depend only on physical slot, not order");
     }
-    LegacyData old{{1}};
-    old.completed[15] = 128;
-    migrate(d, old);
-    check(solved(d, 0) && solved(d, 127) && !solved(d, 128) && !solved(d, 249), "v2 migration");
+    boot(d, false);
     check(recordWin(d,249,250) && solved(d,249) && !recordWin(d,250,250), "last slot");
     return fails;
 }

@@ -3,7 +3,22 @@
 The sketch runs the standalone Coreward excavation campaign on CHGame Rev0 and
 Rev1. The compact v2 device pack holds eight lessons, 18 Medium, 23 Expert and
 201 Super Expert puzzles. The game supports conductive reactions, replay undo,
-close and overview zoom, numbered selection, pause and completion-only saves. The Coreward theme loops until the first puzzle starts. Then eleven gameplay tracks rotate about every three minutes and keep playing through pauses and menus.
+close and overview zoom, numbered selection, pause and completion-only saves.
+The display blinks the energy HUD at one remaining energy, shakes the drill
+briefly after a rejected cut, restores a white gem glint, and labels minimum
+energy wins `PERFECT`. Whole-board overview scales to fit when possible. Music
+and Shuffle use compact adjacent menu rows. The idle drill bit flashes, and
+completing all 250 levels turns the splash logo gold with a Lemon glint. Menu
+choices click, gem-removing cuts chime, and undo plays a descending tone. Mute
+respects these effects while music continues through menus and pauses.
+Run `node tst/campaign250.js --verify-perfect-clear` from `CHCrystalJam/` to
+recheck the exact minimum-energy table with the host solver.
+
+The Coreward theme loops until the first puzzle starts. Shuffle is on by
+default. With shuffle off before starting, playback begins with Drift and
+follows the listed order. Changing shuffle never interrupts the current song.
+Songs change at the loop ending nearest two minutes and keep playing through
+pauses and menus.
 Open the [track viewer](prototypes/music/index.html) locally to audition them. Run
 `make music-test` to verify the scores and `make music-viewer` to regenerate the
 browser bundle. The [firmware design](docs/chgame-firmware.md) records
@@ -21,13 +36,17 @@ the revised completion-only scope below.
 | START short release | Pause: Resume, Restart or Level Select |
 | Left / Right while paused | Switch tracks immediately |
 | A on Music in the main menu | Switch music on or off for this session |
+| A on Shuffle in the main menu | Toggle track shuffle for this session |
 | SELECT while paused | Mute or unmute music for this session |
 | START hold 3 s | System return to the CHGame menu |
 
 At boot, press any button to leave the Snailware splash. The menu offers
-Tutorial, Medium, Expert, Super Expert and Music. It highlights the first
+Tutorial, Medium, Expert and Super Expert, followed by compact Music and Shuffle
+settings. It highlights the first
 incomplete tier.
-Music starts on and shares its toggle with SELECT on the pause screen.
+Music and Shuffle start on and their settings last for the current session.
+SELECT on the pause screen toggles Music. Shuffle changes only the next track
+order and does not interrupt the current song.
 On a group, A opens
 that group's selector at its first unsolved level (or its first level when all
 are complete). Tutorial uses a four-column grid and the other tiers use six columns.
@@ -63,13 +82,11 @@ and completion, and build both revisions under `build/campaign250`.
 ## Onboard save and player limitation
 
 Progress uses `CRJM` version 3 with 32 bytes of completion bits (slots
-0–249, LSB-first). The original 42 slots keep their assignments. A valid
-v2 bitmap loads into the first 16 bytes and upgrades on the next new win.
+0–249, LSB-first). Only version 3 is loaded. Older saves start a fresh campaign.
 The sketch reads progress at boot from the CHGame
 shared save pages (0xF500/0xF600) and stores once after `gfx_wait()` before the
 next flush only on the first win of an unsolved level. Only completion is
-written; repeated wins, undo, replay and menu browsing do not write. Spark
-v1 records and incompatible versions are ignored. If storage is unavailable
+written. Repeated wins, undo, replay and menu browsing do not write. If storage is unavailable
 or verification fails, completion stays in RAM, `UNSAVED` appears and the game
 does not retry in that session.
 
@@ -82,7 +99,7 @@ loss when another game first saves. No SD card is used or required.
 ```
 <project>/
   <project>.ino      sketch: setup, input, frame loop, save timing
-  src/levels.hpp     bounded pack decoder (no Arduino)
+  src/levels.hpp     device pack decoder (no Arduino headers)
   src/levels_data.hpp generated 250-board pack
   src/game.hpp       pure excavation rules and replay undo (no Arduino)
   src/progress.hpp   pure 32-byte completion bitmap
@@ -102,7 +119,7 @@ Browser prototypes live in `prototypes/`; see the area
 ## Commands
 
 ```sh
-make build         # Rev1 firmware -> dist/rev1/
+make build         # Rev1 firmware -> dist/rev1/ (USB serial enabled)
 make build BOARD=rev0
 make size          # build + enforce binary <=50432 B and RAM <=18416 B
 make size-check    # enforce the size gate on existing artifacts
@@ -153,7 +170,7 @@ Only score generation and comparison require the sibling `../../ch-atm-fx`
 checkout (override with `ATMFX_HOST`). Edit the source scores in `src/music/`
 or the compositions in `tools/music/themes.py`. For Python changes, run
 `make music-themes` first. Then run `make music-promote music-viewer` to
-publish the verified scores, compare all twelve tracks and rebuild the viewer.
+publish the verified scores, compare all eleven tracks and rebuild the viewer.
 The optimizer report and staged headers are in `build/music/`. For a trial
 build before promotion, run `make music-generate size-candidate BOARD=rev0`
 or use `BOARD=rev1`.
@@ -161,14 +178,14 @@ or use `BOARD=rev1`.
 ## Firmware notes
 
 - `src/levels.hpp` reads the versioned pack by record length with 16-bit cell indices and a
-  900-cell bound; the generated array is `const` flash data.
+  a generated flash array. Normal builds use the campaign maxima for board and
+  undo storage. Host and stress builds also test 900-cell boards with 254 energy.
 - `src/game.hpp` and `src/ui.hpp` contain no Arduino/CHGame headers; the
   browser trace fixture compares the original 42 routes, 237 undo states and synthetic
   edge/900-cell cases against `../shared/campaign/rules.js`.
 - `src/render.hpp` reads only `game::State`/`ui::State`/`progress::Data` and a
   small transient effect scalar; no heap is used and the fixed 2 KB stack has
-  no recursion. Diagnostics measured ~496 B stack high-water and ~9.8 ms
-  worst observed 900-cell/253-replay undo latency on the emulator.
+  no recursion.
 - The CRJM magic must remain unique among games on the same device; shared
   save pages can still be overwritten by another game saving.
 

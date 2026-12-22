@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "levels.hpp"
+#include "fixture_pack.hpp"
+#include "stress_pack.hpp"
 
 namespace levels_tests {
 namespace detail {
@@ -23,64 +25,9 @@ inline void expect(bool condition, const std::string& message) {
   }
 }
 
-inline void writeU16(std::vector<uint8_t>& bytes, size_t index,
-                     uint16_t value) {
-  bytes[index] = static_cast<uint8_t>(value & 0xff);
-  bytes[index + 1] = static_cast<uint8_t>((value >> 8) & 0xff);
-}
-
-struct BitWriter {
-  std::vector<uint8_t> bytes;
-  uint8_t current = 0;
-  int used = 0;
-
-  void write(uint32_t value, int bits) {
-    for (int i = bits - 1; i >= 0; --i) {
-      current = static_cast<uint8_t>(
-          (current << 1) | ((value >> i) & 1u));
-      used++;
-      if (used == 8) {
-        bytes.push_back(current);
-        current = 0;
-        used = 0;
-      }
-    }
-  }
-
-  void finish() {
-    if (used != 0) {
-      bytes.push_back(
-          static_cast<uint8_t>((current << (8 - used)) & 0xff));
-      current = 0;
-      used = 0;
-    }
-  }
-};
-
-inline int idForSymbol(char symbol) {
-  switch (symbol) {
-    case '@':
-      return 0;
-    case '>':
-      return 1;
-    case 'd':
-      return 2;
-    case '#':
-      return 3;
-    case 's':
-      return 4;
-    case 'r':
-      return 5;
-    case 'g':
-      return 6;
-    case 'a':
-      return 7;
-    case '.':
-      return 8;
-    default:
-      return -1;
-  }
-}
+using fixture_pack::makePack;
+using fixture_pack::makeRecord;
+using fixture_pack::singlePack;
 
 inline uint8_t expectedTileForSymbol(char symbol) {
   switch (symbol) {
@@ -110,80 +57,6 @@ inline uint8_t expectedTileForSymbol(char symbol) {
     default:
       return 0xff;
   }
-}
-
-inline bool writeSymbol(BitWriter& writer, char symbol) {
-  if (symbol == '+') {
-    writer.write(0, 1);
-    return true;
-  }
-  if (symbol == 'o') {
-    writer.write(2, 2);
-    return true;
-  }
-  const int id = idForSymbol(symbol);
-  if (id < 0) return false;
-  writer.write(3, 2);
-  writer.write(static_cast<uint32_t>(id), 5);
-  return true;
-}
-
-// Builds a record from width, height, energy and an explicit cell string.
-// The string is encoded verbatim; tests intentionally pass mismatched sizes
-// to exercise malformed streams.
-inline std::vector<uint8_t> makeRecord(uint8_t width, uint8_t height,
-                                       uint8_t energy,
-                                       const std::string& cells) {
-  std::vector<uint8_t> record = {width, height, energy};
-  BitWriter writer;
-  for (char symbol : cells) {
-    if (!writeSymbol(writer, symbol)) {
-      expect(false, std::string("test helper bad symbol ") + symbol);
-      break;
-    }
-  }
-  writer.finish();
-  record.insert(record.end(), writer.bytes.begin(), writer.bytes.end());
-  return record;
-}
-
-inline std::vector<uint8_t> makePack(
-    const std::vector<std::vector<uint8_t> >& records,
-    const std::vector<uint16_t>* customOffsets = nullptr) {
-  std::vector<uint16_t> offsets;
-  if (customOffsets != nullptr) {
-    offsets = *customOffsets;
-  } else {
-    offsets.push_back(0);
-    uint32_t total = 0;
-    for (const auto& record : records) {
-      total += static_cast<uint32_t>(record.size());
-      offsets.push_back(static_cast<uint16_t>(total));
-    }
-  }
-  uint32_t area = 0;
-  for (const auto& record : records) {
-    area += static_cast<uint32_t>(record.size());
-  }
-  std::vector<uint8_t> pack(offsets.size() * 2u + area, 0);
-  for (size_t i = 0; i < offsets.size(); ++i) {
-    writeU16(pack, i * 2u, offsets[i]);
-  }
-  size_t cursor = offsets.size() * 2u;
-  for (const auto& record : records) {
-    for (uint8_t byte : record) {
-      pack[cursor++] = byte;
-    }
-  }
-  return pack;
-}
-
-inline std::vector<uint8_t> singlePack(const std::vector<uint8_t>& record,
-                                       uint16_t* lengthOut = nullptr) {
-  if (lengthOut != nullptr) {
-    *lengthOut = static_cast<uint16_t>(record.size());
-  }
-  return makePack({record});
 }
 
 inline bool decodeFails(const std::vector<uint8_t>& pack,
@@ -371,7 +244,7 @@ inline void testExpectedFixture() {
   expect(!levels::infoFor(250, missing), "infoFor rejects slot 250");
 }
 
-inline void testMalformedOffsetsAndFraming() {
+inline void testMalformedFraming() {
   const std::vector<uint8_t> recA = makeRecord(1, 3, 5, "@s>");
   const std::vector<uint8_t> recB = makeRecord(1, 3, 2, "@r>");
   uint8_t board[levels::MAX_CELLS];
@@ -387,66 +260,27 @@ inline void testMalformedOffsetsAndFraming() {
                          2, 2, board, levels::MAX_CELLS, info),
          "synthetic pack rejects slot 2");
 
-  const uint16_t total = static_cast<uint16_t>(recA.size() + recB.size());
-  // offset[0] != 0
-  {
-    std::vector<uint8_t> pack = valid;
-    writeU16(pack, 0, 1);
-    decodeFails(pack, 0, "offset[0] != 0", 2);
+  auto bad = valid;
+  bad[0] = 0;
+  decodeFails(bad, 0, "obsolete pack format", 2);
+  decodeFails(valid, 0, "wrong level count", 1);
+  for (auto length : {0, 1, 2, 4, 255}) {
+    bad = valid;
+    bad[3] = static_cast<uint8_t>(length);
+    decodeFails(bad, 0, "invalid first record length", 2);
   }
-  // Nonmonotonic offsets with a valid final offset.
-  {
-    std::vector<uint8_t> pack = valid;
-    writeU16(pack, 2, static_cast<uint16_t>(recA.size() + 1));
-    writeU16(pack, 4, static_cast<uint16_t>(recA.size() - 1));
-    decodeFails(pack, 0, "nonmonotonic offsets", 2);
+  bad = valid;
+  bad[4] = 255;
+  decodeFails(bad, 1, "first record extends beyond pack", 2);
+  for (size_t n = 0; n < valid.size(); ++n) {
+    bad.assign(valid.begin(), valid.begin()+n);
+    decodeFails(bad, 1, "truncated two-record pack", 2);
   }
-  // Equal consecutive offsets.
-  {
-    std::vector<uint8_t> pack = valid;
-    writeU16(pack, 2, 0);
-    decodeFails(pack, 0, "equal offsets", 2);
-  }
-  // Bad final offset: shorter than record area.
-  {
-    std::vector<uint8_t> pack = valid;
-    writeU16(pack, 4, static_cast<uint16_t>(total - 1));
-    decodeFails(pack, 0, "final offset short", 2);
-  }
-  // Bad final offset: beyond record area / out of range.
-  {
-    std::vector<uint8_t> pack = valid;
-    writeU16(pack, 4, static_cast<uint16_t>(total + 4));
-    decodeFails(pack, 0, "final offset beyond record area", 2);
-  }
-  // Intermediate offset beyond record area.
-  {
-    std::vector<uint8_t> pack = valid;
-    writeU16(pack, 2, static_cast<uint16_t>(total + 4));
-    writeU16(pack, 4, static_cast<uint16_t>(total + 4));
-    decodeFails(pack, 0, "offset beyond record area", 2);
-  }
-  // Offset table truncated.
-  {
-    std::vector<uint8_t> pack = valid;
-    pack.resize(4);
-    decodeFails(pack, 0, "truncated offset table", 2);
-    expect(!levels::decode(nullptr, 0, 0, 0, board, levels::MAX_CELLS,
-                           info),
-           "null pack rejected");
-  }
-  // Pack truncated by one byte.
-  {
-    std::vector<uint8_t> pack = valid;
-    pack.pop_back();
-    decodeFails(pack, 0, "truncated pack", 2);
-  }
-  // Trailing byte after record area while offsets stay fixed.
-  {
-    std::vector<uint8_t> pack = valid;
-    pack.push_back(0);
-    decodeFails(pack, 0, "trailing byte outside record area", 2);
-  }
+  expect(!levels::decode(nullptr, 0, 0, 0, board, levels::MAX_CELLS, info),
+         "null pack rejected");
+  bad = valid;
+  bad.push_back(0);
+  decodeFails(bad, 1, "trailing byte outside record area", 2);
   // Extra zero byte inside the record (extra record bytes rejected).
   {
     std::vector<uint8_t> record = recA;
@@ -460,9 +294,9 @@ inline void testMalformedOffsetsAndFraming() {
     decodeFails(pack, 0, "record shorter than header");
   }
   // Bitstream truncation: 2x2 header but only three tile encodings whose
-  // 7+7+2 = 16 bits exactly fill two bytes, leaving no bit for tile four.
+  // 6+6+2 bits leave only two padding bits, not enough for three more cells.
   {
-    const std::vector<uint8_t> record = makeRecord(2, 2, 5, "@so");
+    const std::vector<uint8_t> record = makeRecord(2, 3, 5, "@so");
     const std::vector<uint8_t> pack = makePack({record});
     decodeFails(pack, 0, "bitstream truncation");
   }
@@ -480,7 +314,7 @@ inline void testMalformedOffsetsAndFraming() {
 }
 
 inline void testPaddingAndBedrock() {
-  // 1x5 "@#s>." is 35 bits: five zero padding bits in a five-byte stream.
+  // 1x5 "@#s>." is 30 bits with two padding bits.
   const std::vector<uint8_t> record = makeRecord(1, 5, 4, "@#s>.");
   const std::vector<uint8_t> pack = makePack({record});
   uint8_t board[levels::MAX_CELLS];
@@ -504,31 +338,15 @@ inline void testPaddingAndBedrock() {
     const std::vector<uint8_t> badPack = makePack({bad});
     decodeFails(badPack, 0, "nonzero padding bit");
   }
-  // @s> is 21 bits with three zero padding bits; corrupt each padding bit.
+  // @s> is 18 bits with six zero padding bits; corrupt each padding bit.
   const std::vector<uint8_t> shortRecord = makeRecord(1, 3, 5, "@s>");
-  for (uint8_t bit = 0; bit < 3; ++bit) {
+  for (uint8_t bit = 0; bit < 6; ++bit) {
     std::vector<uint8_t> bad = shortRecord;
     bad.back() =
         static_cast<uint8_t>(bad.back() | (1u << bit));
     const std::vector<uint8_t> badPack = makePack({bad});
     decodeFails(badPack, 0,
                 "nonzero padding bit " + std::to_string(bit));
-  }
-}
-
-inline void testUnknownIds() {
-  for (int id = 9; id <= 31; ++id) {
-    std::vector<uint8_t> record = {1, 4, 5};
-    BitWriter writer;
-    writeSymbol(writer, '@');
-    writeSymbol(writer, '>');
-    writeSymbol(writer, 's');
-    writer.write(3, 2);
-    writer.write(static_cast<uint32_t>(id), 5);
-    writer.finish();
-    record.insert(record.end(), writer.bytes.begin(), writer.bytes.end());
-    const std::vector<uint8_t> pack = makePack({record});
-    decodeFails(pack, 0, "reserved tile ID " + std::to_string(id));
   }
 }
 
@@ -654,6 +472,19 @@ inline void test900CellBoundary() {
          "900-cell record rejects capacity 899");
 }
 
+inline void testStressPack() {
+  uint8_t board[levels::MAX_CELLS];
+  levels::Info info;
+  expect(stress_pack::PACK_VERSION == levels::PACK_VERSION, "stress pack format");
+  for (uint16_t slot = 0; slot < stress_pack::PACK_LEVEL_COUNT; ++slot) {
+    expect(levels::decode(stress_pack::PACK, stress_pack::PACK_SIZE,
+                          stress_pack::PACK_LEVEL_COUNT, slot, board, sizeof board, info),
+           "stress fixture decodes");
+    expect(info.cells == 900 && board[info.start] == levels::TUNNEL,
+           "stress fixture fills the board with a valid starting cell");
+  }
+}
+
 inline void testCompact() {
   // @t> with an extended header and 6 padding bits.
   uint8_t pack[] = {0xc2,1,0,3,0,3,1,2,0xeb,0xce,0xc0};
@@ -682,11 +513,11 @@ inline int run() {
   detail::checks = 0;
   detail::failures = 0;
   detail::testCompact();
+  detail::testStressPack();
   detail::testBuiltInPack();
   detail::testExpectedFixture();
-  detail::testMalformedOffsetsAndFraming();
+  detail::testMalformedFraming();
   detail::testPaddingAndBedrock();
-  detail::testUnknownIds();
   detail::testCountsAndMetadata();
   detail::test900CellBoundary();
   std::cout << "levels_tests: " << detail::checks << " checks, "

@@ -294,6 +294,31 @@ function ppmDiff(a, b) {
   return { count, minX, minY, maxX, maxY };
 }
 
+function ppmRegionDiff(a, b, bounds) {
+  let count = 0;
+  for (let y = bounds.minY; y <= bounds.maxY; y++) {
+    for (let x = bounds.minX; x <= bounds.maxX; x++) {
+      const at = (y * 128 + x) * 3;
+      if (a.data[at] !== b.data[at] || a.data[at + 1] !== b.data[at + 1] ||
+          a.data[at + 2] !== b.data[at + 2]) count++;
+    }
+  }
+  return count;
+}
+
+function countRgb(ppm, rgb, bounds) {
+  let count = 0;
+  for (let y = bounds.minY; y <= bounds.maxY; y++) {
+    for (let x = bounds.minX; x <= bounds.maxX; x++) {
+      const at = (y * 128 + x) * 3;
+      if (Math.abs(ppm.data[at] - rgb[0]) <= 8 &&
+          Math.abs(ppm.data[at + 1] - rgb[1]) <= 8 &&
+          Math.abs(ppm.data[at + 2] - rgb[2]) <= 8) count++;
+    }
+  }
+  return count;
+}
+
 function copyEvidence(board, name, file, suffix) {
   if (!fs.existsSync(file)) return;
   const dir = path.join(EVID_ROOT, board);
@@ -356,7 +381,7 @@ function buildFaultFixture(board) {
   fs.mkdirSync(dir, { recursive: true });
   const buildPath = path.join(dir, 'arduino');
   const outDir = path.join(dir, 'dist');
-  const fqbn = `CHGame:ch32v:${board}:opt=oslto,rtlib=nano,periph=game,usb=serial`;
+  const fqbn = `CHGame:ch32v:${board}:opt=oslto,rtlib=nano,periph=game,usb=${process.env.USB || 'serial'}`;
   const res = spawnSync(
     ARDUINO_CLI,
     [
@@ -448,6 +473,35 @@ function run(board) {
     freshHash
   );
 
+  // Synthetic valid CRJM v3 saves exercise both splash completion states.
+  const allSlots = Buffer.alloc(32, 0xff);
+  allSlots[31] = 0x03;
+  const oneUnfinished = Buffer.from(allSlots);
+  oneUnfinished[31] = 0x01;
+  const completeSplashSave = makeSav([
+    encodeRecord({addr: PAGE_B, version: 3, seq: 1, payload: allSlots}),
+  ]);
+  const unfinishedSplashSave = makeSav([
+    encodeRecord({addr: PAGE_B, version: 3, seq: 1, payload: oneUnfinished}),
+  ]);
+  const completeSplash = runScenario(board, 'gold-complete-splash', distBin, {
+    seconds: 4, sav: completeSplashSave,
+  });
+  const unfinishedSplash = runScenario(board, 'unfinished-splash', distBin, {
+    seconds: 4, sav: unfinishedSplashSave,
+  });
+  check(savedCount(completeSplash.log) === 0 && completeSplash.sav()?.equals(completeSplashSave),
+    board, '250-slot synthetic save remains unchanged at gold splash');
+  check(savedCount(unfinishedSplash.log) === 0 && unfinishedSplash.sav()?.equals(unfinishedSplashSave),
+    board, '249-slot synthetic save remains unchanged at unfinished splash');
+  const logo = {minX: 24, minY: 15, maxX: 103, maxY: 78};
+  const completeFrame = readPpm(completeSplash.ppmPath);
+  const unfinishedFrame = readPpm(unfinishedSplash.ppmPath);
+  const goldCount = countRgb(completeFrame, [255, 221, 34], logo);
+  const unfinishedGold = countRgb(unfinishedFrame, [255, 221, 34], logo);
+  check(goldCount > unfinishedGold, board, 'all-250 splash has more gold logo pixels',
+    `${goldCount} vs ${unfinishedGold}`);
+
   // 2. Win slot0 with --save: single valid v3 record on page B, seq 1.
   const win0 = runScenario(board, 'win-slot0', distBin, {
     seconds: 4.4,
@@ -461,6 +515,49 @@ function run(board) {
       [PAGE_B]: { seq: 1, payload: [0x01] },
     });
   }
+  // 2b. Both a three-cut optimum and a valid four-cut detour save slot 0,
+  //     while the win title alone distinguishes PERFECT from SOLVED.
+  const perfectClear = runScenario(board, 'perfect-clear-slot0', distBin, {
+    seconds: 5.4,
+    presses: [
+      { btn: 'a', at: 0.8, dur: 0.12 },
+      { btn: 'a', at: 1.2, dur: 0.12 },
+      { btn: 'a', at: 1.6, dur: 0.12 },
+      { btn: 'a', at: 3.0, dur: 0.12 },
+      { btn: 'a', at: 3.4, dur: 0.12 },
+      { btn: 'a', at: 3.8, dur: 0.12 },
+      { btn: 'right', at: 4.4, dur: 0.12 },
+    ],
+  });
+  const solvedDetour = runScenario(board, 'solved-detour-slot0', distBin, {
+    seconds: 5.4,
+    presses: [
+      { btn: 'a', at: 0.8, dur: 0.12 },
+      { btn: 'a', at: 1.2, dur: 0.12 },
+      { btn: 'a', at: 1.6, dur: 0.12 },
+      { btn: 'left', at: 2.0, dur: 0.12 },
+      { btn: 'a', at: 2.3, dur: 0.12 },
+      { btn: 'right', at: 2.65, dur: 0.12 },
+      { btn: 'a', at: 3.0, dur: 0.12 },
+      { btn: 'a', at: 3.4, dur: 0.12 },
+      { btn: 'a', at: 3.8, dur: 0.12 },
+      { btn: 'right', at: 4.4, dur: 0.12 },
+    ],
+  });
+  check(savedCount(perfectClear.log) === 1, board, 'Perfect Clear route saves once');
+  check(savedCount(solvedDetour.log) === 1, board, 'valid detour route saves once');
+  for (const [name, scenario] of [['Perfect Clear', perfectClear], ['valid detour', solvedDetour]]) {
+    const saved = scenario.sav();
+    check(!!saved, board, `${name} writes save data`);
+    if (saved) checkSavExact(board, `${name} writes valid slot0 save`, saved, {
+      [PAGE_B]: { seq: 1, payload: [0x01] },
+    });
+  }
+  const perfectFrame = readPpm(perfectClear.ppmPath);
+  const detourFrame = readPpm(solvedDetour.ppmPath);
+  const titleDiff = ppmRegionDiff(perfectFrame, detourFrame,
+    { minX: 22, minY: 46, maxX: 106, maxY: 61 });
+  check(titleDiff > 0, board, 'PERFECT and SOLVED titles differ in title region', `${titleDiff} px`);
   const win0Ppm = readPpm(win0.ppmPath);
   const freshPpm = readPpm(fresh.ppmPath);
   check(
@@ -501,15 +598,17 @@ function run(board) {
   oldPayload[0] = 1;
   oldPayload[15] = 128;
   const oldSave = makeSav([encodeRecord({addr: PAGE_B, version: 2, seq: 1, payload: oldPayload})]);
-  const migrated = runScenario(board, 'migrate-v2', distBin, {
-    seconds: 4.4, sav: oldSave, presses: gameplayPresses(routes[1]),
+  const ignored = runScenario(board, 'ignore-v2', distBin, {
+    seconds: 3, sav: oldSave,
   });
-  const upgraded = Buffer.from(oldPayload);
-  upgraded[0] = 3;
-  const migratedPage = parseSav(migrated.sav()).get(PAGE_A);
-  const migrationErrors = validateV3(migratedPage, 2, upgraded);
-  check(savedCount(migrated.log) === 1 && !migrationErrors.length, board,
-    'v2 progress including slot 127 migrates on next win', migrationErrors.join(', '));
+  check(savedCount(ignored.log) === 0 && ignored.hasSav() && ignored.sav().equals(oldSave),
+    board, 'v2 save is untouched at boot');
+  const freshWin = runScenario(board, 'fresh-after-v2', distBin, {
+    seconds: 4.4, sav: oldSave, presses: gameplayPresses(routes[0]),
+  });
+  check(savedCount(freshWin.log) === 1, board, 'v2 starts at slot zero');
+  check(freshWin.hasSav() && freshWin.sav().equals(savStep2), board,
+    'first win after v2 matches a fresh save without old slot 127');
 
   // 4. Reboot from slot1 save and win slot1: second record seq 2 on page A.
   const win1 = runScenario(board, 'win-slot1', distBin, {

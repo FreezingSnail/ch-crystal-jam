@@ -34,6 +34,11 @@ game::State st;
 progress::Data prog;
 ui::State uiState;
 uint8_t cutFlash;  // transient visual timer, not part of game state
+uint8_t rejectFlash;
+uint8_t undoFlash;
+uint8_t portalFlash;
+uint8_t solveAge;
+bool perfectWin;
 bool overview;     // session UI zoom state, outside game::State/progress/saves
 bool saveFailed;   // session latch: never retry a failed save
 const uint16_t *activePalette = PALETTE;
@@ -68,21 +73,12 @@ void setup() {
 
     bool loaded = save::load(MAGIC, progress::SAVE_VERSION, prog);
     progress::boot(prog, loaded);
-    if (!loaded) {
-        progress::LegacyData old;
-        if (save::load(MAGIC, 2, old)) progress::migrate(prog, old);
-    }
-    const uint8_t startSlot =
-        progress::nextUnsolved(prog, progress::SELECTOR,
-                               levels::slotCount());
-
 #ifdef CH_STRESS_PACK
     ui::init(uiState, st, prog, 0);
     loadStressSlot(static_cast<uint8_t>(CH_START_SLOT));
 #else
-    ui::init(uiState, st, prog, startSlot);
+    // launchSelected loads the board and builds the preview after a level is chosen.
     ui::startSplash(uiState);
-    game::refreshPreview(st);
 #endif
 
     cutFlash = 0;
@@ -105,20 +101,28 @@ void loop() {
 
     const uint8_t cutsBefore = st.cutCount;
     const uint8_t screenBefore = uiState.screen;
+    const bool wonBefore = st.won;
     bool changed = false;
 
     if (uiState.screen == ui::SPLASH) {
-        ui::finishSplash(uiState, prog, chgame.justPressedMask() != 0);
+        if (ui::finishSplash(uiState, prog, chgame.justPressedMask() != 0))
+            player.rng = micros();
     } else if (uiState.screen == ui::MENU) {
-        if (chgame.repeat(UP_BUTTON, 18, 6) || chgame.repeat(LEFT_BUTTON, 18, 6))
+        if (chgame.repeat(UP_BUTTON, 18, 6) || chgame.repeat(LEFT_BUTTON, 18, 6)) {
             ui::moveMenu(uiState, -1);
-        else if (chgame.repeat(DOWN_BUTTON, 18, 6) ||
-                 chgame.repeat(RIGHT_BUTTON, 18, 6))
+            player.click();
+        } else if (chgame.repeat(DOWN_BUTTON, 18, 6) ||
+                   chgame.repeat(RIGHT_BUTTON, 18, 6)) {
             ui::moveMenu(uiState, 1);
-        if (chgame.justPressed(A_BUTTON))
-            ui::confirmMenu(uiState, prog, player.muted);
-        else if (chgame.justPressed(B_BUTTON))
+            player.click();
+        }
+        if (chgame.justPressed(A_BUTTON)) {
+            ui::confirmMenu(uiState, prog, player.muted, player.shuffle);
+            player.click();
+        } else if (chgame.justPressed(B_BUTTON)) {
             ui::cancelMenu(uiState);
+            player.click();
+        }
     } else if (uiState.screen == ui::PLAY) {
         // Select edge toggles zoom once per press; held repeat and release
         // ignored. Only active in PLAY; preserved across all other screens.
@@ -126,20 +130,30 @@ void loop() {
 
         // D-pad with repeat: one direction per frame, fixed priority.
         if (chgame.repeat(RIGHT_BUTTON, 18, 6)) {
+            undoFlash = 0;
+            rejectFlash = 0;
             game::pressDir(st, game::RIGHT);
             changed = true;
         } else if (chgame.repeat(LEFT_BUTTON, 18, 6)) {
+            undoFlash = 0;
+            rejectFlash = 0;
             game::pressDir(st, game::LEFT);
             changed = true;
         } else if (chgame.repeat(DOWN_BUTTON, 18, 6)) {
+            undoFlash = 0;
+            rejectFlash = 0;
             game::pressDir(st, game::DOWN);
             changed = true;
         } else if (chgame.repeat(UP_BUTTON, 18, 6)) {
+            undoFlash = 0;
+            rejectFlash = 0;
             game::pressDir(st, game::UP);
             changed = true;
         }
 
         if (chgame.justPressed(A_BUTTON)) {
+            undoFlash = 0;
+            const uint8_t gemsBefore = st.gemsLeft;
             if (st.won) {
                 const ui::Action act =
                     ui::advanceWin(uiState, st, prog);
@@ -150,23 +164,39 @@ void loop() {
                     game::refreshPreview(st);
 #endif
                     cutFlash = 0;
+                    rejectFlash = 0;
+                    undoFlash = 0;
+                    portalFlash = 0;
                 } else if (act == ui::ACT_COMPLETE ||
                            act == ui::ACT_LEVEL_SELECT) {
                     cutFlash = 0;
+                    rejectFlash = 0;
+                    undoFlash = 0;
+                    portalFlash = 0;
                 }
             } else {
                 const game::Target cutTarget = game::target(st);
                 game::pressA(st);
                 if (st.cutCount > cutsBefore) {
+                    rejectFlash = 0;
                     render_detail::lastCutTile = cutTarget.tile;
                     cutFlash = 10;
+                    if (gemsBefore > st.gemsLeft) player.gemChime();
+                    if (gemsBefore && !st.gemsLeft) portalFlash = 16;
+                } else if (st.msg == game::MSG_BEDROCK ||
+                           st.msg == game::MSG_NEED_ENERGY) {
+                    rejectFlash = 6;
                 }
             }
             changed = true;
         }
 
         if (!st.won && chgame.justPressed(B_BUTTON)) {
-            if (game::undo(st)) cutFlash = 0;
+            if (game::undo(st)) {
+                cutFlash = 0; rejectFlash = 0; portalFlash = 0;
+                undoFlash = 6;
+                player.undoChime();
+            }
             changed = true;
         }
 
@@ -177,32 +207,45 @@ void loop() {
         }
     } else if (uiState.screen == ui::PAUSE) {
         if (chgame.justPressed(SELECT_BUTTON)) player.muted = !player.muted;
-        if (chgame.justPressed(LEFT_BUTTON)) player.step(-1);
-        if (chgame.justPressed(RIGHT_BUTTON)) player.step(1);
+        if (chgame.justPressed(LEFT_BUTTON)) { player.step(-1); player.click(); }
+        if (chgame.justPressed(RIGHT_BUTTON)) { player.step(1); player.click(); }
         // Pause: Up/Down with repeat moves the highlight; A confirms; B resumes.
         if (chgame.repeat(UP_BUTTON, 18, 6)) {
             ui::movePause(uiState, -1);
+            player.click();
         } else if (chgame.repeat(DOWN_BUTTON, 18, 6)) {
             ui::movePause(uiState, 1);
+            player.click();
         }
         if (chgame.justPressed(A_BUTTON)) {
             const ui::Action act = ui::confirmPause(uiState, st);
+            player.click();
             if (act == ui::ACT_RESTART) {
                 cutFlash = 0;
+                rejectFlash = 0;
+                undoFlash = 0;
+                portalFlash = 0;
+                solveAge = 0;
                 changed = true;
             }
         } else if (chgame.justPressed(B_BUTTON)) {
             ui::cancelPause(uiState);
+            player.click();
         }
     } else if (uiState.screen == ui::SELECTOR) {
-        if (chgame.repeat(LEFT_BUTTON, 18, 6))
+        if (chgame.repeat(LEFT_BUTTON, 18, 6)) {
             ui::moveGrid(uiState, -1, 0);
-        else if (chgame.repeat(RIGHT_BUTTON, 18, 6))
+            player.click();
+        } else if (chgame.repeat(RIGHT_BUTTON, 18, 6)) {
             ui::moveGrid(uiState, 1, 0);
-        else if (chgame.repeat(UP_BUTTON, 18, 6))
+            player.click();
+        } else if (chgame.repeat(UP_BUTTON, 18, 6)) {
             ui::moveGrid(uiState, 0, -1);
-        else if (chgame.repeat(DOWN_BUTTON, 18, 6))
+            player.click();
+        } else if (chgame.repeat(DOWN_BUTTON, 18, 6)) {
             ui::moveGrid(uiState, 0, 1);
+            player.click();
+        }
         if (chgame.justPressed(A_BUTTON)) {
             if (ui::launchSelected(uiState, st)) {
 #ifdef CH_STRESS_PACK
@@ -211,9 +254,16 @@ void loop() {
                 game::refreshPreview(st);
 #endif
                 cutFlash = 0;
+                rejectFlash = 0;
+                undoFlash = 0;
+                portalFlash = 0;
+                solveAge = 0;
             }
-        } else if (chgame.justPressed(B_BUTTON))
+            player.click();
+        } else if (chgame.justPressed(B_BUTTON)) {
             ui::cancelSelector(uiState);
+            player.click();
+        }
     }
 
     // Consume the press/release that changed screens so it cannot act again.
@@ -221,12 +271,30 @@ void loop() {
         chgame.clearButtonState();
 
     // Record first completion only; undo never reverts progress.
+    if (!wonBefore && st.won) {
+        player.victory();
+        solveAge = 0;
+#ifdef CH_STRESS_PACK
+        perfectWin = false;
+#else
+        const uint8_t spare = levels::builtin::perfectClearSpare(uiState.currentSlot);
+        perfectWin = spare != 0xFF && st.energy == spare;
+#endif
+    }
     ui::syncWin(uiState, st, prog);
 
     if (changed)
         game::refreshPreview(st);
     if (cutFlash > 0)
         cutFlash--;
+    if (rejectFlash > 0)
+        rejectFlash--;
+    if (undoFlash > 0)
+        undoFlash--;
+    if (portalFlash > 0)
+        portalFlash--;
+    if (st.won && solveAge < 10)
+        solveAge++;
 
     pal::tick();
 
@@ -269,8 +337,13 @@ void loop() {
     }
 
     player.update(uiState.screen == ui::PLAY ? music::Mode::Gameplay : music::Mode::Menu);
+    uint8_t channelLevels[4] = {};
+    if (!player.muted && uiState.screen == ui::PAUSE)
+        for (uint8_t ch = 0; ch < 4; ++ch) channelLevels[ch] = atmfx::channelVolume(ch);
     pal::commit();
     drawScreen(st, cutFlash, overview, uiState, prog,
-               music::playlist[player.selected].name, player.muted);
+               music::playlist[player.selected].name, player.muted, portalFlash,
+               channelLevels, solveAge, player.shuffle, rejectFlash, undoFlash,
+               perfectWin);
     gfx_flushAsync();
 }

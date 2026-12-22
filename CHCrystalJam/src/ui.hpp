@@ -14,7 +14,8 @@ namespace ui {
 
 enum Group : uint8_t { GROUP_STORY, GROUP_MEDIUM, GROUP_EXPERT, GROUP_SUPER, GROUP_COUNT };
 constexpr uint8_t MENU_MUSIC = GROUP_COUNT;
-constexpr uint8_t MENU_COUNT = GROUP_COUNT + 1;
+constexpr uint8_t MENU_SHUFFLE = MENU_MUSIC + 1;
+constexpr uint8_t MENU_COUNT = GROUP_COUNT + 2;
 
 // Difficulty is a property of the permanent campaign slots. The browser's
 // Story/Bonus presentation order can change without moving saves or tiers.
@@ -65,7 +66,7 @@ inline uint8_t groupIndexOfSlot(uint16_t slot) {
 }
 
 inline const char* groupTitle(uint8_t group) {
-    static const char* const titles[] = {"TUTORIAL", "MEDIUM", "EXPERT", "SUPER EX", "MUSIC"};
+    static const char* const titles[] = {"TUTORIAL", "MEDIUM", "EXPERT", "SUPER EX", "MUSIC", "SHUFFLE"};
     return titles[group];
 }
 
@@ -197,10 +198,13 @@ inline bool openMenuChoice(State &u, const progress::Data &p) {
     return true;
 }
 
-inline void confirmMenu(State &u, const progress::Data &p, bool &muted) {
+inline void confirmMenu(State &u, const progress::Data &p, bool &muted,
+                        bool &shuffle) {
     if (u.screen != MENU) return;
     if (u.menuChoice == MENU_MUSIC)
         muted = !muted;
+    else if (u.menuChoice == MENU_SHUFFLE)
+        shuffle = !shuffle;
     else
         openMenuChoice(u, p);
 }

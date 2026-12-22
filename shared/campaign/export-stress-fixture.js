@@ -5,7 +5,7 @@
 // by normal firmware builds: the sketch includes it only under
 // CH_STRESS_PACK.
 //
-// Fixtures (device pack format v1, all hand-authored rows):
+// Fixtures (device pack format v2, all hand-authored rows):
 //   slot 0: 30x30 mixed terrain. Start at (col 15, row 14), exit at
 //           (col 16, row 15). A sapphire seam runs across row 15 cols 8..15
 //           and 17..22 (the exit splits it), bridged by sapphires on row 16
@@ -40,17 +40,7 @@ const PROJECT = path.resolve(HERE, "..", "..", "CHCrystalJam");
 const HEADER_PATH = path.join(PROJECT, "tst", "stress_pack.hpp");
 const MAX_CELLS = 900;
 
-const TILE_IDS = {
-  "@": 0,
-  ">": 1,
-  "d": 2,
-  "#": 3,
-  "s": 4,
-  "r": 5,
-  "g": 6,
-  "a": 7,
-  ".": 8,
-};
+const {buildPack} = require("../../CHCrystalJam/tools/levels/compact");
 const ALLOWED_TILES = /^[+o@>d#srga.]*$/;
 
 const FILLER = "#d+o.d..oo++dd..o+oo+d..oo+dd#";
@@ -142,77 +132,6 @@ function validate(level, slot) {
   return { slot, name: level.name, width, height, energy, rows };
 }
 
-class BitWriter {
-  constructor() {
-    this.bytes = [];
-    this.current = 0;
-    this.used = 0;
-  }
-  write(value, bits) {
-    for (let i = bits - 1; i >= 0; i--) {
-      this.current = (this.current << 1) | ((value >> i) & 1);
-      this.used++;
-      if (this.used === 8) {
-        this.bytes.push(this.current);
-        this.current = 0;
-        this.used = 0;
-      }
-    }
-  }
-  finish() {
-    if (this.used !== 0) {
-      this.bytes.push((this.current << (8 - this.used)) & 0xff);
-      this.current = 0;
-      this.used = 0;
-    }
-    return this.bytes;
-  }
-}
-
-function encodeRecord(level) {
-  const writer = new BitWriter();
-  for (let y = 0; y < level.height; y++) {
-    const row = level.rows[y];
-    for (let x = 0; x < level.width; x++) {
-      const c = row[x];
-      if (c === "+") {
-        writer.write(0, 1);
-      } else if (c === "o") {
-        writer.write(0b10, 2);
-      } else {
-        const id = TILE_IDS[c];
-        if (id === undefined || id > 8) {
-          throw new Error(`Unsupported tile ${JSON.stringify(c)}`);
-        }
-        writer.write(0b11, 2);
-        writer.write(id, 5);
-      }
-    }
-  }
-  return Buffer.from([level.width, level.height, level.energy, ...writer.finish()]);
-}
-
-function buildPack(levels) {
-  const records = levels.map(encodeRecord);
-  const offsets = [0];
-  let area = 0;
-  for (const record of records) {
-    area += record.length;
-    if (area > 0xffff) throw new Error("record area exceeds 16-bit offsets");
-    offsets.push(area);
-  }
-  const pack = Buffer.alloc(offsets.length * 2 + area);
-  for (let i = 0; i < offsets.length; i++) {
-    pack.writeUInt16LE(offsets[i], i * 2);
-  }
-  let cursor = offsets.length * 2;
-  for (const record of records) {
-    record.copy(pack, cursor);
-    cursor += record.length;
-  }
-  return pack;
-}
-
 function renderHeader(pack, levels) {
   const lines = [];
   lines.push(
@@ -223,7 +142,7 @@ function renderHeader(pack, levels) {
   lines.push("#include <cstdint>");
   lines.push("");
   lines.push("namespace stress_pack {");
-  lines.push("constexpr uint8_t PACK_VERSION = 1;");
+  lines.push("constexpr uint8_t PACK_VERSION = 2;");
   lines.push(`constexpr uint16_t PACK_LEVEL_COUNT = ${levels.length};`);
   lines.push(`constexpr uint16_t PACK_SIZE = ${pack.length};`);
   lines.push("");
@@ -255,7 +174,7 @@ function main() {
   const header = renderHeader(pack, levels);
   fs.writeFileSync(HEADER_PATH, header, "utf8");
   process.stdout.write(
-    `wrote ${path.relative(PROJECT, HEADER_PATH)} (${pack.length} bytes, ${levels.length} fixtures, offsets ${levels
+    `wrote ${path.relative(PROJECT, HEADER_PATH)} (${pack.length} bytes, ${levels.length} fixtures, dimensions ${levels
       .map((l) => `${l.width}x${l.height}`)
       .join(", ")})\n`,
   );

@@ -5,6 +5,8 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+global.window = global;
+require('../../shared/campaign/tiles.js');
 const S = require('../public/solutions.js');
 const { buildMaps } = require('../render');
 
@@ -126,7 +128,7 @@ test('distinct shapes/classes + palette', () => {
   assert.ok(leg.includes('data-shape="crystal-topaz"'));
   assert.ok(leg.includes('data-shape="rig"'));
   assert.ok(leg.includes('data-shape="chevron"'));
-  for (const c of ['#000', '#fff', '#112', '#234', '#852', '#B75', '#778', '#BBC', '#435', '#657', '#311', '#FD2', '#28F', '#E23', '#1D6', '#B4F']) {
+  for (const c of ['#012', '#123', '#235', '#458', '#758', '#4D9', '#A25', '#F46', '#C6F', '#16C', '#2CF', '#BFF', '#9AC', '#F93', '#FD5', '#FFE']) {
     assert.ok(leg.includes(c), 'palette ' + c);
   }
   const rec = maps()[0];
@@ -136,7 +138,7 @@ test('distinct shapes/classes + palette', () => {
   assert.ok(board.includes('exit-closed'), 'exit closed while gems remain');
   const term = S.renderBoardSVG(rec, rec.route.length);
   assert.ok(term.includes('exit-open'), 'exit open at terminal');
-  assert.ok(term.includes('#1D6'));
+  assert.ok(term.includes('#4D9'));
 });
 
 test('Dirt First hint/move info/paid badges', () => {
@@ -257,6 +259,10 @@ test('guide controller rules', () => {
   S.playGuide(st); S.resetGuide(st); assert.deepEqual([st.step, st.playing, st.revealed], [0, false, true]);
   // hide stops/resets/hides
   S.playGuide(st); S.hideSolution(st); assert.deepEqual([st.step, st.playing, st.revealed], [0, false, false]);
+  // hint mode does not reveal the route, and steps with the slider/controls
+  st = S.createGuideState(rec); S.showHint(st); assert.equal(st.hint, true); assert.equal(st.revealed, false);
+  S.seekGuide(st, 1); assert.equal(st.step, 1); assert.equal(st.hint, true);
+  S.hideSolution(st); assert.equal(st.hint, false);
   // play advances and stops at win
   st = S.createGuideState(maps()[0]); S.showFullSolution(st); S.playGuide(st);
   for (let i = 0; i < 10; i++) S.advanceGuide(st);
@@ -290,7 +296,7 @@ test('static solutions.html/CSS checks', () => {
   assert.match(html, /<link rel="icon" href="\.\/assets\/favicon\.svg" type="image\/svg\+xml">/);
   assert.match(html, /<link rel="stylesheet" href="\.\/site\.css">/);
   assert.match(html, /<div id="solutions-app" data-maps-url="\.\/maps\.json">/);
-  assert.match(html, /<script src="\.\/solutions\.js" defer><\/script>/);
+  assert.match(html, /<script src="\.\/tiles\.js" defer><\/script>\s*<script src="\.\/solutions\.js" defer><\/script>/);
   for (const id of ['puzzle-search', 'search-count', 'search-no-results', 'solutions-directory', 'solution-guide', 'selected-heading', 'board-wrap', 'route-wrap', 'prev-puzzle', 'next-puzzle', 'show-hint', 'show-full-solution', 'hide-solution', 'step-back', 'step-next', 'play-pause', 'reset-guide', 'step-slider', 'step-output', 'step-status', 'move-list', 'tile-legend', 'maps-error', 'retry-button']) {
     assert.ok(html.includes('id="' + id + '"'), 'id ' + id);
   }
@@ -303,6 +309,8 @@ test('static solutions.html/CSS checks', () => {
   assert.doesNotMatch(html, /player\.js|game-frame/);
   // CSS appended rules
   for (const needle of ['.directory', '.map-stack', '.route-badge', '.route-segment', '.route-traversed', '.route-current', '.route-upcoming', '.move-list', '.legend-list', '@media (max-width: 640px)', ':focus-visible', 'max-width: 100%']) assert.ok(css.includes(needle), 'css ' + needle);
+  assert.match(css, /\.map-stack\s*\{[^}]*max-width:\s*min\(100%,\s*384px\)/);
+  assert.match(css, /\.route-segment\s*\{[^}]*stroke-width:\s*1\.5/);
   assert.deepEqual([...css.matchAll(/([.\w-]+)\s*\{\s*animation\s*:/gi)].map(m => m[1]), ['.masthead']);
   // no emulator host / external in solutions.js
   assert.doesNotMatch(js, /https?:\/\//);

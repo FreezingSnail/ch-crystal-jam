@@ -15,13 +15,6 @@ struct Data {
 };
 static_assert(sizeof(Data) == 32, "CRJM v3 stores one completion bit per slot");
 
-struct LegacyData { uint8_t completed[16]; };
-
-inline void migrate(Data& d, const LegacyData& old) {
-    d = {};
-    for (unsigned i = 0; i < sizeof old.completed; ++i) d.completed[i] = old.completed[i];
-}
-
 // save::load validates the magic, version and CRC. Keep inactive bits intact.
 inline void boot(Data& d, bool loaded) {
     if (!loaded) d = {};

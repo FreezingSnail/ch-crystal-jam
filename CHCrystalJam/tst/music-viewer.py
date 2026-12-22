@@ -18,7 +18,6 @@ songs = (
     ("Ratchet", "Electro breaks"),
     ("Strata", "Detroit techno"),
     ("Facet", "Melodic arp techno"),
-    ("Pivot", "Electro funk"),
     ("Cascade", "Liquid breakbeat"),
     ("Auger", "Drum and bass"),
 )
@@ -30,7 +29,6 @@ seeds = {
     "Basalt": "Story 1 · Each rock layer drives a 16-step riff. Harder tiles sound higher and louder.",
     "Ratchet": "161 BPM · Descending whistles answer metallic bass stabs over syncopated kicks.",
     "Facet": "E minor · 120 BPM. Volume-swell pads, arpeggio chords, vibrato lead and retriggered noise fills.",
-    "Pivot": "Story 5 · The amethyst turns the beam 90°. Each turn shifts the hook by one beat.",
     "Cascade": "Story 2 · Six connected sapphires climb the scale. Listen for the descending reply.",
     "Auger": "185 BPM · The drill catches in rapid note cuts, then releases into a vibrating high B.",
 }
