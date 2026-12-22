@@ -55,7 +55,11 @@ try_commit() {
 }
 
 newrepo
-expect 'accepts clean commit' 0 "$(try_commit -m 'add alpha')"
+for guard in commit-guard pre-commit commit-msg; do
+	cp -f "$hooks/$guard" "$guard"
+	git add -f "$guard"
+done
+expect 'accepts clean commit including guard scripts' 0 "$(try_commit -m 'add alpha')"
 
 newrepo
 expect 'accepts unrelated name fragments' 0 "$(try_commit -m 'connor and franc, separately')"
@@ -81,6 +85,12 @@ newrepo
 printf 'author: %s\n' "$spaced" > notes
 git add -f notes
 expect 'rejects spaced name in staged content' 1 "$(try_commit -m 'add notes')"
+
+if grep -qF 'offending: notes' "$errfile"; then
+	ok 'reports the file containing the match'
+else
+	nok 'reports the file containing the match'
+fi
 
 newrepo
 git commit -q -m 'baseline' 2>/dev/null

@@ -11,8 +11,7 @@
 # Bypass (discouraged): git commit --no-verify
 set -u
 
-# Case-insensitive "connor franc" / "connor-franc" / "connor_franc" /
-# "connor.franc" / "connorfranc".
+# Match the name with optional separators. Literal examples would match this file.
 pattern='connor[[:space:]_.-]*franc'
 export LC_ALL=C
 
@@ -48,7 +47,7 @@ fi
 # 4. Staged file contents, straight from index blobs (binary skipped).
 found=$(git grep --cached -I -l -i -E -e "$pattern" 2>/dev/null || :)
 if [ -n "$found" ]; then
-	reject 'staged content' "$(hits "$found")"
+	reject 'staged content' "$(printf '%s\n' "$found" | head -n 3 | tr '\n' ' ')"
 fi
 
 # --- BEGIN BEADS INTEGRATION v1.1.2 ---
