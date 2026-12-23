@@ -53,7 +53,7 @@ test("the Coreward page launches all three modes, selects a map node and records
         advance();
     }
     assert.equal(levels.length,15);
-    assert.equal(story.length,8);
+    assert.equal(story.length,12);
     assert.equal(bonus.length,env.CorewardCatalog.bonus.length);
     assert.equal(samples.length,8);
     assert.equal(challenges.length,8);
@@ -65,6 +65,11 @@ test("the Coreward page launches all three modes, selects a map node and records
     assert.equal(ids["puzzle-name"].textContent,env.CorewardCatalog.story[0].name);
     assert.equal(ids.hint.hidden,false);
     assert.equal(ids.proof.open,false);
+    story[3].onclick();
+    advance();
+    assert.match(ids["drill-target"].textContent, /2 gems · clears 6 tiles/);
+    key("ArrowUp");
+    assert.match(ids["drill-target"].textContent, /7 gems · clears 19 tiles/);
     digging[1].onclick();
     key("ArrowRight");key("z");
     assert.match(ids["sample-metrics"].textContent,/Terrain cuts 1 \/ 2 · Gem strikes 0/);
@@ -164,7 +169,7 @@ test("the Coreward page launches all three modes, selects a map node and records
         }
     }
     playSet(env.CorewardCatalog.story,story);
-    assert.equal(records.get("coreward.catalog.slots.v1"),"ff"+"0".repeat(62));
+    assert.equal(records.get("coreward.catalog.slots.v1"),"ff0f"+"0".repeat(60));
     playSet(env.CorewardCatalog.bonus,bonus);
     assert.equal(records.get("coreward.catalog.slots.v1"),"ff".repeat(31)+"03");
     assert.ok(![...records.keys()].some(k=>/^coreward\.(lessons|medium|hard)\.v1\./.test(k)));

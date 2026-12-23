@@ -105,19 +105,20 @@ test('buildMaps: 250 ordered records with invariants', () => {
   assert.equal(ids.size, 250);
 });
 
-test('puzzle 1 Dirt First: exact route, costs, positions, final energy 2', () => {
+test('puzzle 1 Sapphire Seam: exact route, costs, positions, final energy 2', () => {
   const maps = buildMaps();
   const first = maps[0];
   assert.equal(first.slot, 0);
   assert.equal(first.id, 'story-001');
-  assert.equal(first.name, 'Dirt First');
-  assert.equal(first.route, 'RRRR');
-  assert.deepEqual(first.steps.map((s) => s.cost), [0, 1, 1, 1, 0]);
-  assert.deepEqual(first.steps.map((s) => s.pos), [37, 38, 39, 40, 41]);
-  assert.deepEqual(first.steps[1].changes, [[38, '.']]);
-  assert.deepEqual(first.steps[2].changes, [[39, '.']]);
-  assert.deepEqual(first.steps[3].changes, [[40, '.']]);
+  assert.equal(first.name, 'Sapphire Seam');
+  assert.equal(first.route, 'UDRRR');
+  assert.deepEqual(first.steps.map((s) => s.cost), [0, 1, 0, 1, 0, 0]);
+  assert.deepEqual(first.steps.map((s) => s.pos), [6, 1, 6, 7, 8, 9]);
+  assert.deepEqual(first.steps[1].changes, [[0, '.'], [1, '.']]);
+  assert.deepEqual(first.steps[2].changes, []);
+  assert.deepEqual(first.steps[3].changes, [[7, '.'], [8, '.'], [13, '.'], [14, '.']]);
   assert.deepEqual(first.steps[4].changes, []);
+  assert.deepEqual(first.steps[5].changes, []);
   const spent = first.steps.reduce((sum, s) => sum + s.cost, 0);
   assert.equal(first.limit - spent, 2);
 });
@@ -157,17 +158,17 @@ test('reconstruct every intermediate board and compare with live rules for all 2
   }
 });
 
-test('multi-cell reaction fixture: Sapphire Seam first move', () => {
+test('multi-cell reaction fixture: Ruby Trail first move', () => {
   const maps = buildMaps();
   const record = maps[1];
   assert.equal(record.id, 'story-002');
-  assert.equal(record.name, 'Sapphire Seam');
-  assert.equal(record.route, 'UURRUUR');
-  assert.equal(record.route[0], 'U');
+  assert.equal(record.name, 'Ruby Trail');
+  assert.equal(record.route, 'RDLLD');
+  assert.equal(record.route[0], 'R');
   assert.deepEqual(record.steps[1], {
-    pos: 47,
+    pos: 6,
     cost: 1,
-    changes: [[22, '.'], [31, '.'], [38, '.'], [39, '.'], [40, '.'], [47, '.']],
+    changes: [1,2,3,6,7,9,10,11].map(i => [i, '.']),
   });
   assert.ok(record.steps[1].changes.length > 1);
 });
@@ -193,7 +194,7 @@ test('determinism: build/serialize twice and CLI twice are byte-identical', (t) 
   const b = serializeMaps(buildMaps());
   assert.equal(a, b);
   assert.ok(Buffer.from(a).equals(Buffer.from(b)));
-  assert.ok(a.startsWith('[{"slot":0,"id":"story-001","name":"Dirt First","rows":['));
+  assert.ok(a.startsWith('[{"slot":0,"id":"story-001","name":"Sapphire Seam","rows":['));
   assert.ok(!/timestamp|generatedAt|createdAt|"date":/i.test(a));
   const parsed = JSON.parse(a);
   assert.deepEqual(Object.keys(parsed[0]), RECORD_KEYS);
@@ -265,9 +266,9 @@ test('negative: replayLevel rejects non-winning, stationary, and boundary wrap',
   assert.throws(() => replayLevel(wrapLevel, 'L'), /out-of-bounds|row-wrap/);
   assert.throws(() => replayLevel(wrapLevel, 'U'), /out-of-bounds|row-wrap/);
 
-  // A valid synthetic replay still succeeds through the same path.
-  const ok = replayLevel(first, 'RRRR');
-  assert.equal(ok.steps.length, 5);
+  // The approved route still succeeds through the same path.
+  const ok = replayLevel(first, first.route);
+  assert.equal(ok.steps.length, first.route.length + 1);
   assert.equal(ok.left, 2);
   assert.equal(ok.won, true);
 });

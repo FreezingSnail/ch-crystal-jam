@@ -107,9 +107,9 @@ inline void testBuiltInPack() {
   expect(levels::slotCount() == 250, "slotCount must be 250");
   expect(levels::builtin::PACK_LEVEL_COUNT == 250,
          "generated level count must be 250");
-  expect(levels::packSize() == 6589, "packSize must be 6589");
-  expect(levels::builtin::PACK_SIZE == 6589,
-         "generated pack size must be 6589");
+  expect(levels::packSize() == 6556, "packSize must be 6556");
+  expect(levels::builtin::PACK_SIZE == 6556,
+         "generated pack size must be 6556");
   expect(levels::packData() != nullptr, "packData must be non-null");
   expect(levels::recordData(250, nullptr) == nullptr,
          "recordData rejects slot 250");
@@ -119,26 +119,26 @@ inline void testBuiltInPack() {
   const auto* last = levels::recordData(249, &lastLength);
   expect(last && last+lastLength == levels::packData()+levels::packSize(), "last record end");
 
-  expect(levels::storyCount() == 8, "storyCount must be 8");
-  expect(levels::bonusCount() == 242, "bonusCount must be 242");
+  expect(levels::storyCount() == 12, "storyCount must be 12");
+  expect(levels::bonusCount() == 238, "bonusCount must be 238");
   expect(levels::storyCount() + levels::bonusCount() ==
              levels::slotCount(),
          "collections cover active slots");
-  for (uint16_t i = 0; i < 8; ++i) {
+  for (uint16_t i = 0; i < 12; ++i) {
     expect(levels::storySlot(i) == i, "baseline story slot order");
   }
-  for (uint16_t i = 0; i < 242; ++i) {
-    expect(levels::bonusSlot(i) == 8 + i, "baseline bonus slot order");
+  for (uint16_t i = 0; i < 238; ++i) {
+    expect(levels::bonusSlot(i) == 12 + i, "baseline bonus slot order");
   }
-  expect(levels::storySlot(8) == 0xFF, "storySlot out of range sentinel");
-  expect(levels::bonusSlot(242) == 0xFF, "bonusSlot out of range sentinel");
+  expect(levels::storySlot(12) == 0xFF, "storySlot out of range sentinel");
+  expect(levels::bonusSlot(238) == 0xFF, "bonusSlot out of range sentinel");
   for (uint16_t slot = 0; slot < 250; ++slot) {
     const uint8_t expectedLabel =
-        slot < 8 ? levels::LABEL_LESSON
+        slot < 12 ? levels::LABEL_LESSON
                  : (slot < 26 ? levels::LABEL_MEDIUM : slot < 42 ? levels::LABEL_EXPERT : levels::LABEL_BONUS);
     const uint8_t expectedNumber =
-        slot < 8 ? static_cast<uint8_t>(slot + 1)
-                 : (slot < 26 ? static_cast<uint8_t>(slot - 7)
+        slot < 12 ? static_cast<uint8_t>(slot + 1)
+                 : (slot < 26 ? static_cast<uint8_t>(slot - 11)
                               : static_cast<uint8_t>(slot < 42 ? slot - 25 : slot - 41));
     expect(levels::slotLabel(slot) == expectedLabel,
            "baseline slot label for slot " + std::to_string(slot));

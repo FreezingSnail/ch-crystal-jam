@@ -300,6 +300,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
 
   const maps = JSON.parse(read(path.join(outDir, 'maps.json')));
   assert.equal(maps.length, 250);
+  guideAcceptance(S, maps);
 
   const fixtureHtml = read(path.join(WEB, 'test', 'fixtures', 'player.html'));
   const recorded = []; // {rawUrl, pathname, params}
@@ -416,13 +417,11 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
   assert.match(indexHtml, /Stuck\? View solutions/);
   assert.doesNotMatch(indexHtml, /player-direct-link"[^>]*hidden/);
 
-  // guide acceptance on maps served from the artifact (pure exports, no emulator host)
-  guideAcceptance(S, maps);
 });
 
 function guideAcceptance(S, maps) {
   const cases = [
-    [1, 'Tutorial'], [8, 'Tutorial'], [9, 'Medium'], [26, 'Medium'],
+    [1, 'Tutorial'], [12, 'Tutorial'], [13, 'Medium'], [26, 'Medium'],
     [27, 'Expert'], [49, 'Expert'], [50, 'Super Expert'], [250, 'Super Expert'],
   ];
   for (const [n, tier] of cases) {
@@ -450,7 +449,7 @@ function guideAcceptance(S, maps) {
   const entries = S.directoryEntries(maps);
   assert.equal(entries.length, 250);
   assert.ok(S.searchPuzzles(entries, '42').some((e) => e.number === 42), 'search by number');
-  assert.ok(S.searchPuzzles(entries, 'dirt').some((e) => e.number === 1), 'search by name');
+  assert.ok(S.searchPuzzles(entries, 'sapphire').some((e) => e.number === 1), 'search by name');
   const name1 = entries[0].name;
   assert.ok(S.searchPuzzles(entries, name1).some((e) => e.number === 1), `search by full name ${name1}`);
 

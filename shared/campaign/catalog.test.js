@@ -59,7 +59,7 @@ test("browser catalog.js matches the baseline common catalog", () => {
   assert.deepEqual(exported, expected);
   assert.deepEqual(
     [exported.story.length, exported.bonus.length],
-    [8, 242],
+    [12, 238],
   );
   assert.deepEqual(
     [...exported.story, ...exported.bonus].map((level) => level.slot),
@@ -67,17 +67,22 @@ test("browser catalog.js matches the baseline common catalog", () => {
   );
   assert.deepEqual(
     exported.story.map((level) => level.profile),
-    Array(8).fill("Lesson"),
+    Array(12).fill("Lesson"),
   );
   assert.deepEqual(
-    exported.bonus.slice(0, 18).map((level) => level.profile),
-    Array(18).fill("Medium"),
+    exported.bonus.slice(0, 14).map((level) => level.profile),
+    Array(14).fill("Medium"),
   );
   assert.deepEqual(
-    exported.bonus.slice(18, 41).map((level) => level.profile),
+    exported.bonus.slice(14, 37).map((level) => level.profile),
     Array(23).fill("Expert"),
   );
-  assert.equal(exported.bonus.slice(41).filter(b => b.profile === "Super Expert").length, 201);
+  assert.equal(exported.bonus.slice(37).filter(b => b.profile === "Super Expert").length, 201);
+  const medium = exported.bonus.slice(0, 14);
+  assert.deepEqual(medium.map(b => new Set(b.rows.join("").match(/[srga]/g)).size),
+    [2,2,2,2, 2,2,2,2, 3,3,3,3, 3,3]);
+  assert.deepEqual(medium.slice(0, 8).map(b => b.minimum), [5,5,6,6,7,7,7,7]);
+  assert.ok(medium.slice(0, 8).every(b => b.limit === b.minimum + 2));
   for (const [index, level] of exported.story.entries()) {
     assert.equal(level.lesson, raw.story[index].lesson);
     assert.ok(typeof level.lesson === "string" && level.lesson.length > 0);
@@ -94,7 +99,7 @@ test("catalog-state stores stable 250-slot bits independently of presentation or
   const bonus = [...exported.bonus].reverse();
   assert.deepEqual(
     story.map((level) => level.slot),
-    [7, 6, 5, 4, 3, 2, 1, 0],
+    [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
   );
 
   const bits = state.parse(state.EMPTY);
@@ -107,7 +112,7 @@ test("catalog-state stores stable 250-slot bits independently of presentation or
   assert.equal(state.collectionDone(bits, story), 3);
   assert.equal(state.collectionDone(bits, bonus), 0);
   assert.equal(state.collectionComplete(bits, story), false);
-  for (const slot of [8, 9]) assert.equal(state.setSolved(bits, slot), true);
+  for (const slot of [12, 13]) assert.equal(state.setSolved(bits, slot), true);
   assert.equal(state.collectionDone(bits, story), 3);
   assert.equal(state.collectionDone(bits, bonus), 2);
   assert.equal(state.collectionComplete(bits, bonus), false);
@@ -117,15 +122,15 @@ test("catalog-state stores stable 250-slot bits independently of presentation or
   assert.equal(nextFromFive.slot, 4);
   assert.ok(story.includes(nextFromFive));
   const wrapped = state.nextUnsolved(bits, story, 0);
-  assert.equal(wrapped.slot, 7);
+  assert.equal(wrapped.slot, 11);
   assert.ok(story.includes(wrapped));
 
   // Completing every Story slot leaves Bonus untouched and nextUnsolved stays
   // inside the Story collection.
   const storyOnly = state.parse(state.EMPTY);
   for (const level of story) state.setSolved(storyOnly, level.slot, true);
-  assert.equal(state.collectionDone(storyOnly, story), 8);
-  assert.equal(state.collectionDone(storyOnly, exported.story), 8);
+  assert.equal(state.collectionDone(storyOnly, story), 12);
+  assert.equal(state.collectionDone(storyOnly, exported.story), 12);
   assert.equal(state.collectionDone(storyOnly, bonus), 0);
   assert.equal(state.nextUnsolved(storyOnly, story, 5), null);
   assert.equal(state.collectionComplete(storyOnly, story), true);
@@ -242,19 +247,19 @@ test("device and catalog exporters preserve slots with Story and Bonus fixtures"
     assert.deepEqual(artifacts.bonusSlots, published.bonus.map((l) => l.slot));
     assert.deepEqual(
       artifacts.storySlots,
-      [42, 7, 6, 5, 4, 3, 2, 1, 0],
+      [42, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
     );
     assert.deepEqual(
       artifacts.bonusSlots,
       [43, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26,
-        25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8],
+        25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12],
     );
     assert.match(
       artifacts.header,
       /constexpr uint16_t PACK_LEVEL_COUNT = 44;/,
     );
-    assert.match(artifacts.header, /constexpr uint16_t STORY_COUNT = 9;/);
-    assert.match(artifacts.header, /constexpr uint16_t BONUS_COUNT = 35;/);
+    assert.match(artifacts.header, /constexpr uint16_t STORY_COUNT = 13;/);
+    assert.match(artifacts.header, /constexpr uint16_t BONUS_COUNT = 31;/);
     assert.deepEqual(
       headerArray(artifacts.header, "STORY_SLOTS"),
       artifacts.storySlots,
@@ -290,11 +295,11 @@ test("device and catalog exporters preserve slots with Story and Bonus fixtures"
       artifacts.labelNumbers.slice(0, 42),
       baseline.labelNumbers,
     );
-    assert.equal(baseline.binary.length, 1183);
-    assert.deepEqual(baseline.storySlots, [0, 1, 2, 3, 4, 5, 6, 7]);
+    assert.equal(baseline.binary.length, 1150);
+    assert.deepEqual(baseline.storySlots, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     assert.deepEqual(
       baseline.bonusSlots,
-      Array.from({ length: 34 }, (_, index) => index + 8),
+      Array.from({ length: 30 }, (_, index) => index + 12),
     );
 
     // Added slots encode their own fixture rows and are labelled/numbered by
@@ -349,7 +354,7 @@ test("device and catalog exporters preserve slots with Story and Bonus fixtures"
       "Lesson",
     );
     assert.equal(
-      catalogArtifact.bonus.find((level) => level.slot === 8).profile,
+      catalogArtifact.bonus.find((level) => level.slot === 12).profile,
       "Medium",
     );
     assert.equal(

@@ -77,7 +77,7 @@ test('verify_cart.py accepts shipped cart from repo root', () => {
 test('verify_cart.py accepts shipped cart from web cwd', () => {
   const r = runVerify('../CHCrystalJam/dist/coreward.chgame', WEB);
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /pack=6589 bytes/);
+  assert.match(r.stdout, /pack=6556 bytes/);
 });
 
 for (const mode of ['missing-author', 'blank-description', 'gameplay-image', 'missing-picture', 'wrong-picture', 'oversize', 'missing-rev0', 'missing-file', 'wrong-id', 'zeroed-rev1', 'dup-device', 'dup-game', 'unknown-rev', 'bad-json']) {

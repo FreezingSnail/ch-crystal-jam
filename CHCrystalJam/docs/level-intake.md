@@ -1,7 +1,7 @@
 # Story and Bonus puzzle intake
 
 The host catalog is the review boundary for the campaign. The browser and
-the device exporter both read it, preserving the original 42 boards, stable
+the device exporter both read it, preserving the 42-board baseline size, stable
 physical save slots and the CRJM v3 completion bitmap. The browser uses Story and Bonus collections. The handheld groups the same
 slots into Tutorial, Medium, Expert and Super Expert.
 
@@ -77,8 +77,8 @@ Build emits host JSON on stdout, with Story and Bonus arrays in presentation
 order and a shared pack byte estimate. Unlisted files never ship. The
 digest covers rows, limit and conductivity. Renaming a level or changing
 the winning witness leaves its gameplay identity intact. Keep IDs and save
-slots permanent, including retired slots. Reserve 0–7 for the eight lessons
-and 8–41 for the current Medium and Expert boards. Slots 42–48 hold the seven
+slots permanent, including retired slots. Reserve 0–11 for the twelve lessons
+and 12–41 for the current Medium and Expert boards. Slots 42–48 hold the seven
 additional Expert boards and 49–249 hold Super Expert. Use a temporary
 catalog for intake experiments because the shipping catalog is full. Reordering the catalog must never move
 completion bits. Each collection has its own completion count and next-level path.

@@ -14,7 +14,7 @@ function harness(){
     const primitive=name=>(...args)=>calls.push([name,...args]);
     const api={pixels:{fill(){}},p:primitive("p"),box:primitive("box"),disc:primitive("disc"),line:primitive("line"),text:primitive("text"),center:primitive("center"),gem:primitive("gem"),brackets:primitive("brackets"),sparkle:primitive("sparkle"),present(){}};
     const env={document:{getElementById:()=>({})},pixelScreen:()=>api,
-        Puzzles:{SLIDE:3,CASCADE:4,count:s=>s.board.filter(v=>"srgatqw".includes(v)).length,mining:m=>m<3,
+        Puzzles:{SLIDE:3,CASCADE:4,gem:require("./rules").gem,count:s=>s.board.filter(v=>"srgatqw".includes(v)).length,mining:m=>m<3,
             viewport:()=>({x:0,y:0}),target:()=>({hit:[10,11],cost:1,name:"Chain"}),next:()=>-1,
             levels:[[{name:"Test"}]]},
         CorewardTiles:{crust:Array.from({length:12},()=>Array(20).fill(1)),frames:Array(12).fill("1".repeat(121)),first:{},turn:Array(16).fill(0)}};
@@ -145,4 +145,16 @@ test("perfect replaces solved for catalog optimal wins only",()=>{
     s.sample={collection:"prototype",profile:"Expert",slot:26,limit:9};calls.length=0;
     draw(s,null,0,23,10,false);
     assert.equal(calls.some(c=>c[0]==="center"&&c[2]==="PUZZLE SOLVED"),true);
+});
+
+
+test("early HUD counts gems while Expert counts all cleared tiles",()=>{
+    const {calls,draw,s}=harness();
+    s.board[11]="d";
+    for(const [slot, count] of [[3,"GEMS 1"], [25,"GEMS 1"], [26,"CLEAR 2"]]) {
+        calls.length=0;
+        s.sample={slot};
+        draw(s,null,0,0,0,false);
+        assert.ok(calls.find(c=>c[0]==="center" && c[1]===113)[2].endsWith(count));
+    }
 });

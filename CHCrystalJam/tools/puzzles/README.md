@@ -842,10 +842,10 @@ parallel speedup.
 ## Reproduce the browser campaign batches
 
 Run from `CHCrystalJam/tools/puzzles/`. The script builds the locked release
-CLI, generates 18 Medium boards from progression seeds 71, 72 and 73 (5000
-attempts per slot), and 16 Expert boards from seed 407 (10000 attempts). It
+CLI, selects four three-gem Medium boards from seed 73 and two from seed 72
+(5000 attempts per slot), and 16 Expert boards from seed 407 (10000 attempts). It
 checks duplicates against the prior generated batches and atomically writes
-the combined browser artifact.
+the combined browser artifact. Twelve lessons and eight authored Medium boards occupy the earlier slots.
 
 ```sh
 node ../../../shared/campaign/build-campaign.js

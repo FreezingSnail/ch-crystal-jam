@@ -1,18 +1,26 @@
 # CH Crystal Jam
 
 CH Crystal Jam ships Coreward as a standalone CHGame firmware on both Rev0 and
-Rev1. The 250 puzzles include eight teaching lessons, 18 Medium, 23 Expert and
+Rev1. The 250 puzzles include 12 teaching lessons, 14 Medium, 23 Expert and
 201 Super Expert boards. The game supports conductive chains, replay undo,
 zoom and completion-only progress. The browser campaign and earlier prototypes
 remain in `CHCrystalJam/prototypes/` as the playable reference; shared campaign
 rules, generated boards and host exporters live in `shared/campaign/`.
 
+Medium starts with eight two-gem boards, followed by six three-gem boards.
+The early pairs have separate groups to clear and two spare energy. Four gem
+types first appear in Expert. Existing saves retain completion by slot,
+including the redesigned boards.
+
 ## Crystal tutorial
 
-Clear every crystal, then reach the exit. Walking through open tunnels is free;
-drilling costs energy, and the gold preview shows the whole chain before you
-commit. Only the first cut is paid: triggered crystals fire for free, once per
-cut.
+Clear every crystal and reach the exit within budget for **Solved**. Use the
+minimum energy for **Perfect**. The first four lessons each take two drills
+and leave two energy spare. Walk through open tunnels for free and aim from
+different positions to compare the previews. In Tutorial and Medium the lower
+GEMS count shows how many crystals the aimed cut would clear. Expert and
+Super Expert show the total number of tiles instead. Triggered crystals fire
+for free, once per cut.
 
 - **Sapphire** costs 1 energy to drill directly. It clears every sapphire joined
   along shared edges; diagonal neighbours stay put. A cleared seam also passes

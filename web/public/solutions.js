@@ -2,8 +2,8 @@
 (function (root) {
   var CELL = 24;
   var TIERS = [
-    { name: 'Tutorial', title: 'Tutorial', startSlot: 0, start: 1, end: 8, count: 8 },
-    { name: 'Medium', title: 'Medium', startSlot: 8, start: 9, end: 26, count: 18 },
+    { name: 'Tutorial', title: 'Tutorial', startSlot: 0, start: 1, end: 12, count: 12 },
+    { name: 'Medium', title: 'Medium', startSlot: 12, start: 13, end: 26, count: 14 },
     { name: 'Expert', title: 'Expert', startSlot: 26, start: 27, end: 49, count: 23 },
     { name: 'Super Expert', title: 'Super Expert', startSlot: 49, start: 50, end: 250, count: 201 }
   ];

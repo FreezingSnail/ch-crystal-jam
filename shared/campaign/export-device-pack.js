@@ -228,7 +228,7 @@ function buildDeviceArtifacts(root = DEFAULT_ROOT) {
   const labelCounts = new Map();
   for (let slot = 0; slot < count; slot++) {
     let label;
-    if (slot < 8) label = 0; // Lesson
+    if (slot < 12) label = 0; // Lesson
     else if (slot < 26) label = 1; // Medium
     else if (slot < 42) label = 2; // Expert
     else if (slotCollection.get(slot) === "story") label = 3; // Story addition
@@ -245,8 +245,8 @@ function buildDeviceArtifacts(root = DEFAULT_ROOT) {
   const proven = new Map(proof.optima.map(item => [item.slot, item]));
   if (proven.size !== proof.optima.length) reject("Duplicate Perfect Clear proof slot");
   if (count === MAX_LEVELS) {
-    if (proven.size !== 41) reject("Perfect Clear proof registry must cover Medium and Expert slots 8..48");
-    for (let slot = 8; slot < 49; slot++) {
+    if (proven.size !== 37) reject("Perfect Clear proof registry must cover Medium and Expert slots 12..48");
+    for (let slot = 12; slot < 49; slot++) {
       const item = proven.get(slot);
       if (!item || !Number.isInteger(item.minimum) || item.minimum < 1)
         reject(`Missing exact Perfect Clear proof at slot ${slot}`);

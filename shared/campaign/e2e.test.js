@@ -114,8 +114,8 @@ test("generated Bonus and authored Story deliver through intake to browser and d
   assert.equal(fs.readFileSync(path.join(root, "approved", "bonus-e2e.json"), "utf8"), JSON.stringify(bonus, null, 2) + "\n");
 
   const published = intake.catalog(null, root);
-  assert.deepEqual(published.story.map(l => l.slot), [0, 1, 2, 3, 4, 5, 6, 7, 42]);
-  assert.deepEqual(published.bonus.map(l => l.slot), [...Array.from({ length: 34 }, (_, i) => 8 + i), 43]);
+  assert.deepEqual(published.story.map(l => l.slot), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 42]);
+  assert.deepEqual(published.bonus.map(l => l.slot), [...Array.from({ length: 30 }, (_, i) => 12 + i), 43]);
   assert.equal(published.story.at(-1).id, "story-e2e");
   assert.equal(published.bonus.at(-1).id, "bonus-e2e");
 
@@ -138,15 +138,15 @@ test("generated Bonus and authored Story deliver through intake to browser and d
   }
   assert.deepEqual(first.levels[42].rows, story.rows);
   assert.deepEqual(first.levels[43].rows, bonus.rows);
-  assert.deepEqual(first.storySlots, [0, 1, 2, 3, 4, 5, 6, 7, 42]);
-  assert.deepEqual(first.bonusSlots, [...Array.from({ length: 34 }, (_, i) => 8 + i), 43]);
+  assert.deepEqual(first.storySlots, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 42]);
+  assert.deepEqual(first.bonusSlots, [...Array.from({ length: 30 }, (_, i) => 12 + i), 43]);
   assert.equal(first.labels[42], 3);
   assert.equal(first.labelNumbers[42], 1);
   assert.equal(first.labels[43], 4);
   assert.equal(first.labelNumbers[43], 1);
   assert.deepEqual(first.labels.slice(0, 42), baseline.labels);
   assert.deepEqual(first.labelNumbers.slice(0, 42), baseline.labelNumbers);
-  assert.equal(baseline.binary.length, 1183);
+  assert.equal(baseline.binary.length, 1150);
 
   const catalogFirst = buildCatalogArtifact(root);
   const catalogSecond = buildCatalogArtifact(root);
@@ -175,7 +175,7 @@ test("generated Bonus and authored Story deliver through intake to browser and d
   assert.deepEqual(reordered.labelNumbers, first.labelNumbers, "reorder must not change slot label numbers");
   assert.deepEqual(reordered.storySlots, [...first.storySlots].reverse());
   assert.deepEqual(reordered.bonusSlots, [...first.bonusSlots].reverse());
-  assert.ok(reordered.header.includes("STORY_SLOTS[STORY_COUNT] = { 42, 7, 6, 5, 4, 3, 2, 1, 0 }"));
+  assert.ok(reordered.header.includes("STORY_SLOTS[STORY_COUNT] = { 42, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 }"));
   const reorderedCatalog = buildCatalogArtifact(reorderedRoot);
   assert.deepEqual(reorderedCatalog.story.map(l => l.slot), [...published.story.map(l => l.slot)].reverse());
   assert.deepEqual(reorderedCatalog.bonus.map(l => l.slot), [...published.bonus.map(l => l.slot)].reverse());

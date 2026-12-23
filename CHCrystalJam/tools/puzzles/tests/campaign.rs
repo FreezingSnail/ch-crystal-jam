@@ -59,8 +59,8 @@ fn all_42_campaign_routes_replay_and_win() {
         sources,
         [
             ("CorewardHard", 16),
-            ("CorewardLessons", 8),
-            ("CorewardMedium", 18)
+            ("CorewardLessons", 12),
+            ("CorewardMedium", 14)
         ]
         .into_iter()
         .collect()

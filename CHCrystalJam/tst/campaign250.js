@@ -33,7 +33,7 @@ for (const spare of device.spares) {
   assert.ok(spareCounts[spare] !== undefined, "spare is in the verified packed range");
   spareCounts[spare]++;
 }
-assert.deepEqual(spareCounts, [69, 173, 8]);
+assert.deepEqual(spareCounts, [69, 161, 20]);
 
 let exact = 0;
 for (const [slot, b] of levels.entries()) {
@@ -81,7 +81,7 @@ if (process.argv.includes("--verify-perfect-clear")) {
   }
   const registry = JSON.parse(fs.readFileSync(path.join(root, "tools/levels/perfect-clear-optima.json"), "utf8"));
   const proven = new Map(registry.optima.map(item => [item.slot, item]));
-  for (const board of levels.filter(level => level.slot >= 8 && level.slot < 49)) {
+  for (const board of levels.filter(level => level.slot >= 12 && level.slot < 49)) {
     const evidence = proven.get(board.slot);
     assert.ok(evidence, `${board.name} has checked-in solver evidence`);
     assert.equal(evidence.id, board.id);
@@ -94,7 +94,7 @@ if (process.argv.includes("--verify-perfect-clear")) {
     assert.ok(match, `${board.name} exact solver produced minimum energy`);
     assert.equal(Number(match[1]), evidence.minimum, `${board.name} exact minimum`);
   }
-  console.log("41 Medium and Expert optima rechecked by the exact solver");
+  console.log("37 Medium and Expert optima rechecked by the exact solver");
 }
 if (process.argv.includes("--firmware")) {
   for (const board of ["rev0", "rev1"])

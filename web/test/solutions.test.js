@@ -21,9 +21,9 @@ function extract(src, tag) { const m = src.match(new RegExp(`<${tag}[\\s\\S]*?</
 
 test('tiers counts boundaries', () => {
   assert.deepEqual(S.TIERS.map(t => [t.name, t.start, t.end, t.count]), [
-    ['Tutorial', 1, 8, 8], ['Medium', 9, 26, 18], ['Expert', 27, 49, 23], ['Super Expert', 50, 250, 201]]);
-  assert.equal(S.tierFor(1).name, 'Tutorial'); assert.equal(S.tierFor(8).name, 'Tutorial');
-  assert.equal(S.tierFor(9).name, 'Medium'); assert.equal(S.tierFor(26).name, 'Medium');
+    ['Tutorial', 1, 12, 12], ['Medium', 13, 26, 14], ['Expert', 27, 49, 23], ['Super Expert', 50, 250, 201]]);
+  assert.equal(S.tierFor(1).name, 'Tutorial'); assert.equal(S.tierFor(12).name, 'Tutorial');
+  assert.equal(S.tierFor(13).name, 'Medium'); assert.equal(S.tierFor(26).name, 'Medium');
   assert.equal(S.tierFor(27).name, 'Expert'); assert.equal(S.tierFor(49).name, 'Expert');
   assert.equal(S.tierFor(50).name, 'Super Expert'); assert.equal(S.tierFor(250).name, 'Super Expert');
   assert.equal(S.tierFor(0), null); assert.equal(S.tierFor(251), null);
@@ -48,13 +48,13 @@ test('directoryEntries 250 ordered unique + search', () => {
   assert.equal(entries.length, 250);
   assert.deepEqual(entries.map(e => e.number), Array.from({ length: 250 }, (_, i) => i + 1));
   assert.equal(new Set(entries.map(e => e.number)).size, 250);
-  assert.equal(entries[0].text, '1. Dirt First');
+  assert.equal(entries[0].text, '1. Sapphire Seam');
   assert.match(entries[41].label, /^42 — /);
   assert.equal(entries[41].href, '#42');
   assert.equal(S.searchPuzzles(entries, '42')[0].number, 42);
   assert.ok(S.searchPuzzles(entries, '42').every(e => String(e.number).includes('42') || e.name.toLowerCase().includes('42') || e.id.toLowerCase().includes('42')));
-  assert.ok(S.searchPuzzles(entries, 'dirt').some(e => e.number === 1));
-  assert.ok(S.searchPuzzles(entries, 'DIRT').length >= 1);
+  assert.ok(S.searchPuzzles(entries, 'sapphire').some(e => e.number === 1));
+  assert.ok(S.searchPuzzles(entries, 'SAPPHIRE').length >= 1);
   // M01-style tier-local code search if present in names/ids, else empty-restores check only
   const m01 = S.searchPuzzles(entries, 'M01');
   assert.ok(Array.isArray(m01));
@@ -141,33 +141,32 @@ test('distinct shapes/classes + palette', () => {
   assert.ok(term.includes('#4D9'));
 });
 
-test('Dirt First hint/move info/paid badges', () => {
+test('Sapphire Seam hint/move info/paid badges', () => {
   const rec = maps()[0];
-  assert.equal(rec.name, 'Dirt First');
-  assert.deepEqual(rec.route, 'RRRR');
-  const expCost = [null, 1, 1, 1, 0], expRem = [null, 4, 3, 2, 2];
-  for (let k = 1; k <= 4; k++) {
+  assert.equal(rec.name, 'Sapphire Seam');
+  assert.deepEqual(rec.route, 'UDRRR');
+  const expCost = [null, 1, 0, 1, 0, 0], expRem = [null, 3, 3, 2, 2, 2];
+  for (let k = 1; k <= rec.route.length; k++) {
     const i = S.moveInfo(rec, k);
     assert.equal(i.cost, expCost[k], 'move ' + k);
     assert.equal(i.remainingEnergy, expRem[k], 'move ' + k);
-    assert.equal(i.drill, k <= 3); assert.equal(i.walk, k === 4);
-    assert.equal(i.directionName, 'Right');
+    assert.equal(i.drill, k === 1 || k === 3); assert.equal(i.walk, expCost[k] === 0);
+    assert.equal(i.directionName, [null, 'Up', 'Down', 'Right', 'Right', 'Right'][k]);
   }
-  assert.match(S.hintFor(rec, 0).text, /Next: Right — Aim \+ A \(drill\), cost 1/);
+  assert.match(S.hintFor(rec, 0).text, /Next: Up — Aim \+ A \(drill\), cost 1/);
   assert.match(S.hintFor(rec, 3).text, /Next: Right — Walk, cost 0/);
-  assert.equal(S.hintFor(rec, 4).solved, true);
-  // paid badges at step 0: moves 1,2,3 not 4
+  assert.equal(S.hintFor(rec, 5).solved, true);
+  // paid badges at step 0: moves 1 and 3
   const route0 = S.renderRouteSVG(rec, 0, { revealed: true });
   const badgeSteps = [...route0.matchAll(/route-badge[^>]*data-step="(\d+)"/g)].map(m => Number(m[1]));
-  // badges may be suppressed on crowded cells; Dirt First cells 38,39,40 not crowded? positions distinct yes.
-  assert.deepEqual(badgeSteps.sort((a, b) => a - b), [1, 2, 3]);
+  assert.deepEqual(badgeSteps.sort((a, b) => a - b), [1, 3]);
   assert.ok(!badgeSteps.includes(4));
 });
 
 test('revisit/crowding counts and lane offsets', () => {
   const all = maps();
   const revisit = all.filter(r => new Set(r.steps.map(s => s.pos)).size < r.steps.length);
-  assert.equal(revisit.length, 237);
+  assert.equal(revisit.length, 230);
   const maxLen = Math.max(...all.map(r => r.route.length));
   assert.equal(maxLen, 64);
   assert.equal(all.find(r => r.route.length === 64).slot, 104);
@@ -234,8 +233,8 @@ test('route overview segments/arrows/classes; hidden empty', () => {
   assert.ok(svg.includes('<title>')); assert.ok(svg.includes('<desc>'));
   // cell geometry
   const g = S.cellCenter(rec, rec.start);
-  assert.equal(g.cx, (rec.start % 9) * 24 + 12);
-  assert.equal(g.cy, Math.floor(rec.start / 9) * 24 + 12);
+  assert.equal(g.cx, (rec.start % 5) * 24 + 12);
+  assert.equal(g.cy, Math.floor(rec.start / 5) * 24 + 12);
 });
 
 test('guide controller rules', () => {
@@ -266,9 +265,9 @@ test('guide controller rules', () => {
   // play advances and stops at win
   st = S.createGuideState(maps()[0]); S.showFullSolution(st); S.playGuide(st);
   for (let i = 0; i < 10; i++) S.advanceGuide(st);
-  assert.equal(st.step, 4); assert.equal(st.playing, false);
+  assert.equal(st.step, 5); assert.equal(st.playing, false);
   // replay from win resets only on explicit play request: currently at win, step stays until playGuide
-  assert.equal(st.step, 4);
+  assert.equal(st.step, 5);
   S.playGuide(st); assert.equal(st.step, 0); assert.equal(st.playing, true);
   // rewind recomputed from initial+deltas: seek back then board equals fresh reconstruct
   S.seekGuide(st, 2);
@@ -277,8 +276,8 @@ test('guide controller rules', () => {
   // manual step stops playback
   S.playGuide(st); S.stepForward(st); assert.equal(st.playing, false);
   // status text
-  assert.match(S.guideStatusText(S.createGuideState(maps()[0])), /Step 0 of 4/);
-  const won = S.createGuideState(maps()[0]); won.step = 4;
+  assert.match(S.guideStatusText(S.createGuideState(maps()[0])), /Step 0 of 5/);
+  const won = S.createGuideState(maps()[0]); won.step = 5;
   assert.match(S.guideStatusText(won), /Solved/);
 });
 

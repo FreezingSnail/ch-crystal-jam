@@ -1,8 +1,8 @@
 # Coreward on CHGame
 
 The handheld uses the [browser campaign](../../shared/campaign/main.js) with
-four menu tiers based on permanent slots. Tutorial covers slots 0–7,
-Medium 8–25, Expert 26–48 and Super Expert 49–249.
+four menu tiers based on permanent slots. Tutorial covers slots 0–11,
+Medium 12–25, Expert 26–48 and Super Expert 49–249.
 All use conductive crystals. Leave alternate modes,
 research sets, generation, search and proof data on the host. The
 [offline plan](puzzle-implementation.md) predates this campaign.
@@ -383,7 +383,7 @@ through native C++ comparing each action with browser state. Cover mixed
 pulses, unaffordable strikes, undo and zero-energy exit walks. Test save
 defaults, older versions, invalid slots, repeated wins and failed writes.
 
-Bring up Dirt First and one large mixed Expert board on device with the
+Bring up Sapphire Seam and one large mixed Expert board on device with the
 same decoder and rules. Measure both binaries and static RAM before adding
 the selector and polish. Use make test, make size and make emu-check for
 both boards, reviewing intentional Spark frame changes before updating

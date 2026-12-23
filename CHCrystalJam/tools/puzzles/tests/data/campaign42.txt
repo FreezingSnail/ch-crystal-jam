@@ -1,30 +1,30 @@
 # Coreward campaign 42 reference routes: id|source|index|profile|limit|route|name|rows/
-story-01|CorewardLessons|0|Lesson|5|RRRR|Dirt First|o+oooo+oo/ooo+oooo+/+dooodooo/dddoddd+o/d@dds>ddo/dddodddoo/odo+odoo+/+oooo+ooo
-story-02|CorewardLessons|1|Lesson|3|UURRUUR|Sapphire Seam|o+oood+oo/ooo+dddo+/+oods>ddo/oo+osdd+o/oosssdooo/odsdoo+oo/dd@ddooo+/+dddo+ooo
-story-03|CorewardLessons|2|Lesson|3|RRURURURU|Ruby Trail|o+ooodddo/ooo+dd>dd/+oooorddo/od+orod+o/dddr+oooo/d@rdoo+oo/ddd+oooo+/+dooo+ooo
-story-04|CorewardLessons|3|Lesson|4|UUUUUU|Emerald Sightline|odd>dd+oo/oodgdooo+/+oodo+ooo/oo+oooo+o/ooog+oooo/o+dddo+oo/odd@ddoo+/+oddd+ooo
-story-05|CorewardLessons|4|Lesson|3|RDDDD|Amethyst Corner|odoooo+oo/ddd+oooo+/d@ado+ooo/dddoooo+o/oddo+oooo/odsdoo+oo/dd>ddooo+/+dddo+ooo
-story-06|CorewardLessons|5|Lesson|3|RUURRRRRR|Conductive Relay|o+oooo+oo/ooo+ooood/+oooo+odd/odssgodd>/ddso+oodd/d@sdoo+od/ddd+oooo+/+dooo+ooo
-story-07|CorewardLessons|6|Lesson|4|UUURUUUR|Blast Direction|o+oodd>dd/ooo+ordd+/+oooo+doo/oo+oogo+o/ooooroooo/o+oddd+oo/oodd@ddo+/+oodddooo
-story-08|CorewardLessons|7|Lesson|5|RRRRRRUUUUU|Mixed Signals|o+ooodd>d/ooo+ooddd/+oooo+odo/od+oooo+o/dddo+oogo/d@ssgoado/ddd+oooo+/+dooo+roo
-medium-01|CorewardMedium|0|Medium|8|RDLLLLLLLUUUUUURRRDLLLDDDRRDULLUUUU|M01 Threefold Path|+++oo++oo/o>r+r++++/ossgs+o../+o++grooo/++oos+rr+/+d..+o+oo/ogog+od@d/+++++o+go
-medium-02|CorewardMedium|1|Medium|8|RRULUUUULLRDDDLLLLDLDUUURUUL|M02 Quiet Dawn|+odo++++++/o>++rr+r++/+oo+s+o+a+/ooao++o+++/+r++ssaoo+/++ooosoa../oaoo+s@d../+++++odooo
-medium-03|CorewardMedium|2|Medium|8|LURRRDURRRDDDDLRRD|M03 Emerald Circuit|+o+oo+o+o/ogoos+os+/d@dsgaso+/+o++oasgo/+++..og+o/o+ao+g+go/o+o++..>+/o++o+o+oo
-medium-04|CorewardMedium|3|Medium|8|URRRDDDDLLLLULURRRRRRDDR|M04 Triple Gate|ood+o+odoo/oaro..a+ro/+godoro+o+/+og@d+oo+o/+rrogo+aoo/+..oo++o++/+++gggoo>o/+++++o+o++
-medium-05|CorewardMedium|4|Medium|8|RDLUUURURRRDDDUUUUURR|M05 Deep Signal|++oo+o+oo/+a+++o+>o/oso+g++oo/o+g++r+so/o+so++rs+/+d++..+g+/o@doarr../+a+++do+o
-medium-06|CorewardMedium|5|Medium|8|LLURRDLLLLLLLURDRRRRRRDDDDLRUUULLLLLDDDLL|M06 Last Passage|+dooo++o++/ooa+oaooa+/o..+grrd@d/oos++gosoo/++++o+++o+/orr..oo+oo/+>+ooossgo/+++o+d++++
-medium-07|CorewardMedium|6|Medium|8|LURRRRRRRDDLDLLLLRRRRRDD|M07 Threefold Path|oo+o++++o/ogooodoo+/d@dooo+r+/+o+soo+o+/+orgrssg+/+o..rgs+o/+++rg..>+/++o+d++++
-medium-08|CorewardMedium|7|Medium|8|URDLLLLLLLULURRRRRRDDDLLLLDUULUULU|M08 Quiet Dawn|+++++odooo/d>+oo+++od/oa++++r+oo/odo+..s+do/or+ssrod@a/o+..+aosoo/ooas+o+rro/o++o+oo+o+
-medium-09|CorewardMedium|8|Medium|8|UURRRDULLLURURRRRLDDDDDRRUDLLUUUUURR|M09 Emerald Circuit|+++++oo+o/+og+sao>+/+os++++o+/oa+ogdo../od+os++oo/d@ossgos+/oaoaao..o/o++o+oo+o
-medium-10|CorewardMedium|9|Medium|8|LDRDDDRRURRRRRDD|M10 Triple Gate|doo+++o+++/d@dorr+..+/oa+o++ror+/o++o+++rd+/++orgag+o+/oog+++..ad/oa+o+g+o>+/oo+o+o++oo
-medium-11|CorewardMedium|10|Medium|8|RULUULLLULLUDRRDDRDRLUULULLUL|M11 Deep Signal|+oodo+o++/+>gooo+../+o..o+oa+/+++oa+g+o/+rrssg+od/o+s+r+sad/o+odroo@d/o++o++od+
-medium-12|CorewardMedium|11|Medium|8|RDLUUURRRRDDRLUUUUURR|M12 Last Passage|oooo++o++d/+oa++++o>o/++go..so../orro++so+o/+r+aorgsoo/++od+s++++/od@do+ogo+/o+aodo++o+
-medium-13|CorewardMedium|12|Medium|8|DDURRULUUULRDDDRRDDDRUUUUUURR|M13 Threefold Path|ooo+++oo+/os+..o+>o/o++oooor+/oooo+o+oo/d@gs..sso/+dg+or+so/+rrrogogo/+++oooo++
-medium-14|CorewardMedium|13|Medium|8|RDLUUUUURRDDRRDRUUURR|M14 Quiet Dawn|oo+o+++do+/oos..a+r>o/do+..srrdo/d++rr+++++/+d++r+ssao/o@d+oo+o++/oaoo++o+ao/+o+o+++++o
-medium-15|CorewardMedium|14|Medium|8|ULLDLLDRRDRRDDLLLLLL|M15 Emerald Circuit|oo+o+ooo+/oo+oogod+/+ogo+ad@o/o+ossgoao/o..sg..so/+o++ao++o/o>oogoas+/++ooo+o++
-medium-16|CorewardMedium|15|Medium|8|URRURRRUURULDDDDDLLLLDLUUULUUURRRRRRR|M16 Triple Gate|oooo+++o++/++++gggr>o/o++o++..+o/+++oooor+o/oaoag+oa+o/++ddrro+../+o@d+oagoo/++a+++++++
-medium-17|CorewardMedium|16|Medium|8|RDLLURRRUURDDDDDLLRRRR|M17 Deep Signal|+++oooo++/o+rrssg+o/++do....o/+a@dso+g+/++oaor+o+/+++oao++d/osog+ro>d/+oo+ooooo
-medium-18|CorewardMedium|17|Medium|8|LLUURRRRDLLDLLLLRDDUUULUU|M18 Last Passage|o++oooo+do/o>+++d++../++++rroooo/++..sa+g+o/oa+rd@o+oo/+ao+sd+goo/o+r+++ssgo/++o+++oo+o
+story-01|CorewardLessons|0|Lesson|4|UDRRR|Sapphire Seam|ssddd/d@ss>/dddss
+story-02|CorewardLessons|1|Lesson|4|RDLLD|Ruby Trail|dddr/d@rd/rddd/>ddd
+story-03|CorewardLessons|2|Lesson|4|DRURR|Emerald Sightline|ddgdd/ddodd/d@gd>/d..dd
+story-04|CorewardLessons|3|Lesson|4|ULL|Amethyst Spiral|>daoooa/od@a.ao/ooodoao/oodaooa
+story-05|CorewardLessons|4|Lesson|5|UDDRRD|Blue Fuse|dssrd/d@dds/dssdd/doo>d
+story-06|CorewardLessons|5|Lesson|4|RDURURRRR|Conductive Relay|odsgdg>/@.soddo/ogdoood
+story-07|CorewardLessons|6|Lesson|4|DRUURUUULL|Blast Direction|o>ddd/oodgd/doodd/dddgd/o@rod/d..dd
+story-08|CorewardLessons|7|Lesson|6|RRRRRUURU|Mixed Signals|dddddd>/odddodg/odododd/@ssgdad/dddoodd/dooodsd
+story-09|CorewardLessons|8|Lesson|6|RRRRRDDDLLLL|Double Bend|@dogdadd/odoododd/ddoododd/d>sdgadd
+story-10|CorewardLessons|9|Lesson|6|RRDRRDRDR|Two Seams|@ssoddd/ddsdddo/ooddrdd/doddos>/ddoodss
+story-11|CorewardLessons|10|Lesson|7|RRRRRRRUUUU|Cross Cut|ddooodd>/ddoodddg/doddddod/oodddodr/@ddssgdo
+story-12|CorewardLessons|11|Lesson|8|RRRUURRRRRURUUU|Final Relay|ooddooodd>/ddoooddddd/ddoddooodg/oodddooddd/ddsssgddad/dddsddodod/@ddsdoodad
+medium-01|CorewardMedium|0|Medium|7|RRDDRRRRD|M01 Split Veins|@ssdddd/ddsoddd/dddddrr/dooodd>
+medium-02|CorewardMedium|1|Medium|7|RRURURDRUDDUUR|M02 Twin Beams|drrddod/ddordg>/odooddd/@.rddgd
+medium-03|CorewardMedium|2|Medium|8|UUUUURRRRR|M03 Sight Lines|gdsss>/oooddd/gddddd/ooddod/dddddd/@odddd
+medium-04|CorewardMedium|3|Medium|8|RRRDDDLDDL|M04 Switchback|@doadd/oddooo/dddodd/dddaoo/dodddo/d>ssoo
+medium-05|CorewardMedium|4|Medium|9|UUUURRRDDDRRRR|M05 Blue Bridge|dssrddod/ddddsdod/dodddddd/dodsssr>/@ddodddd
+medium-06|CorewardMedium|5|Medium|9|UUURRRRRRRRUUU|M06 Long Relay|oddooodd>/dddoooddg/ddodddooo/dssgddgdd/ddsoooddd/ddddooodd/@ddoddddd
+medium-07|CorewardMedium|6|Medium|9|RRUUUURRRRRRUU|M07 Bent Light|dddooodd>/dddoooodg/ddagddgdd/odooddodd/oddoooddd/ddadddgdd/@.doodddd
+medium-08|CorewardMedium|7|Medium|9|UURRUURDDRRUURRUUUR|M08 Corner Charge|ooddddod>/dddoooddr/oddddoddr/ddrddaddr/dodododdd/d.rddrddd/ddddooddd/@dddooodd
+medium-09|CorewardMedium|8|Medium|8|DDURRULUUULRDDDRRDDDRUUUUUURR|M09 Threefold Path|ooo+++oo+/os+..o+>o/o++oooor+/oooo+o+oo/d@gs..sso/+dg+or+so/+rrrogogo/+++oooo++
+medium-10|CorewardMedium|9|Medium|8|RDLUUUUURRDDRRDRUUURR|M10 Quiet Dawn|oo+o+++do+/oos..a+r>o/do+..srrdo/d++rr+++++/+d++r+ssao/o@d+oo+o++/oaoo++o+ao/+o+o+++++o
+medium-11|CorewardMedium|10|Medium|8|ULLDLLDRRDRRDDLLLLLL|M11 Emerald Circuit|oo+o+ooo+/oo+oogod+/+ogo+ad@o/o+ossgoao/o..sg..so/+o++ao++o/o>oogoas+/++ooo+o++
+medium-12|CorewardMedium|11|Medium|8|URRURRRUURULDDDDDLLLLDLUUULUUURRRRRRR|M12 Triple Gate|oooo+++o++/++++gggr>o/o++o++..+o/+++oooor+o/oaoag+oa+o/++ddrro+../+o@d+oagoo/++a+++++++
+medium-13|CorewardMedium|12|Medium|8|LURRRRRRRDDLDLLLLRRRRRDD|M13 Threefold Path|oo+o++++o/ogooodoo+/d@dooo+r+/+o+soo+o+/+orgrssg+/+o..rgs+o/+++rg..>+/++o+d++++
+medium-14|CorewardMedium|13|Medium|8|URDLLLLLLLULURRRRRRDDDLLLLDUULUULU|M14 Quiet Dawn|+++++odooo/d>+oo+++od/oa++++r+oo/odo+..s+do/or+ssrod@a/o+..+aosoo/ooas+o+rro/o++o+oo+o+
 hard-01|CorewardHard|0|Expert|9|LLLLDRRRRRRUUULUULLLLLL|E01|+o+++oo+oo/o>..oogo++/++oa+a++o+/++o++++ao+/+do+..ooo+/+++aog@dg+/ogag+odooo/+++++o+d++
 hard-02|CorewardHard|1|Expert|9|UUUDLLLULLDDDDDRRRRRRUDLLLLUUUUULL|E02|++++o++++/+>++++ro+/+g+r++..+/+++g+od++/++ssod@oo/+++s+o+s+/o+rg..ooo/o+++++o+o
 hard-03|CorewardHard|2|Expert|9|LLULLURRRRRRUDDULLLLLLU|E03|+++oo++++/+>+o..ogo/+og+o++++/oo..oodg+/o++gd@+g+/++o+odo++/++++o+og+/+++oo+o+o

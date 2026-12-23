@@ -13,8 +13,9 @@ const PROJECT = path.resolve(HERE, "..", "..", "CHCrystalJam");
 const TRACE_PATH = path.join(PROJECT, "tst", "coreward_traces.txt");
 
 const EXPECTED_COUNTS = [
-  ["CorewardLessons", 8],
-  ["CorewardMedium", 18],
+  ["CorewardLessons", 12],
+  ["CorewardPractice", 8],
+  ["CorewardMedium", 6],
   ["CorewardHard", 16],
 ];
 const EXPECTED_TOTAL = 42;

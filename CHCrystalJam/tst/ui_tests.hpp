@@ -33,7 +33,7 @@ inline int run() {
         }
     };
 
-    const uint8_t bounds[] = {0,8,26,49,250};
+    const uint8_t bounds[] = {0,12,26,49,250};
     const char* titles[] = {"TUTORIAL","MEDIUM","EXPERT","SUPER EX"};
     const char* shorts[] = {"L","M","EX","SX"};
     check(ui::GROUP_COUNT == 4 && ui::MENU_COUNT == 6, "four tiers plus music and shuffle");
@@ -117,13 +117,13 @@ inline int run() {
         progress::recordWin(prog, 0);
         check(ui::firstSlot(ui::GROUP_STORY, prog) == 1,
               "saved tutorial focus advances to first unsolved");
-        for (uint16_t s = 1; s < 8; ++s) progress::recordWin(prog, s);
+        for (uint16_t s = 1; s < 12; ++s) progress::recordWin(prog, s);
         ui::enterMenu(u, prog);
         check(u.menuChoice == ui::GROUP_MEDIUM &&
-                  ui::firstSlot(ui::GROUP_MEDIUM, prog) == 8,
+                  ui::firstSlot(ui::GROUP_MEDIUM, prog) == 12,
               "completed tutorials boot to Medium first unsolved");
-        for (uint16_t s = 8; s < progress::SLOT_COUNT; ++s) progress::recordWin(prog, s);
-        check(ui::firstSlot(ui::GROUP_MEDIUM, prog) == 8,
+        for (uint16_t s = 12; s < progress::SLOT_COUNT; ++s) progress::recordWin(prog, s);
+        check(ui::firstSlot(ui::GROUP_MEDIUM, prog) == 12,
               "completed group replay selects its first slot");
     }
 
@@ -178,13 +178,13 @@ inline int run() {
         check(!ui::collectionComplete(prog, ui::GROUP_STORY) &&
                   !ui::collectionComplete(prog, ui::GROUP_SUPER),
               "empty collections not complete");
-        for (uint16_t s = 0; s < 8; ++s) progress::recordWin(prog, s);
+        for (uint16_t s = 0; s < 12; ++s) progress::recordWin(prog, s);
         check(ui::collectionComplete(prog, ui::GROUP_STORY),
               "story collection complete");
         check(!ui::collectionComplete(prog, ui::GROUP_SUPER),
               "medium collection independent");
         check(!ui::allComplete(prog), "story complete alone not campaign");
-        for (uint16_t s = 8; s < progress::SLOT_COUNT - 1; ++s) {
+        for (uint16_t s = 12; s < progress::SLOT_COUNT - 1; ++s) {
             progress::recordWin(prog, s);
         }
         check(!ui::collectionComplete(prog, ui::GROUP_SUPER) &&
@@ -269,12 +269,12 @@ inline int run() {
         ui::moveGrid(w, 1, 0);
         check(w.selectedSlot == 0, "story wraps forward to slot 0");
         ui::moveGroup(w, 1);
-        check(w.group == ui::GROUP_MEDIUM && w.selectedSlot == 8,
+        check(w.group == ui::GROUP_MEDIUM && w.selectedSlot == 12,
               "group story->medium preserves offset");
         ui::moveGrid(w, -1, 0);
         check(ui::groupIndexOfSlot(w.selectedSlot) == 5, "medium first row wraps backward");
         ui::moveGrid(w, 1, 0);
-        check(w.selectedSlot == 8, "medium wraps forward to slot 8");
+        check(w.selectedSlot == 12, "medium wraps forward to slot 12");
         ui::moveGroup(w, -1);
         check(w.group == ui::GROUP_STORY && w.selectedSlot == 0,
               "group medium->story preserves offset");
@@ -283,7 +283,7 @@ inline int run() {
         ui::init(c, st, prog, 5);
         ui::openSelector(c);
         ui::moveGroup(c, 1);
-        check(c.group == ui::GROUP_MEDIUM && c.selectedSlot == 13,
+        check(c.group == ui::GROUP_MEDIUM && c.selectedSlot == 17,
               "toggle preserves collection index 5");
         ui::moveGroup(c, -1);
         check(c.group == ui::GROUP_STORY && c.selectedSlot == 5,
@@ -293,10 +293,10 @@ inline int run() {
         ui::openSelector(clamp);
         check(clamp.group == ui::GROUP_SUPER, "open selector at Super Expert slot");
         ui::moveGroup(clamp, 1);
-        check(clamp.group == ui::GROUP_STORY && clamp.selectedSlot == 7,
+        check(clamp.group == ui::GROUP_STORY && clamp.selectedSlot == 11,
               "toggle clamps oversized medium index into story");
         ui::moveGroup(clamp, 1);
-        check(clamp.group == ui::GROUP_MEDIUM && clamp.selectedSlot == 15,
+        check(clamp.group == ui::GROUP_MEDIUM && clamp.selectedSlot == 23,
               "toggle back uses clamped index");
     }
 
@@ -346,7 +346,7 @@ inline int run() {
         ui::init(u, st, prog, 0);
         game::pressA(st);
         game::refreshPreview(st);
-        check(st.cutCount == 1 && st.energy == 4,
+        check(st.cutCount == 1 && st.energy == 3,
               "attempt mutated before restart");
         progress::recordWin(prog, 12);
         ui::openPause(u);
@@ -358,7 +358,7 @@ inline int run() {
               "confirm restart action");
         check(u.screen == ui::PLAY && u.pauseIndex == 1,
               "restart returns PLAY keeping pause index");
-        check(st.cutCount == 0 && st.energy == 5 && st.pos == 37 &&
+        check(st.cutCount == 0 && st.energy == 4 && st.pos == 6 &&
                   !st.won,
               "restart resets game attempt");
         check(!u.winHandled, "restart resets winHandled");
@@ -405,7 +405,7 @@ inline int run() {
         check(m.menuChoice == ui::GROUP_MEDIUM,
               "pause level select defaults to Medium");
         ui::openMenuChoice(m, prog);
-        check(m.group==ui::GROUP_MEDIUM && m.selectedSlot==8,
+        check(m.group==ui::GROUP_MEDIUM && m.selectedSlot==12,
               "menu opens first unsolved medium slot");
         check(ui::cancelSelector(m) == ui::ACT_CANCEL &&
                   m.currentSlot == 20 && m.screen == ui::MENU,
@@ -425,16 +425,16 @@ inline int run() {
         ui::openSelector(u);
         ui::moveGroup(u, 1);
         ui::moveGrid(u, 2, 0);
-        check(u.group == ui::GROUP_MEDIUM && u.selectedSlot == 10,
-              "selector moved to slot 10");
+        check(u.group == ui::GROUP_MEDIUM && u.selectedSlot == 14,
+              "selector moved to slot 14");
         u.winHandled = true;
         u.savePending = true;
         u.unsaved = true;
         game::State fresh;
-        game::loadBuiltin(fresh, 10);
+        game::loadBuiltin(fresh, 14);
         check(ui::launchSelected(u, st), "launch selected succeeds");
-        check(u.screen == ui::PLAY && u.currentSlot == 10 &&
-                  st.slot == 10 && !u.winHandled,
+        check(u.screen == ui::PLAY && u.currentSlot == 14 &&
+                  st.slot == 14 && !u.winHandled,
               "launch sets current slot and clears winHandled");
         check(u.savePending && u.unsaved,
               "launch preserves savePending and unsaved");
@@ -447,8 +447,8 @@ inline int run() {
         ui::openSelector(s);
         ui::moveGroup(s, 1);
         ui::moveGrid(s, 1, 0);
-        check(s.selectedSlot == 12, "collection offset preserved in selector");
-        check(ui::launchSelected(s, st) && st.slot == 12,
+        check(s.selectedSlot == 16, "collection offset preserved in selector");
+        check(ui::launchSelected(s, st) && st.slot == 16,
               "launch second selected board");
     }
 
@@ -492,17 +492,17 @@ inline int run() {
         progress::Data prog{};
         game::State st;
         ui::State u;
-        ui::init(u, st, prog, 6);
+        ui::init(u, st, prog, 10);
         st.won = true;
         ui::syncWin(u, st, prog);
         check(ui::advanceWin(u, st, prog) == ui::ACT_NEXT &&
-                  u.screen == ui::PLAY && u.currentSlot == 7 &&
-                  st.slot == 7 && !st.won && !u.winHandled &&
+                  u.screen == ui::PLAY && u.currentSlot == 11 &&
+                  st.slot == 11 && !st.won && !u.winHandled &&
                   u.savePending,
-              "advance within story 6 -> 7");
+              "advance within story 10 -> 11");
 
         // Completing Tutorial opens the Medium selector.
-        for (uint16_t s = 0; s < 6; ++s) progress::recordWin(prog, s);
+        for (uint16_t s = 0; s < 10; ++s) progress::recordWin(prog, s);
         st.won = true;
         ui::syncWin(u, st, prog);
         check(ui::collectionComplete(prog, ui::GROUP_STORY) &&
@@ -512,23 +512,23 @@ inline int run() {
         check(ui::advanceWin(u, st, prog) == ui::ACT_LEVEL_SELECT,
               "finishing tutorial collection presents medium choice");
         check(u.screen == ui::SELECTOR && u.group == ui::GROUP_MEDIUM &&
-                  u.selectedSlot == 8,
+                  u.selectedSlot == 12,
               "tutorial completion opens medium selector at first unsolved");
-        check(!progress::solved(prog, 8),
+        check(!progress::solved(prog, 12),
               "advancing story never auto-completes medium");
 
         // Medium starts independently and advances within Medium.
         progress::Data bp{};
         game::State bst;
         ui::State bu;
-        ui::init(bu, bst, bp, 8);
+        ui::init(bu, bst, bp, 12);
         bst.won = true;
         ui::syncWin(bu, bst, bp);
         check(ui::advanceWin(bu, bst, bp) == ui::ACT_NEXT &&
-                  bu.screen == ui::PLAY && bu.currentSlot == 9 &&
-                  bst.slot == 9 && !bst.won && !bu.winHandled &&
+                  bu.screen == ui::PLAY && bu.currentSlot == 13 &&
+                  bst.slot == 13 && !bst.won && !bu.winHandled &&
                   bu.savePending,
-              "advance within medium 8 -> 9");
+              "advance within medium 12 -> 13");
 
         // Skips already solved slots within Story.
         progress::Data skip{};
@@ -560,7 +560,7 @@ inline int run() {
 
         // Last Super Expert slot with Super Expert complete stays in Super Expert selector.
         progress::Data superDone{};
-        for (uint16_t s = 8; s <= 249; ++s) {
+        for (uint16_t s = 12; s <= 249; ++s) {
             progress::recordWin(superDone, s);
         }
         game::State stb;
@@ -614,35 +614,27 @@ inline int run() {
         progress::Data prog{};
         check(ui::nextUnsolvedInCollection(prog, ui::GROUP_STORY, 0) == 1,
               "collection next skips current from");
-        check(ui::nextUnsolvedInCollection(prog, ui::GROUP_STORY, 7) == 0,
+        check(ui::nextUnsolvedInCollection(prog, ui::GROUP_STORY, 11) == 0,
               "collection next wraps within story");
         check(ui::nextUnsolvedInCollection(prog, ui::GROUP_SUPER, 249) == 49,
               "collection next wraps within Super Expert");
-        for (uint16_t s = 0; s < 8; ++s) progress::recordWin(prog, s);
-        check(ui::nextUnsolvedInCollection(prog, ui::GROUP_STORY, 7) ==
+        for (uint16_t s = 0; s < 12; ++s) progress::recordWin(prog, s);
+        check(ui::nextUnsolvedInCollection(prog, ui::GROUP_STORY, 11) ==
                   0xFF,
               "collection next returns sentinel when collection done");
         check(ui::nextUnsolvedInCollection(prog, ui::GROUP_SUPER, 249) == 49,
               "Super Expert unaffected by story completion");
     }
 
-    // Lesson prompts: present, two lines, bounded, others null.
-    for (uint16_t s = 0; s < 8; ++s) {
+    // Lesson prompts: present, one line, bounded, others null.
+    for (uint16_t s = 0; s < 12; ++s) {
         const char* p = ui::lessonPrompt(s);
         check(p != nullptr && p[0] != 0, "lesson prompt present");
         if (p == nullptr) continue;
-        const char* nl = std::strchr(p, '\n');
-        check(nl != nullptr, "lesson prompt has two lines");
-        if (nl == nullptr) continue;
-        check(std::strchr(nl + 1, '\n') == nullptr,
-              "lesson prompt has exactly two lines");
-        const size_t first = static_cast<size_t>(nl - p);
-        const size_t second = std::strlen(nl + 1);
-        check(first > 0 && first <= 31, "lesson prompt line 1 length");
-        check(second > 0 && second <= 31, "lesson prompt line 2 length");
+        check(std::strlen(p) <= 30, "lesson prompt fits screen");
     }
-    check(ui::lessonPrompt(8) == nullptr ||
-              ui::lessonPrompt(8)[0] == 0,
+    check(ui::lessonPrompt(12) == nullptr ||
+              ui::lessonPrompt(12)[0] == 0,
           "no prompt for Super Expert slot");
     check(ui::lessonPrompt(249) == nullptr ||
               ui::lessonPrompt(249)[0] == 0,

@@ -78,7 +78,7 @@ test('both collections retain the device order and cost', t => {
     const catalog = fixture(t);
     const a = catalog();
     assert.deepEqual(a, catalog());
-    assert.deepEqual([a.story.length, a.bonus.length, a.packBytes], [8,34,1183]);
+    assert.deepEqual([a.story.length, a.bonus.length, a.packBytes], [12,30,1150]);
     for (const [i, l] of [...a.story, ...a.bonus].entries()) {
         assert.equal(l.slot, i);
         assert.deepEqual(l.rows, baseline[i].rows);
@@ -93,7 +93,7 @@ test('previewing either source leaves published levels unchanged', t => {
     assert.equal(bonus.packBytes, before.packBytes + 9);
     const story = catalog({entry: {...entry, id:'story-test'}, level:{...level, seed:undefined}});
     assert.equal(story.story.at(-1).slot, 42);
-    assert.equal(story.bonus[0].slot, 8);
+    assert.equal(story.bonus[0].slot, 12);
     assert.deepEqual(catalog(), before);
 });
 
@@ -130,18 +130,18 @@ test('replay a full-size rectangular input and reject overflow', () => {
 });
 
 test('the current selection builds and unlisted candidates stay out', t => {
-    assert.ok(catalog().story.length >= 8);
+    assert.ok(catalog().story.length >= 12);
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'coreward-approved-'));
     t.after(() => fs.rmSync(root, { recursive:true, force:true }));
     fs.mkdirSync(path.join(root,'approved'));
     fs.writeFileSync(path.join(root,'approved',entry.id+'.json'), JSON.stringify(level));
     const write = entries => fs.writeFileSync(path.join(root,'catalog.json'), JSON.stringify(entries));
     write(initial);
-    assert.equal(catalog(null,root).bonus.length,34);
+    assert.equal(catalog(null,root).bonus.length,30);
     write([entry, ...initial]);
     const published = catalog(null,root);
     assert.equal(published.bonus[0].slot,42);
-    assert.equal(published.bonus[1].slot,8);
+    assert.equal(published.bonus[1].slot,12);
 });
 
 test('stage, review and select a real generated bonus candidate in isolation', t => {
@@ -169,10 +169,10 @@ test('stage, review and select a real generated bonus candidate in isolation', t
     assert.equal(fs.existsSync(path.join(root, 'approved')), false);
 
     const before = catalog(null, root);
-    assert.equal(before.bonus.length, 34);
+    assert.equal(before.bonus.length, 30);
     assert.ok(!before.bonus.some(l => l.id === id));
     const cliBuilt = JSON.parse(execFileSync(process.execPath, [intakePath, 'build', '--root', root], { encoding: 'utf8' }));
-    assert.equal(cliBuilt.bonus.length, 34);
+    assert.equal(cliBuilt.bonus.length, 30);
     assert.ok(!cliBuilt.bonus.some(l => l.id === id));
 
     const selected = selectCandidate(id, file, root);
@@ -185,7 +185,7 @@ test('stage, review and select a real generated bonus candidate in isolation', t
     assert.equal(entries.length, 43);
     assert.deepEqual(entries.find(e => e.id === id), selected.entry);
     const published = catalog(null, root);
-    assert.equal(published.bonus.length, 35);
+    assert.equal(published.bonus.length, 31);
     const added = published.bonus.find(l => l.id === id);
     assert.equal(added.slot, 42);
     assert.equal(added.energySpent, 12);
@@ -223,7 +223,7 @@ test('authored story stages, reviews and selects with a hand-written witness', t
     assert.equal(stored.provenance, undefined);
     assert.equal(stored.proof, undefined);
     const published = catalog(null, root);
-    assert.equal(published.story.length, 9);
+    assert.equal(published.story.length, 13);
     const story = published.story.find(l => l.id === id);
     assert.equal(story.slot, 42);
     assert.equal(story.energySpent, 1);
@@ -317,7 +317,7 @@ test('slot exhaustion and direct collisions reject without changing accepted sta
     }
     fs.writeFileSync(path.join(root, 'catalog.json'), JSON.stringify(entries));
     const full = catalog(null, root);
-    assert.equal(full.story.length, 216);
+    assert.equal(full.story.length, 220);
     const before = snapshotRoot(root);
 
     const overflow = { name: 'One more', rows: ['@s' + '.'.repeat(208) + '>'], route: 'R'.repeat(210), limit: 1, conductive: true };
@@ -362,8 +362,8 @@ test('unlisted approved and staged levels never publish automatically', t => {
     fs.writeFileSync(path.join(root, 'staging', unlistedId + '.json'), JSON.stringify(unlisted));
 
     const built = catalog(null, root);
-    assert.equal(built.story.length, 8);
-    assert.equal(built.bonus.length, 34);
+    assert.equal(built.story.length, 12);
+    assert.equal(built.bonus.length, 30);
     assert.ok(![...built.story, ...built.bonus].some(l => l.id === unlistedId));
     const cliBuilt = JSON.parse(execFileSync(process.execPath, [intakePath, 'build', '--root', root], { encoding: 'utf8' }));
     assert.ok(![...cliBuilt.story, ...cliBuilt.bonus].some(l => l.id === unlistedId));
@@ -375,7 +375,7 @@ test('unlisted approved and staged levels never publish automatically', t => {
     const fresh = { name: 'Fresh witness', rows: ['@s.>'], route: 'RRR', limit: 1, conductive: true };
     selectCandidate('story-fresh', fresh, root);
     const published = catalog(null, root);
-    assert.equal(published.story.length, 9);
+    assert.equal(published.story.length, 13);
     assert.ok(published.story.some(l => l.id === 'story-fresh' && l.slot === 42));
     assert.ok(![...published.story, ...published.bonus].some(l => l.id === unlistedId));
     assert.equal(fs.readFileSync(path.join(root, 'approved', unlistedId + '.json'), 'utf8'), unlistedBefore);
@@ -579,8 +579,8 @@ test('late host review round-trips standard M+1 and tight Master candidates with
     // Shared catalog and device-facing workflows remain untouched.
     assert.deepEqual(snapshotRoot(root), sharedBefore);
     const built = catalog(null, root);
-    assert.equal(built.story.length, 8);
-    assert.equal(built.bonus.length, 34);
+    assert.equal(built.story.length, 12);
+    assert.equal(built.bonus.length, 30);
     assert.ok(![...built.story, ...built.bonus].some(l => l.id.startsWith('late-')));
     execFileSync(process.execPath, [intakePath, 'solutions', '--root', root], { encoding: 'utf8' });
     const sharedSaved = JSON.parse(fs.readFileSync(path.join(root, 'solutions.json'), 'utf8'));

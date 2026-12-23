@@ -1,7 +1,7 @@
 # CH Crystal Jam sketch
 
 The sketch runs the standalone Coreward excavation campaign on CHGame Rev0 and
-Rev1. The compact v2 device pack holds eight lessons, 18 Medium, 23 Expert and
+Rev1. The compact v2 device pack holds 12 lessons, 14 Medium, 23 Expert and
 201 Super Expert puzzles. The game supports conductive reactions, replay undo,
 close and overview zoom, numbered selection, pause and completion-only saves.
 The display blinks the energy HUD at one remaining energy, shakes the drill
@@ -86,13 +86,13 @@ Aquamarine splits a ray to both sides. Each costs two energy to drill directly
 and can be triggered for free in a chain. Solution routes stay off the device.
 
 Open [Coreward](prototypes/drill/index.html#play) to play the campaign. Story covers
-levels 1–8 and Bonus covers 9–250. The handheld menu groups the same save slots by difficulty.
+levels 1–12 and Bonus covers 13–250. The handheld menu groups the same save slots by difficulty.
 Each selector shows the campaign level at the bottom right.
 
 | Menu | Campaign levels | Grid numbers |
 | --- | --- | --- |
-| Tutorial | 1–8 | 1–8 |
-| Medium | 9–26 | 1–18 |
+| Tutorial | 1–12 | 1–12 |
+| Medium | 13–26 | 1–14 |
 | Expert | 27–49 | 1–23 |
 | Super Expert | 50–250 | 1–201 |
 
@@ -308,9 +308,9 @@ whether rotations should cost a resource.
 ## Coreward puzzle playtest (shared/campaign/)
 
 Open [Coreward](prototypes/drill/index.html#play) directly in a browser.
-The browser drill presents eight lessons, followed by an 18-board Medium
-campaign and a 16-board varied-gem Expert campaign, with two solo mines,
-all six pairs, five triples and three all-four boards. The earlier twelve-board Easy and
+The browser drill presents twelve lessons, followed by a 14-board Medium
+campaign and 23 Expert boards. Medium starts with eight two-gem puzzles
+and finishes with six three-gem puzzles. The earlier twelve-board Easy and
 Medium progression remains available under **Other generated and handcrafted
 comparisons**, along with the generated and approved Expert puzzles. Generated
 Medium and Expert boards include their routes and proof counts. The browser

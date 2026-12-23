@@ -19,7 +19,7 @@ constexpr uint8_t MENU_COUNT = GROUP_COUNT + 2;
 
 // Difficulty is a property of the permanent campaign slots. The browser's
 // Story/Bonus presentation order can change without moving saves or tiers.
-constexpr uint8_t starts[] = {0, 8, 26, 49, progress::SLOT_COUNT};
+constexpr uint8_t starts[] = {0, 12, 26, 49, progress::SLOT_COUNT};
 static_assert(progress::SLOT_COUNT > 49, "Campaign needs all four tiers");
 
 enum Screen : uint8_t { PLAY = 0, PAUSE = 1, SELECTOR = 2, SPLASH = 3, MENU = 4 };
@@ -371,29 +371,24 @@ inline Action advanceWin(State &ui, game::State &st, progress::Data &prog) {
     return allComplete(prog) ? ACT_COMPLETE : ACT_LEVEL_SELECT;
 }
 
-// Short two-line lesson prompts for slots 0..7 (<= 31 chars per line).
-// Null for other slots. String literals live in program flash.
+// One line fits both the selector and the space below the board.
 inline const char* lessonPrompt(uint16_t slot) {
-    switch (slot) {
-        case 0:
-            return "AIM WITH ARROWS. PRESS A\nTO DRILL DIRT AND GEMS.";
-        case 1:
-            return "LINKED SAPPHIRES CLEAR\nTOGETHER EDGE TO EDGE.";
-        case 2:
-            return "RUBY CLEARS A 3X3 BLAST.\nCATCH THE TRAIL UPWARD.";
-        case 3:
-            return "EMERALD BEAMS FOLLOW\nYOUR STRIKE DIRECTION.";
-        case 4:
-            return "AMETHYST TURNS A BEAM\nCLOCKWISE ONCE.";
-        case 5:
-            return "SAPPHIRE SEAMS PASS THE\nPULSE TO NEARBY GEMS.";
-        case 6:
-            return "RUBY BLASTS TRIGGER OTHER\nCRYSTALS IN THE PULSE.";
-        case 7:
-            return "COLLECT THE RELAY, TURN\nAT AMETHYST, REACH EXIT.";
-        default:
-            return nullptr;
-    }
+    static const char* const prompts[] = {
+        "AIM THEN A  BLUES LINK BY EDGE",
+        "RED BLASTS 3X3",
+        "GREEN SHOOTS STRAIGHT",
+        "PURPLE TURNS CLOCKWISE",
+        "WHICH BLUE HITS RED",
+        "PASS YOUR AIM",
+        "PASS YOUR AIM",
+        "FIND TWO SHOTS",
+        "STONE COSTS 2",
+        "BLAST THE BLUE",
+        "WALK FREE",
+        "TWO CHAINS",
+    };
+    static_assert(sizeof(prompts) / sizeof(*prompts) == starts[GROUP_MEDIUM]);
+    return slot < starts[GROUP_MEDIUM] ? prompts[slot] : nullptr;
 }
 
 }  // namespace ui

@@ -1,21 +1,205 @@
 "use strict";
-(function(root){
-function board(name,rig,exit,tiles,lesson,hint,insight,route,minimum,profile="Lesson"){
- const a=Array.from({length:8},(_,y)=>Array.from({length:9},(_,x)=>((x*7+y*11+3)%5===0?"+":"o")));
- const put=([x,y],v)=>a[y][x]=v; put(rig,"@");put(exit,">");for(const [xy,v] of tiles)put(xy,v);
- // Carve dirt pockets around the rig and exit.
- const pos=(x,y)=>{if(a[y][x]==="o"||a[y][x]==="+")a[y][x]="d"};
- for(let y=0;y<8;y++)for(let x=0;x<9;x++)if(Math.abs(x-rig[0])+Math.abs(y-rig[1])<=2||Math.abs(x-exit[0])+Math.abs(y-exit[1])<=2)pos(x,y);
- return {name,mode:0,profile,gems:[...new Set(tiles.map(x=>x[1]).filter(x=>"srga".includes(x)))].sort((x,y)=>"srga".indexOf(x)-"srga".indexOf(y)).join(""),conductive:true,lesson,hint,insight,rows:a.map(r=>r.join("")),limit:minimum+2,minimum,route};
+(function(root) {
+function lesson(name, rows, route, minimum, lesson, hint, insight) {
+    const gems = [..."srga"].filter(g => rows.some(row => row.includes(g))).join("");
+    return {name, mode:0, profile:"Lesson", gems, conductive:true, lesson, hint, insight,
+            rows, limit:minimum+2, minimum, route};
 }
-root.CorewardLessons=[
-board("Dirt First",[1,4],[5,4],[[[2,4],"d"],[[3,4],"d"],[[4,4],"s"]],"Aim with the arrows. Press Z or tap A to drill one tile. Walk through open tunnels for free.","Strike the sapphire, then walk right to the exit.","Dirt costs one energy per strike. A crystal costs one.","RRRR",3),
-board("Sapphire Seam",[2,6],[5,2],[[[2,5],"s"],[[2,4],"s"],[[3,4],"s"],[[4,4],"s"],[[4,3],"s"],[[4,2],"s"]],"Sapphires linked along an edge clear together. Diagonals stay put.","Aim up and drill the blue crystal. Follow the open tunnel to the exit.","One cut removes the whole connected sapphire group.","UURRUUR",1),
-board("Ruby Trail",[1,5],[6,1],[[[2,5],"r"],[[3,4],"r"],[[4,3],"r"],[[5,2],"r"]],"A ruby clears a 3×3 square. Even a diagonal ruby can catch the blast.","Follow the ruby trail upward, then head right to the exit.","The blast reaches nearby gems even across terrain.","RRURURURU",1),
-board("Emerald Sightline",[3,6],[3,0],[[[3,5],"d"],[[3,4],"g"],[[3,1],"g"]],"Emerald beams follow the direction of the strike.","Keep aiming up as you walk and strike the beam source.","A straight emerald ray can collect gems above it.","UUUUUU",2),
-board("Amethyst Corner",[1,2],[2,6],[[[2,2],"a"],[[2,5],"s"]],"Amethyst turns a beam clockwise.","Strike toward the right; the turn sends the ray down.","The amethyst changes the ray direction once.","RDDDD",1),
-board("Conductive Relay",[1,5],[8,3],[[[2,5],"s"],[[2,4],"s"],[[2,3],"s"],[[3,3],"s"],[[4,3],"g"]],"Sapphire groups pass a pulse to adjacent crystals.","Strike right into the blue seam to aim the green beam right.","The seam relays its incoming direction to the emerald.","RUURRRRRR",1),
-board("Blast Direction",[4,6],[6,0],[[[4,5],"d"],[[4,4],"r"],[[5,3],"g"],[[5,1],"r"]],"A ruby blast can start another crystal reaction.","Go up to strike the first ruby, then follow the route right and up.","A crystal reached by a blast fires in the pulse's direction.","UUURUUUR",2),
-board("Mixed Signals",[1,5],[7,0],[[[2,5],"s"],[[3,5],"s"],[[4,5],"g"],[[6,5],"a"],[[6,7],"r"],[[7,5],"d"],[[7,4],"g"]],"Collect the seam and directional crystals, then reach the exit.","Use the sapphire relay, turn down at the amethyst, then head up the emerald line.","Different crystal effects can chain within a single cut.","RRRRRRUUUUU",3)
+root.CorewardLessons = [
+    lesson("Sapphire Seam", [
+        "ssddd",
+        "d@ss>",
+        "dddss",
+    ], "UDRRR", 2,
+    "Aim with the arrows to compare the two blue groups. Press Z or A to drill. Clear every gem and reach the exit to solve.",
+    "Aim up, then walk back to the start and drill right.",
+    "Only shared edges link sapphires. Walking is free. Use two energy for Perfect."),
+    lesson("Ruby Trail", [
+        "dddr",
+        "d@rd",
+        "rddd",
+        ">ddd",
+    ], "RDLLD", 2,
+    "Each ruby blasts a 3×3 square. Which blast reaches a diagonal ruby and opens a path to the other side?",
+    "Drill right, then walk down into the fresh tunnel before turning left.",
+    "Even a diagonal ruby fires for free. Walk through cleared dirt to save energy."),
+    lesson("Emerald Sightline", [
+        "ddgdd",
+        "ddodd",
+        "d@gd>",
+        "d..dd",
+    ], "DRURR", 2,
+    "Emeralds fire straight ahead. Compare the preview from here with the view from the tunnel below.",
+    "Walk down and right. Aim up through the stone, then head right for the exit.",
+    "A single upward shot clears both greens and the stone between them."),
+    lesson("Amethyst Spiral", [
+        ">daoooa",
+        "od@a.ao",
+        "ooodoao",
+        "oodaooa",
+    ], "ULL", 2,
+    "Amethysts turn beams clockwise. Compare the inner and outer ends of the spiral before you drill.",
+    "Aim up at the outer end. Follow the preview through all seven turns, then drill left toward the exit.",
+    "The inner shot clears two. Starting at the outside sends the beam through all seven for one energy."),
+    lesson("Blue Fuse", [
+        "dssrd",
+        "d@dds",
+        "dssdd",
+        "doo>d",
+    ], "UDDRRD", 3,
+    "Which blue seam will light the ruby? Compare the previews above and below you.",
+    "Drill up and watch the blast. Walk back down to clear the other seam.",
+    "A sapphire touches the ruby by an edge. The blast jumps diagonally to the lone sapphire."),
+    lesson("Conductive Relay", [
+        "odsgdg>",
+        "@.soddo",
+        "ogdoood",
+    ], "RDURURRRR", 2,
+    "A blue seam passes your aim to the emerald. Can you also reach the green gem below the tunnel?",
+    "Walk right, drill down, then return to the tunnel and strike the blue seam from the left.",
+    "The upper emerald fires right. The lower gem needs a separate strike."),
+    lesson("Blast Direction", [
+        "o>ddd",
+        "oodgd",
+        "doodd",
+        "dddgd",
+        "o@rod",
+        "d..dd",
+    ], "DRUURUUULL", 2,
+    "The ruby passes your aim to a diagonal emerald. Compare a strike from the left with one from below.",
+    "Walk through the tunnel to get under the ruby. Aim up to catch both greens.",
+    "Hitting the ruby from the side leaves the top emerald behind."),
+    lesson("Mixed Signals", [
+        "dddddd>",
+        "odddodg",
+        "odododd",
+        "@ssgdad",
+        "dddoodd",
+        "dooodsd",
+    ], "RRRRRUURU", 4,
+    "Can the seam and the beam reach the bottom sapphire? Plan a second shot for the upper emerald.",
+    "Start right through the seam. Turn up below the upper emerald and approach it from the left.",
+    "The amethyst turns the beam down. The emerald above it needs another shot."),
+    lesson("Double Bend", [
+        "@dogdadd",
+        "odoododd",
+        "ddoododd",
+        "d>sdgadd",
+    ], "RRRRRDDDLLLL", 4,
+    "Trace both turns before drilling. Look for the line that reaches the blue gem.",
+    "Aim right through the dirt to the emerald.",
+    "The returning beam fires the second emerald left."),
+    lesson("Two Seams", [
+        "@ssoddd",
+        "ddsdddo",
+        "ooddrdd",
+        "doddos>",
+        "ddoodss",
+    ], "RRDRRDRDR", 4,
+    "Plan the path between two separate seams. Stone costs two energy.",
+    "From the end of the first seam drill right twice, then down into the ruby.",
+    "The ruby opens the second seam diagonally."),
+    lesson("Cross Cut", [
+        "ddooodd>",
+        "ddoodddg",
+        "doddddod",
+        "oodddodr",
+        "@ddssgdo",
+    ], "RRRRRRRUUUU", 5,
+    "Choose a place to turn upward after the horizontal beam.",
+    "Go right through the seam, then drill up into the ruby.",
+    "A free tunnel lets you choose which side to strike from."),
+    lesson("Final Relay", [
+        "ooddooodd>",
+        "ddoooddddd",
+        "ddoddooodg",
+        "oodddooddd",
+        "ddsssgddad",
+        "dddsddodod",
+        "@ddsdoodad",
+    ], "RRRUURRRRRURUUU", 6,
+    "Plan the blue relay first, then find a second line toward the exit.",
+    "Strike right into the blue seam. Walk up twice and follow the beam to the bend.",
+    "Walk through cleared tiles for free before lining up the last emerald."),
+];
+
+function practice(name, rows, route, minimum, hint) {
+    const gems = [..."srga"].filter(g => rows.some(row => row.includes(g))).join("");
+    return {name, mode:2, profile:"Medium", gems, conductive:true, rows, route,
+            minimum, limit:minimum+2, hint,
+            insight:"Walking costs nothing. Keep two energy for Perfect."};
+}
+root.CorewardPractice = [
+    practice("M01 Split Veins", [
+        "@ssdddd",
+        "ddsoddd",
+        "dddddrr",
+        "dooodd>",
+    ], "RRDDRRRRD", 5,
+    "Clear the blue seam, then choose a path to the separate ruby pair."),
+    practice("M02 Twin Beams", [
+        "drrddod",
+        "ddordg>",
+        "odooddd",
+        "@.rddgd",
+    ], "RRURURDRUDDUUR", 5,
+    "Use the blasts on the left to reach the gap between the two emeralds."),
+    practice("M03 Sight Lines", [
+        "gdsss>",
+        "oooddd",
+        "gddddd",
+        "ooddod",
+        "dddddd",
+        "@odddd",
+    ], "UUUUURRRRR", 6,
+    "Line up both emeralds from below, then find a way through the blue seam."),
+    practice("M04 Switchback", [
+        "@doadd",
+        "oddooo",
+        "dddodd",
+        "dddaoo",
+        "dodddo",
+        "d>ssoo",
+    ], "RRRDDDLDDL", 6,
+    "Trace both clockwise turns. Find a place to drill down into the blue seam."),
+    practice("M05 Blue Bridge", [
+        "dssrddod",
+        "ddddsdod",
+        "dodddddd",
+        "dodsssr>",
+        "@ddodddd",
+    ], "UUUURRRDDDRRRR", 7,
+    "A blast can catch a seam on the diagonal."),
+    practice("M06 Long Relay", [
+        "oddooodd>",
+        "dddoooddg",
+        "ddodddooo",
+        "dssgddgdd",
+        "ddsoooddd",
+        "ddddooodd",
+        "@ddoddddd",
+    ], "UUURRRRRRRRUUU", 7,
+    "Strike the seam from the left to send a beam across the board."),
+    practice("M07 Bent Light", [
+        "dddooodd>",
+        "dddoooodg",
+        "ddagddgdd",
+        "odooddodd",
+        "oddoooddd",
+        "ddadddgdd",
+        "@.doodddd",
+    ], "RRUUUURRRRRRUU", 7,
+    "Follow the beam through a turn. Look for a clear approach to the exit."),
+    practice("M08 Corner Charge", [
+        "ooddddod>",
+        "dddoooddr",
+        "oddddoddr",
+        "ddrddaddr",
+        "dodododdd",
+        "d.rddrddd",
+        "ddddooddd",
+        "@dddooodd",
+    ], "UURRUURDDRRUURRUUUR", 7,
+    "Use the blast to expose a good angle on the purple gem."),
 ];
 })(globalThis);

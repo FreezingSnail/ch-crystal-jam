@@ -67,10 +67,9 @@ function setupBrowserRenderer() {
   require('../../shared/campaign/render.js');
 }
 
-function browserFrame(board, overview, tick, aimUp = false) {
+function browserFrame(board, overview, tick) {
   rgba.fill(0);
   const state = global.Puzzles.create(board.mode, 0, board);
-  if (aimUp) global.Puzzles.input(state, 'up');
   global.drawPuzzle(state, null, 0, tick, 100, overview);
   const ppm = Buffer.alloc(15 + 128 * 128 * 3);
   const header = Buffer.from('P6\n128 128\n255\n');
@@ -96,16 +95,14 @@ function capture(boardName, board, boardRev, presses, overview = false, seconds 
   const emulator = parsePpm(ppmPath);
   const browserPath = path.join(dir, 'browser.ppm');
   // Each input script enters gameplay at a different time before the 4.3s capture.
-  const tick = {'super-21': 22, 'expert-1': 31, 'tutorial-1': 28, 'sapphire-seam': boardRev === 'rev0' ? 30 : 29, 'sapphire-aim': boardRev === 'rev0' ? 30 : 29}[boardName];
-  const aimed = boardName === 'sapphire-aim';
-  const rendered = browserFrame(board, overview, tick, aimed);
-  const repeated = browserFrame(board, overview, tick, aimed);
+  const tick = {'super-21': 22, 'expert-1': 31, 'tutorial-1': boardRev === 'rev0' ? 71 : 72}[boardName];
+  const rendered = browserFrame(board, overview, tick);
+  const repeated = browserFrame(board, overview, tick);
   if (!rendered.equals(repeated)) fatal(`${boardName}: repeated browser render differs`);
   fs.writeFileSync(browserPath, rendered);
   const browser = parsePpm(browserPath);
-  if (boardName === 'sapphire-aim') {
+  if (boardName === 'tutorial-1' && !overview) {
     const state = global.Puzzles.create(board.mode, 0, board);
-    global.Puzzles.input(state, 'up');
     const colors = new Set();
     for (const index of global.Puzzles.target(state).hit) {
       const x = 16 + index % state.width * 12;
@@ -119,10 +116,8 @@ function capture(boardName, board, boardRev, presses, overview = false, seconds 
       colors.add(rendered);
     }
     if (colors.size < 2) fatal(`${boardName}/${boardRev}: bright and dim ripple corners were not both captured`);
-  }
-  if (boardName === 'sapphire-seam') {
-    // The five shared edges of the six sapphires in Tutorial 2 stay clear.
-    for (const [x,y] of [[46,69], [58,69], [64,51], [64,63], [40,75]]) {
+    // Shared edges in the four-gem seam should stay clear.
+    for (const [x,y] of [[46,33], [52,39], [58,45]]) {
       const offset = (128*y+x)*3;
       for (const frame of [emulator, browser]) {
         if (!frame.subarray(offset, offset+3).equals(frame.subarray(0,3)))
@@ -133,7 +128,8 @@ function capture(boardName, board, boardRev, presses, overview = false, seconds 
   if (boardName === 'expert-1' && !overview) checkAmethysts(board, emulator, browser);
   let same = 0;
   const minX = overview ? 2 : 10, maxX = overview ? 125 : 117;
-  const minY = overview ? 12 : 15, maxY = overview ? 115 : 110;
+  // Compare the board area above the handheld-only teaching text.
+  const minY = overview ? 12 : 15, maxY = overview ? 115 : Math.min(110, 14 + board.rows.length * 12);
   const total = (maxX - minX + 1) * (maxY - minY + 1);
   for (let y = minY; y <= maxY; y++) for (let x = minX; x <= maxX; x++) {
     const offset = (y * 128 + x) * 3;
@@ -191,13 +187,6 @@ for (const boardRev of ['rev0', 'rev1']) {
   ], false, 4.32);
   capture('tutorial-1', global.CorewardLessons[0], boardRev, [
     'b@0.8:0.12', 'a@1.5:0.12', 'a@3.1:0.12',
-  ]);
-  capture('sapphire-seam', global.CorewardLessons[1], boardRev, [
-    'b@0.8:0.12', 'a@1.5:0.12', 'right@2.2:0.12', 'a@3.1:0.12',
-  ]);
-  // Capture the six-gem Sapphire Seam queue while aiming up to verify ripple timing.
-  capture('sapphire-aim', global.CorewardLessons[1], boardRev, [
-    'b@0.8:0.12', 'a@1.5:0.12', 'right@2.2:0.12', 'a@3.1:0.12', 'up@3.8:0.12',
   ]);
   const expertPresses = [
     'b@0.8:0.12', 'down@1.15:0.12', 'down@1.5:0.12', 'a@1.9:0.12', 'a@3.1:0.12',

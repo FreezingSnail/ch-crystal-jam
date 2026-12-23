@@ -11,7 +11,8 @@ const game = require('../../../shared/campaign/rules');
 // Only load trusted repository modules. New submissions are data-only JSON.
 require('../../../shared/campaign/lessons');
 require('../../../shared/campaign/generated-campaign');
-const baseline = [...globalThis.CorewardLessons, ...globalThis.CorewardMedium, ...globalThis.CorewardHard];
+const baseline = [...globalThis.CorewardLessons, ...globalThis.CorewardPractice,
+    ...globalThis.CorewardMedium, ...globalThis.CorewardHard];
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const directions = { U: 'up', D: 'down', L: 'left', R: 'right' };
 
@@ -30,7 +31,8 @@ function check(level, collection) {
     if (typeof name !== 'string' || !name.trim() || conductive !== true ||
         !Number.isInteger(limit) || limit < 1 || limit > 254)
         throw Error('Expected a name, conductive rules and energy 1..254');
-    if (collection === 'bonus' && (!Number.isSafeInteger(seed) || seed < 0 ||
+    if (collection === 'bonus' && !globalThis.CorewardPractice.includes(level) &&
+        (!Number.isSafeInteger(seed) || seed < 0 ||
         seed > 0xffffffff || !Number.isSafeInteger(attempt) || attempt < 0))
         throw Error('Bonus needs a generator seed and attempt');
     const w = rows?.[0]?.length;
@@ -119,8 +121,9 @@ function catalog(candidate, root = __dirname) {
     if (baseline.length !== 42) throw Error('Unexpected baseline campaign size');
     for (let i = 0; i < 42; i++) {
         const entry = entries.find(e => e.slot === i);
-        const group = i < 8 ? 'story' : 'bonus';
-        if (!entry || entry.id !== group + '-' + String(i < 8 ? i + 1 : i - 7).padStart(3, '0'))
+        // Bonus IDs 001–004 were retired when slots 8–11 became lessons.
+        const group = i < 12 ? 'story' : 'bonus';
+        if (!entry || entry.id !== group + '-' + String(i < 12 ? i + 1 : i - 7).padStart(3, '0'))
             throw Error('Missing baseline level at slot ' + i);
     }
     return assemble(entries, e => {

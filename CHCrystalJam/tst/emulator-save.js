@@ -443,21 +443,21 @@ function run(board) {
 
   const routes = parseRoutes();
   check(
-    routes[0] && routes[0].join('') === 'RARARAR',
+    routes[0] && routes[0].join('') === 'UADRARR',
     board,
     'derived slot0 route from coreward_traces.txt',
     routes[0] ? routes[0].join('') : 'missing'
   );
   check(
-    routes[1] && routes[1].join('') === 'UAURRUUR',
+    routes[1] && routes[1].join('') === 'RADLLAD',
     board,
     'derived slot1 route from coreward_traces.txt',
     routes[1] ? routes[1].join('') : 'missing'
   );
-  if (!routes[0] || routes[0].join('') !== 'RARARAR') {
+  if (!routes[0] || routes[0].join('') !== 'UADRARR') {
     fatal(`[${board}] unexpected slot0 route`);
   }
-  if (!routes[1] || routes[1].join('') !== 'UAURRUUR') {
+  if (!routes[1] || routes[1].join('') !== 'RADLLAD') {
     fatal(`[${board}] unexpected slot1 route`);
   }
 
@@ -515,34 +515,15 @@ function run(board) {
       [PAGE_B]: { seq: 1, payload: [0x01] },
     });
   }
-  // 2b. Both a three-cut optimum and a valid four-cut detour save slot 0,
+  // 2b. Both a two-cut optimum and a valid three-cut detour save slot 0,
   //     while the win title alone distinguishes PERFECT from SOLVED.
   const perfectClear = runScenario(board, 'perfect-clear-slot0', distBin, {
-    seconds: 5.4,
-    presses: [
-      { btn: 'a', at: 0.8, dur: 0.12 },
-      { btn: 'a', at: 1.2, dur: 0.12 },
-      { btn: 'a', at: 1.6, dur: 0.12 },
-      { btn: 'a', at: 3.0, dur: 0.12 },
-      { btn: 'a', at: 3.4, dur: 0.12 },
-      { btn: 'a', at: 3.8, dur: 0.12 },
-      { btn: 'right', at: 4.4, dur: 0.12 },
-    ],
+    seconds: 4.4,
+    presses: gameplayPresses(routes[0]),
   });
   const solvedDetour = runScenario(board, 'solved-detour-slot0', distBin, {
     seconds: 5.4,
-    presses: [
-      { btn: 'a', at: 0.8, dur: 0.12 },
-      { btn: 'a', at: 1.2, dur: 0.12 },
-      { btn: 'a', at: 1.6, dur: 0.12 },
-      { btn: 'left', at: 2.0, dur: 0.12 },
-      { btn: 'a', at: 2.3, dur: 0.12 },
-      { btn: 'right', at: 2.65, dur: 0.12 },
-      { btn: 'a', at: 3.0, dur: 0.12 },
-      { btn: 'a', at: 3.4, dur: 0.12 },
-      { btn: 'a', at: 3.8, dur: 0.12 },
-      { btn: 'right', at: 4.4, dur: 0.12 },
-    ],
+    presses: gameplayPresses(['U', 'A', 'D', 'L', 'A', 'R', 'A', 'R', 'R']),
   });
   check(savedCount(perfectClear.log) === 1, board, 'Perfect Clear route saves once');
   check(savedCount(solvedDetour.log) === 1, board, 'valid detour route saves once');

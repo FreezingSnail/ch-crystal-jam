@@ -3,75 +3,51 @@
   "solver": "tools/puzzles solve",
   "optima": [
     {
-      "slot": 8,
-      "id": "bonus-001",
-      "digest": "a20a1707ff56604c8bbd8dac665cbbd5e99f141a5a618ab40691f5500f21faf8",
-      "minimum": 7
-    },
-    {
-      "slot": 9,
-      "id": "bonus-002",
-      "digest": "b602138c75dc93f8f089174def9b0dbe12a5c01906994057f320598326ca1f9a",
-      "minimum": 7
-    },
-    {
-      "slot": 10,
-      "id": "bonus-003",
-      "digest": "f4d5a8705dccbb1ddcf61226400802b1bd205e2db9468b441b2a7499249900cf",
-      "minimum": 7
-    },
-    {
-      "slot": 11,
-      "id": "bonus-004",
-      "digest": "691c76da07ec4f53f9efc18a7a8acfee95c07c5f23d3787d43ae1c438c836588",
-      "minimum": 7
-    },
-    {
       "slot": 12,
       "id": "bonus-005",
-      "digest": "fdcaabbb803f4411ab9e1541deddb4f40597472714bdccf7dc2a69e4d956e518",
-      "minimum": 7
+      "digest": "105b33a0b01bf84a592a5ecc1b99ff66fbee3e3f18cefb9c0aab057317fc220e",
+      "minimum": 5
     },
     {
       "slot": 13,
       "id": "bonus-006",
-      "digest": "e08801f7d1c435c5b792e49bde611362a967471934eac638543aef1dc65af63e",
-      "minimum": 7
+      "digest": "14b950d379a53d40f81a98328d20fc78bd84cad5c02140e4ee95c6833fb6b226",
+      "minimum": 5
     },
     {
       "slot": 14,
       "id": "bonus-007",
-      "digest": "b2a5c40996cc3f81d19bdfa58ad442d8f79894c4542e5b83b2c5762dc8f5b19b",
-      "minimum": 7
+      "digest": "388456f3e1ab8971266832d6a1c24e7960087fe3056248f73678988e96871f67",
+      "minimum": 6
     },
     {
       "slot": 15,
       "id": "bonus-008",
-      "digest": "38e8ff224588975c40b11cf6847d7b4506723f19b07a90178cd2eb03d485da7c",
-      "minimum": 7
+      "digest": "5a25d8e5b69f51b2a552bcb5434db2303056d25860113e32828a376276d9cc7c",
+      "minimum": 6
     },
     {
       "slot": 16,
       "id": "bonus-009",
-      "digest": "a6a5de75ea157cc485ac9c0bf3da72c8aa022a7d0f9bb6848dbee112c99b1532",
+      "digest": "e59769d3eada95f2d11dbe03f9c85579dae5a1532e3e68e015b33af566dd4209",
       "minimum": 7
     },
     {
       "slot": 17,
       "id": "bonus-010",
-      "digest": "6c07663184b50f9e0e5350fa5bd8ec82935c511b4bba888c041081e388130c22",
+      "digest": "c16f4b44c9d7dade9902508ad65a2273b63b78b54f139b52ab46142d4a89467a",
       "minimum": 7
     },
     {
       "slot": 18,
       "id": "bonus-011",
-      "digest": "bd80df991f976f5cb4a600f129506ca3d283a37536bb3469fb7ab964952d6dd0",
+      "digest": "376c61c91f5847750716e2c7a04c3a08107213e103d72184869c44c16553bf93",
       "minimum": 7
     },
     {
       "slot": 19,
       "id": "bonus-012",
-      "digest": "30b8706ca50aba2d4a564175c63f47c3e77ea2ad26fef101018dd4340fa211f9",
+      "digest": "51d73a1aa3fc649702eae1d6d9100e642052fa3030ef4a2641b32a8bb8604b67",
       "minimum": 7
     },
     {
@@ -101,13 +77,13 @@
     {
       "slot": 24,
       "id": "bonus-017",
-      "digest": "4573d82f7b50ccd2ae6caa81cde36bcfd4d4d7b411d8bbb13e824c9a12bf28b5",
+      "digest": "b2a5c40996cc3f81d19bdfa58ad442d8f79894c4542e5b83b2c5762dc8f5b19b",
       "minimum": 7
     },
     {
       "slot": 25,
       "id": "bonus-018",
-      "digest": "29e56e2d1494cc2ceaedac8f8828a3ff50ab10dccbd0fa842cf479cf44534228",
+      "digest": "38e8ff224588975c40b11cf6847d7b4506723f19b07a90178cd2eb03d485da7c",
       "minimum": 7
     },
     {

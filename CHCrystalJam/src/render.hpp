@@ -210,7 +210,8 @@ inline void drawHud(const game::State &s, uint32_t frame) {
         p = fmtStr(buf, "A "); p = fmtStr(p, tileName(t.tile));
         p = fmtStr(p, " COST "); p = fmtInt(p, t.cost);
         if (game::isGem(t.tile)) {
-            p = fmtStr(p, " CLEAR "); p = fmtInt(p, previewHits(s));
+            p = fmtStr(p, s.slot < ui::starts[ui::GROUP_EXPERT] ? " GEMS " : " CLEAR ");
+            p = fmtInt(p, previewHits(s));
         }
         *p = 0;
     }
@@ -227,9 +228,11 @@ inline uint16_t previewHits(const game::State &s) {
     for (uint16_t i = 0; i < s.previewCount; ++i) {
         const uint16_t cell = static_cast<uint16_t>(s.queue[i] >> 3);
         if (cell >= s.cells) continue;
-        const uint8_t cost = game::tileCost(s.board[cell]);
-        if (cost == 0 || cost == 0xFF) continue;
-        hits++;
+        const uint8_t tile = s.board[cell];
+        // Expert and later include excavated terrain in the preview total.
+        if (game::isGem(tile) || (s.slot >= ui::starts[ui::GROUP_EXPERT] &&
+            (tile == levels::DIRT || tile == levels::STONE || tile == levels::BASALT)))
+            hits++;
     }
     return hits;
 }
@@ -338,20 +341,6 @@ inline void drawUnsavedIndicator(const ui::State &uiState, bool web = false) {
     text35(x, y, msg, red);
 }
 
-inline void drawPromptLine(const char *text, uint16_t &pos, int y,
-                           uint8_t color) {
-    char buf[32];
-    int n = 0;
-    while (text[pos] != 0 && text[pos] != '\n' && n < 31) {
-        buf[n++] = text[pos++];
-    }
-    buf[n] = 0;
-    if (text[pos] == '\n') pos++;
-    if (n > 0) {
-        text35((128 - text35Width(buf)) / 2, y, buf, color);
-    }
-}
-
 inline void drawSelectorScreen(const ui::State &uiState,
                                const progress::Data &prog) {
     char buf[32];
@@ -430,13 +419,8 @@ inline void drawSelectorScreen(const ui::State &uiState,
         }
     }
 
-    const char *prompt = ui::lessonPrompt(uiState.selectedSlot);
-    if (rows <= 4 && prompt != nullptr && prompt[0] != 0) {
-        gfx_hline(4, 84, 120, C_STONE);
-        uint16_t pos = 0;
-        drawPromptLine(prompt, pos, 88, C_WHITE);
-        drawPromptLine(prompt, pos, 97, C_WHITE);
-    }
+    if (const char *prompt = ui::lessonPrompt(uiState.selectedSlot))
+        text35(4, 94, prompt, C_WHITE);
     text35(4, 112, "A PLAY  B MENU", C_WHITE);
     text35(4, 120, "D-PAD MOVE", C_GOLD);
     p = fmtStr(buf, "LEVEL ");
@@ -1011,6 +995,15 @@ inline void drawScreen(const game::State &s, uint8_t cutFlash, bool overview,
 
     const View v = overview ? overviewView(s) : closeView(s);
     drawBoardView(s, cutFlash, v, !overview, portalFlash, rejectFlash, undoFlash);
+    if (!overview && s.height < VIEW_H && uiState.screen == ui::PLAY && !s.won) {
+        if (const char *prompt = ui::lessonPrompt(uiState.currentSlot)) {
+            text35(4, 101, prompt, 14);
+            if (uiState.currentSlot < 4) {
+                text35(4, 74, "SOLVE  GEMS THEN EXIT", 14);
+                text35(4, 83, "PERFECT  SPEND 2", 11);
+            }
+        }
+    }
     if (uiState.screen == ui::PLAY && s.won) {
         drawWinOverlay(uiState, prog, solveAge, perfectWin, true);
     } else if (uiState.screen == ui::PAUSE) {

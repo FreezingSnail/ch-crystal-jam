@@ -708,7 +708,7 @@ inline void testFixture() {
   expect(fixtureLevels == 42, "fixture has 42 levels");
   expect(fixtureSynth == expectedSynthCount,
          "fixture has " + std::to_string(expectedSynthCount) + " synthetics");
-  expect(undoSteps == 237, "fixture has 237 route undo steps");
+  expect(undoSteps == 234, "fixture has 234 route undo steps");
   for (int i = 0; i < 42; ++i) {
     expect(slotSeen[i], "fixture missing slot " + std::to_string(i));
   }

@@ -114,7 +114,7 @@ for(const [items,limit,minEnergy,minCuts,minOpen] of [[progression.slice(0,6),6,
 require("./generated-campaign.js");
 const campaignMedium=globalThis.CorewardMedium;
 const campaignHard=globalThis.CorewardHard;
-assert.equal(campaignMedium.length,18);
+assert.equal(campaignMedium.length,6);
 assert.equal(campaignHard.length,16);
 const composition=campaignHard.reduce((counts,b)=>{const n=new Set(b.gems).size;counts[n]=(counts[n]||0)+1;return counts;},{});
 assert.deepEqual(composition,{1:2,2:6,3:5,4:3});
@@ -141,14 +141,11 @@ for(const b of campaignHard) test(b.name+" matches the exact Expert oracle",()=>
     const win=G.create(b.mode,0,b);for(const c of b.route)step(win,c);assert.equal(win.won,true);
     const miss=G.create(b.mode,0,b);for(const c of b.miss)step(miss,c);assert.equal(G.count(miss),1);assert.equal(miss.left,0);assert.ok(miss.history.length>=6);
 });
-for(let group=0;group<3;group++) {
-    const items=campaignMedium.slice(group*6,group*6+6);
-    for(let n=0;n<items.length;n++) test(items[n].name+" matches its Medium campaign proof",()=>{
-        const b=items[n];assert.equal(b.profile,"Medium");assert.equal(b.limit,8);
-        assert.deepEqual(new Set(b.rows.join("").split("").filter(G.gem)),new Set(b.gems));
-        const cache=new Map();let plans=0,openings=0;
-        for(const c of Object.keys(keys)){const s=G.create(b.mode,0,b);step(s,c);const v=countPlans(s,cache);plans+=v;if(v)openings++;}
-        assert.equal(plans,b.plans);assert.equal(openings,b.openings);assert.equal(openings,2);assert.ok(plans>=6&&plans<=150);
-        const win=G.create(b.mode,0,b);for(const c of b.route)step(win,c);assert.equal(win.won,true);
-    });
-}
+for(const b of campaignMedium) test(b.name+" matches its Medium campaign proof",()=>{
+    assert.equal(b.profile,"Medium");assert.equal(b.limit,8);
+    assert.deepEqual(new Set(b.rows.join("").split("").filter(G.gem)),new Set(b.gems));
+    const cache=new Map();let plans=0,openings=0;
+    for(const c of Object.keys(keys)){const s=G.create(b.mode,0,b);step(s,c);const v=countPlans(s,cache);plans+=v;if(v)openings++;}
+    assert.equal(plans,b.plans);assert.equal(openings,b.openings);assert.equal(openings,2);assert.ok(plans>=6&&plans<=150);
+    const win=G.create(b.mode,0,b);for(const c of b.route)step(win,c);assert.equal(win.won,true);
+});

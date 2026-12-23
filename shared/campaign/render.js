@@ -184,8 +184,11 @@
         let hint=m===G.SLIDE?"AIM THEN Z TO SLIDE":"SELECT A GROUP  Z CUT";
         if(mining) {
             const {cost,name,hit}=target;
+            const preview = s.sample?.slot < 26
+                ? "  GEMS " + hit.filter(i => G.gem(s.board[i])).length
+                : "  CLEAR " + hit.length;
             hint=!Number.isFinite(cost)?"BEDROCK":cost===0?"MOVE FREE":
-                "Z "+name+"  COST "+cost+(hit.length?"  CLEAR "+hit.length:"");
+                "Z "+name+"  COST "+cost+(hit.length ? preview : "");
         }
         center(113,s.message||(stuck?"X UNDO  ENTER RETRY":hint),stuck?7:15);
         center(122,!n&&mining?"REACH THE GREEN EXIT":"X UNDO   C PLANET",!n&&mining?5:12);

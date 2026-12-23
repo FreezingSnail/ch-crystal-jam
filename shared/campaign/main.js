@@ -146,8 +146,11 @@
         el("drill-costs").hidden=!!map||!mining;
         if(mining&&!map) {
             const {name,cost,hit}=G.target(s);
+            const gems = hit.filter(i => G.gem(s.board[i])).length;
+            const preview = hit.length ? " · clears "+hit.length+(hit.length===1?" tile":" tiles") : "";
+            const gemCount = sample?.slot < 26 && gems ? " · "+gems+(gems===1?" gem":" gems") : "";
             el("drill-target").textContent=s.won?"Exit reached":!Number.isFinite(cost)?"Bedrock · cannot drill":
-                name+" · "+(cost?cost+" energy":"free")+(hit.length?" · clears "+hit.length+(hit.length===1?" tile":" tiles"):"");
+                name+" · "+(cost?cost+" energy":"free")+gemCount+preview;
         }
         el("puzzle-mode").textContent=sample?.gems?combination(sample):G.modes[mode]+"  /  "+(sample?sample.profile:(level+1)+" of 3");
         el("puzzle-name").textContent=(sample||G.levels[mode][level]).name;
