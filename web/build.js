@@ -1,5 +1,5 @@
 "use strict";
-// Pages build: clear web/out, copy only web/public, verify cart, write replay data.
+// Pages build: clear web/out, copy web/public and the generated cart, verify cart, write replay data.
 // No sibling checkout, firmware toolchain, or network required.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -21,7 +21,6 @@ const REQUIRED_PUBLIC = [
   "solutions.js",
   "tiles.js",
   "assets",
-  "coreward.chgame",
 ];
 
 function fail(message) {
@@ -99,8 +98,9 @@ function buildProject(options = {}) {
   if (!fs.statSync(path.join(publicDir, "assets")).isDirectory()) {
     fail("build: required public entry 'assets' must be a directory");
   }
-  if (!fs.statSync(path.join(publicDir, "coreward.chgame")).isFile()) {
-    fail("build: required public entry 'coreward.chgame' must be a file");
+  const cart = options.cartPath || path.join(repoRoot, "CHCrystalJam/dist/coreward.chgame");
+  if (!fs.existsSync(cart) || !fs.statSync(cart).isFile()) {
+    fail("build: missing coreward.chgame, run make -C CHCrystalJam release-cart");
   }
 
   const files = listPublicFiles(publicDir);
@@ -116,6 +116,7 @@ function buildProject(options = {}) {
       fs.copyFileSync(src, dest);
     }
     const cartOut = path.join(outDir, "coreward.chgame");
+    fs.copyFileSync(cart, cartOut);
     const verifyOut = verifyCart(repoRoot, cartOut, options);
     const mapsPath = path.join(outDir, "maps.json");
     const writeMaps = options.writeMaps || render.writeMaps;

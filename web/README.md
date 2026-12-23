@@ -1,28 +1,19 @@
 # Coreward web site
 
-Generates the GitHub Pages site (`web/out/`) from `web/public/` plus a
-deterministic `maps.json`. No sibling checkout, firmware toolchain, or
-network access is required for the Pages build.
+## Build locally
 
-## Build (Pages / CI)
+Install Arduino CLI 1.2.0 and CHGame boards 0.4.1 using the commands in
+[the build action](../.github/actions/build-cart/action.yml). From the repository root run
 
-From the repository root:
-
+    make -C CHCrystalJam release-cart
     node web/build.js
 
-or from `web/`:
+The first command compiles both boards, checks their size limits and verifies
+the generated cart in `CHCrystalJam/dist/`. Rebuild it after firmware changes.
+The site build copies the cart and public assets into `web/out/`, verifies
+the copy and generates `maps.json` and `openings.json`.
 
-    node build.js
-    ./build.sh
-
-The build starts from an empty `web/out/`, copies only files under
-`web/public/` (excluding source maps), verifies the shipped cart, and
-writes `maps.json` and both puzzle 50 replays in `openings.json`. It fails on missing required public files
-(`index.html`, `solutions.html`, `generator.html`, `generator.js`,
-`compression.html`, `making.html`, `site.css`, `player.js`,
-`solutions.js`, `assets/`, `coreward.chgame`).
-
-## Tests
+## Tests after building the cart
 
     node --test web/test/*.test.js
 
@@ -31,16 +22,15 @@ negative cases with temporary fixture carts/directories.
 
 ## Releases
 
-Pushing a `v*` tag runs `.github/workflows/release.yml`, verifies
-`web/public/coreward.chgame`, and attaches it to the GitHub release as
-`coreward.chgame`. That cart contains both Rev0 and Rev1 builds. The Pages
-site serves the same file for the hosted emulator; GitHub release asset
-responses do not include CORS headers, so the emulator cannot fetch them
-directly from the release URL.
+Pushing a `v*` tag builds both boards from the tagged source, tests the site
+and publishes [coreward.chgame](https://github.com/FreezingSnail/ch-crystal-jam/releases/latest/download/coreward.chgame)
+as a GitHub release asset. Pages runs the same build on its own checkout.
+The hosted emulator loads that copy because GitHub release downloads lack
+the CORS headers needed by the browser. Download links use the latest release.
 
 ## Verify the shipped cart
 
-    python3 web/verify_cart.py web/public/coreward.chgame
+    python3 web/verify_cart.py CHCrystalJam/dist/coreward.chgame
 
 `web/verify_cart.py` uses only the Python standard library (`zipfile`,
 `json`) plus `node` to generate the expected device pack in memory from
@@ -48,13 +38,10 @@ directly from the release URL.
 `coreward` game with both `rev0` and `rev1` binaries and checks that
 both contain the expected pack bytes (searched by content). Each binary
 must fit below the save pages (50,432 bytes maximum). The refresh script
-embeds two opaque 128 × 128 pictures. The verifier compares each with
-its checked-in source.
-
-| Visual menu | Manifest field | Source |
-| --- | --- | --- |
-| Game listing | `games[0].cartImage` | [Coreward box art](../CHCrystalJam/docs/cart.png) |
-| Cartridge splash | `menu.cover` | [Super Expert 21](cart-image.png) |
+embeds only the [Coreward box art](../CHCrystalJam/docs/cart.png) as
+`games[0].cartImage` and removes the old gameplay splash. The verifier
+checks the art against its source and requires an author and description
+on both the cart and the game for jam submission.
 
 Open [the cover scene](../CHCrystalJam/tools/art/coreward-cover.lowpoly)
 in Lowpoly Modeler and render the saved Coreward box art camera at
@@ -67,12 +54,6 @@ dependency from a local Lowpoly Modeler checkout, run from the repo root.
 
     NODE_PATH="$PWD/../../lowpoly-modler/node_modules" node CHCrystalJam/tools/art/cart.mjs
 
-To recapture the puzzle after a firmware build, run from the repo root
-with the sibling emulator and CHGame tools installed.
-
-    node CHCrystalJam/tst/emulator-art.js
-    python3 ../CHGame/tools/chgame.py picture CHCrystalJam/build/parity/super-21/rev1/emulator.ppm --out web/cart-image.png
-
 Then refresh and verify the cart as described below.
 
 ## Refresh the cart from firmware builds (local only)
@@ -80,8 +61,8 @@ Then refresh and verify the cart as described below.
     make -C CHCrystalJam cart
 
 Reads `CHCrystalJam/dist/rev0/CHCrystalJam.ino.bin` and
-`CHCrystalJam/dist/rev1/CHCrystalJam.ino.bin`, preserves the current
-dual-board manifest in `web/public/coreward.chgame` when valid, and
+`CHCrystalJam/dist/rev1/CHCrystalJam.ino.bin`, generates a fresh
+manifest with jam credits and
 writes a deterministic ZIP (fixed 1980-01-01 timestamps, stable entry
 order) atomically. It fails if the dist binaries are missing.
 Options: `--bin-dir DIR`, `--out PATH`, `--manifest-from PATH`
@@ -90,7 +71,7 @@ Options: `--bin-dir DIR`, `--out PATH`, `--manifest-from PATH`
 As a separate local release check (requires a sibling CHGame checkout;
 not used by CI or the Pages build):
 
-    python3 ../CHGame/tools/chgame.py cart verify web/public/coreward.chgame
+    python3 ../CHGame/tools/chgame.py cart verify CHCrystalJam/dist/coreward.chgame
 
 ## Player configuration
 

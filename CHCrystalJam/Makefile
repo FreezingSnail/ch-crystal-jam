@@ -3,7 +3,7 @@
 # Defaults: sketch = the .ino in this folder, board = Rev1, arduino-cli menus at
 # their defaults. Override on the command line, e.g. `make build BOARD=rev0`.
 
-.PHONY: help cart build build-candidate size size-check size-candidate size-test test demo-test emu emu-check emu-baseline gif run upload clean fmt
+.PHONY: help cart release-cart build build-candidate size size-check size-candidate size-test test demo-test emu emu-check emu-baseline gif run upload clean fmt
 
 SKETCH        ?= $(basename $(notdir $(firstword $(wildcard *.ino))))
 BOARD         ?= rev1
@@ -49,9 +49,14 @@ build:
 		--build-path "$(BUILD_DIR)/arduino-$(BOARD)" \
 		--output-dir "$(DIST_DIR)" "$(SKETCH).ino"
 
+release-cart:
+	$(MAKE) size BOARD=rev0
+	$(MAKE) size BOARD=rev1
+	$(MAKE) cart
+
 cart:
 	python3 ../web/refresh_cart.py
-	python3 ../web/verify_cart.py ../web/public/coreward.chgame
+	python3 ../web/verify_cart.py dist/coreward.chgame
 
 size: build
 	@sh "$(SIZE_CHECK)" --tool "$(SIZE_TOOL)" --elf "$(ELF)" --bin "$(BIN)" \
@@ -96,8 +101,8 @@ emu-audio-check:
 	@mkdir -p "$(BUILD_DIR)/tests"
 	$(CC) -O2 -Wall -Wextra -I"$(AREA)/emulator/src" tst/emulator-audio.c \
 		"$(AREA)/emulator/build/libchgame_core.a" -lm -o "$(BUILD_DIR)/tests/emulator-audio"
-	"$(BUILD_DIR)/tests/emulator-audio" ../web/public/coreward.chgame rev0
-	"$(BUILD_DIR)/tests/emulator-audio" ../web/public/coreward.chgame rev1
+	"$(BUILD_DIR)/tests/emulator-audio" dist/coreward.chgame rev0
+	"$(BUILD_DIR)/tests/emulator-audio" dist/coreward.chgame rev1
 
 emu-check: build
 	@test -x "$(HEADLESS)" || { echo "emu-check: chg_headless not found at $(HEADLESS); build emulator/ or set HEADLESS" >&2; exit 1; }

@@ -36,7 +36,6 @@ function makePublic(dir, omit) {
     if (omit === name) continue;
     fs.writeFileSync(path.join(pub, name), body);
   }
-  if (omit !== 'coreward.chgame') fs.copyFileSync(path.join(WEB, 'public', 'coreward.chgame'), path.join(pub, 'coreward.chgame'));
   return pub;
 }
 function listFiles(root, base = root, out = []) {
@@ -63,7 +62,7 @@ test('buildProject copies only public files and replay data, clears stale out', 
     'player.js', 'site.css', 'solutions.html', 'solutions.js', 'tiles.js',
   ]);
   assert.deepEqual(fs.readFileSync(path.join(outDir, 'coreward.chgame')),
-    fs.readFileSync(path.join(WEB, 'public', 'coreward.chgame')));
+    fs.readFileSync(path.join(REPO, 'CHCrystalJam/dist/coreward.chgame')));
   assert.equal(fs.readFileSync(path.join(outDir, 'maps.json'), 'utf8'), serializeMaps(buildMaps()));
   const openings = JSON.parse(fs.readFileSync(path.join(outDir, 'openings.json'), 'utf8'));
   assert.deepEqual(openings[0], buildMaps()[49]);
@@ -95,7 +94,7 @@ test('buildProject fails on missing cart without partial output', (t) => {
   const dir = tmpDir(t);
   const pub = makePublic(dir, 'coreward.chgame');
   const outDir = path.join(dir, 'out');
-  assert.throws(() => buildProject({ repoRoot: REPO, publicDir: pub, outDir }), /missing required public file.*coreward\.chgame/);
+  assert.throws(() => buildProject({ repoRoot: REPO, publicDir: pub, outDir, cartPath: path.join(dir, 'missing') }), /missing coreward\.chgame/);
   assert.equal(fs.existsSync(outDir), false);
 });
 

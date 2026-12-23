@@ -104,6 +104,7 @@ test('workflow action versions and build/validation steps', () => {
     'actions/checkout@v7',
     'actions/setup-node@v7',
     'actions/configure-pages@v6',
+    './.github/actions/build-cart',
     'actions/upload-pages-artifact@v5',
     'actions/deploy-pages@v5',
   ];
@@ -116,13 +117,13 @@ test('workflow action versions and build/validation steps', () => {
     'actions/deploy-pages@v3', 'actions/deploy-pages@v4']) {
     assert.ok(!workflow.includes(stale), `stale ${stale} absent`);
   }
-  // build steps in order: checkout -> setup-node(24) -> configure-pages -> tests -> cart -> build -> verify out -> upload
+  // build steps in order: checkout -> setup-node(24) -> configure-pages -> cart -> tests -> build -> verify out -> upload
   const order = [
     'actions/checkout@v7',
     'actions/setup-node@v7',
     'actions/configure-pages@v6',
+    './.github/actions/build-cart',
     'node --test web/test/*.test.js',
-    'python3 web/verify_cart.py web/public/coreward.chgame',
     'node web/build.js',
     'python3 web/verify_cart.py web/out/coreward.chgame',
     'actions/upload-pages-artifact@v5',
@@ -146,7 +147,7 @@ test('workflow action versions and build/validation steps', () => {
   assert.doesNotMatch(workflow, /uses:\s*actions\/download-artifact@/);
 });
 
-test('workflow needs no sibling checkout, firmware toolchain, or live emulator', () => {
+test('Pages delegates compilation and needs no sibling checkout or live emulator', () => {
   for (const bad of ['../CHGame', 'arduino-cli', 'cargo', 'rustc', 'zig build', 'emulator',
     'play.chgame.website', 'CHGame_Emulator', 'http://', 'https://']) {
     assert.ok(!workflow.includes(bad), `absent: ${bad}`);
@@ -179,7 +180,7 @@ test('CI inputs exist in a clean checkout and need no host-only files', () => {
     'web/build.js',
     'web/render.js',
     'web/verify_cart.py',
-    'web/cart-image.png',
+    'web/refresh_cart.py',
     'CHCrystalJam/docs/cart.png',
     'web/test/fixtures/player.html',
     '.github/workflows/pages.yml',
@@ -192,7 +193,7 @@ test('CI inputs exist in a clean checkout and need no host-only files', () => {
     'web/public/player.js',
     'web/public/solutions.js',
     'web/public/tiles.js',
-    'web/public/coreward.chgame',
+    '.github/actions/build-cart/action.yml',
     'web/public/assets/driller.png',
     'web/public/assets/favicon.svg',
     'web/public/assets/starfield.svg',
@@ -212,7 +213,7 @@ test('CI inputs exist in a clean checkout and need no host-only files', () => {
   assert.doesNotMatch(read(path.join(WEB, 'render.js')), /host-only|export-traces/);
 });
 
-test('web tests do not depend on ignored build outputs or host-only sibling paths', () => {
+test('web tests do not depend on other ignored build outputs or host-only sibling paths', () => {
   // Needles built by concatenation so this guard does not self-match.
   const needles = [
     ['CHCrystal' + 'Jam', 'di' + 'st'].join('/'),
@@ -234,12 +235,12 @@ test('web tests do not depend on ignored build outputs or host-only sibling path
     const scrubbed = src.split('\n')
       .filter((l) => !/for\s*\(\s*const\s+(bad|forbidden)\s+of/.test(l))
       .join('\n');
-    const normalized = scrubbed.replace(/[\s'"]/g, '');
+    const normalized = scrubbed.replaceAll('CHCrystalJam/dist/coreward.chgame', '').replace(/[\s'"]/g, '');
     for (const needle of variants) {
       assert.ok(!normalized.includes(needle), `${file} must not reference ${needle} (ignored/host-only path)`);
     }
   }
-  // Refresh fixture derives bins from the shipped cart, present in clean CI.
+  // Refresh fixture derives bins from the cart built before tests in CI.
   const cartSrc = read(path.join(testDir, 'cart.test.js'));
   assert.match(cartSrc, /coreward\/rev1\.bin/);
   assert.match(cartSrc, /coreward\/rev0\.bin/);
@@ -281,7 +282,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
     'maps.json rebuild byte-identical');
 
   // artifact = exactly public files + replay data; no maps/zips/fixtures/runtime leftovers
-  const expected = [...listFiles(PUB), 'maps.json', 'openings.json'].sort();
+  const expected = [...listFiles(PUB), 'coreward.chgame', 'maps.json', 'openings.json'].sort();
   const actual = listFiles(outDir).sort();
   assert.deepEqual(actual, expected);
   for (const rel of actual) {
@@ -292,7 +293,7 @@ test('clean build + loopback serving at origin and nested prefix + fixture playe
       assert.ok(!path.basename(rel).includes(bad), `absent ${bad}: ${rel}`);
   }
   // cart bytes preserved
-  const cartPub = fs.readFileSync(path.join(PUB, 'coreward.chgame'));
+  const cartPub = fs.readFileSync(path.join(REPO, 'CHCrystalJam/dist/coreward.chgame'));
   const cartOut = fs.readFileSync(path.join(outDir, 'coreward.chgame'));
   assert.equal(sha256(cartOut), sha256(cartPub));
   assert.deepEqual(cartOut, cartPub);

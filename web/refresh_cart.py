@@ -1,26 +1,7 @@
 #!/usr/bin/env python3
-"""Refresh the shipped Coreward cart from local firmware dist binaries.
+"""Package both firmware builds into CHCrystalJam/dist/coreward.chgame.
 
-Local release command only (not used by the Pages build or CI):
-
-    python3 web/refresh_cart.py
-
-Reads CHCrystalJam/dist/rev0/CHCrystalJam.ino.bin and
-CHCrystalJam/dist/rev1/CHCrystalJam.ino.bin, preserves the current
-dual-board manifest from web/public/coreward.chgame when it is valid
-(coreward game with rev0+rev1), otherwise falls back to a deterministic
-manifest. Embeds the illustrated game box and puzzle splash.
-Writes a deterministic ZIP (fixed 1980-01-01 timestamps,
-stable entry order/external attrs) via atomic replacement.
-
-Options for tests/local overrides:
-    --bin-dir DIR   directory containing rev0/ and rev1/ subdirs
-    --out PATH      output cart path
-    --manifest-from PATH  cart whose info.json is preserved
-
-After refreshing, verify locally (separate sibling tool, not CI):
-    python3 ../CHGame/tools/chgame.py cart verify web/public/coreward.chgame
-and/or: python3 web/verify_cart.py web/public/coreward.chgame
+Use --manifest-from to preserve metadata from an existing cart explicitly.
 """
 import argparse
 import json
@@ -102,11 +83,21 @@ def write_cart(out_path, bin_dir, manifest):
             raise FileNotFoundError(f"missing or empty firmware binary: {src}")
         data[device] = src.read_bytes()
     box = (repo_root() / "CHCrystalJam/docs/cart.png").read_bytes()
-    picture = Path(__file__).with_name("cart-image.png").read_bytes()
     game = next(g for g in manifest["games"] if g.get("id") == "coreward")
+    # The jam listing needs credits and a summary even for older manifests.
+    for field, default in {
+        "author": "FreezingSnail",
+        "description": "Drill through 250 puzzles. Chain crystal reactions to clear every gem and reach the exit before you run out of energy.",
+    }.items():
+        for entry in (manifest, game):
+            if not str(entry.get(field) or "").strip():
+                entry[field] = default
     game["cartImage"] = "coreward/cart.png"
-    menu = manifest.setdefault("menu", {})
-    menu["cover"] = "menu/puzzle.png"
+    # Strip the old gameplay splash when refreshing an existing cart.
+    if "menu" in manifest:
+        manifest["menu"].pop("cover", None)
+        if not manifest["menu"]:
+            del manifest["menu"]
     info_bytes = json.dumps(manifest, separators=(", ", ": ")).encode("utf-8")
     # Preserve exact formatting of approved manifest when reusing it:
     # json.dumps with default separators matches the original bytes for
@@ -118,7 +109,7 @@ def write_cart(out_path, bin_dir, manifest):
         with os.fdopen(fd, "wb") as fh:
             with zipfile.ZipFile(fh, "w", zipfile.ZIP_DEFLATED) as z:
                 entries = [(filename, data[device]) for device, filename in order]
-                entries.extend([(game["cartImage"], box), (menu["cover"], picture),
+                entries.extend([(game["cartImage"], box),
                                 ("info.json", info_bytes)])
                 for filename, payload in entries:
                     zi = zipfile.ZipInfo(filename, date_time=FIXED_DATE)
@@ -139,8 +130,8 @@ def main(argv=None):
     root = repo_root()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bin-dir", default=str(root / "CHCrystalJam" / "dist"))
-    parser.add_argument("--out", default=str(root / "web" / "public" / "coreward.chgame"))
-    parser.add_argument("--manifest-from", default=str(root / "web" / "public" / "coreward.chgame"))
+    parser.add_argument("--out", default=str(root / "CHCrystalJam" / "dist" / "coreward.chgame"))
+    parser.add_argument("--manifest-from")
     args = parser.parse_args(argv)
     manifest = load_manifest(args.manifest_from)
     try:

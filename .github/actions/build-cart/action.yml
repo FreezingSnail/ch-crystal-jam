@@ -1,0 +1,18 @@
+name: Build Coreward cart
+description: Compile and size-check both boards, then package and verify the cart
+runs:
+  using: composite
+  steps:
+    - uses: arduino/setup-arduino-cli@v2
+      with:
+        version: '1.2.0'
+    - name: Install CHGame boards
+      shell: bash
+      env:
+        INDEX: https://github.com/bateske/CHGame/releases/download/v0.4.1/package_chgame_index.json
+      run: |
+        arduino-cli core update-index --additional-urls "$INDEX"
+        arduino-cli core install CHGame:ch32v@0.4.1 --additional-urls "$INDEX"
+    - name: Build both revisions and package Coreward
+      shell: bash
+      run: make -C CHCrystalJam release-cart

@@ -8,7 +8,7 @@ const { spawnSync } = require('node:child_process');
 
 const REPO = path.resolve(__dirname, '..', '..');
 const WEB = path.join(REPO, 'web');
-const CART = path.join(WEB, 'public', 'coreward.chgame');
+const CART = path.join(REPO, 'CHCrystalJam/dist/coreward.chgame');
 const VERIFY = path.join(WEB, 'verify_cart.py');
 const REFRESH = path.join(WEB, 'refresh_cart.py');
 
@@ -30,9 +30,12 @@ with zipfile.ZipFile(src) as z:
     rev1 = z.read('coreward/rev1.bin'); rev0 = z.read('coreward/rev0.bin')
     info = json.loads(z.read('info.json'))
     picture = z.read(info['games'][0]['cartImage'])
-    cover = z.read(info['menu']['cover'])
 game = info['games'][0]
-if mode == 'wrong-picture':
+if mode == 'missing-author':
+    del info['author']
+elif mode == 'blank-description':
+    game['description'] = '   '
+elif mode == 'wrong-picture':
     picture = b'invalid'
 elif mode == 'oversize':
     rev1 += bytes(50433 - len(rev1))
@@ -54,8 +57,8 @@ with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('coreward/rev0.bin', rev0)
     else:
         z.writestr('coreward/rev1.bin', rev1)
-    if mode != 'missing-cover':
-        z.writestr(info['menu']['cover'], cover)
+    if mode == 'gameplay-image':
+        z.writestr('menu/puzzle.png', picture)
     if mode != 'missing-picture':
         z.writestr(game['cartImage'], picture)
     z.writestr('info.json', '{invalid' if mode == 'bad-json' else json.dumps(info))
@@ -72,12 +75,12 @@ test('verify_cart.py accepts shipped cart from repo root', () => {
 });
 
 test('verify_cart.py accepts shipped cart from web cwd', () => {
-  const r = runVerify('public/coreward.chgame', WEB);
+  const r = runVerify('../CHCrystalJam/dist/coreward.chgame', WEB);
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /pack=6589 bytes/);
 });
 
-for (const mode of ['missing-cover', 'missing-picture', 'wrong-picture', 'oversize', 'missing-rev0', 'missing-file', 'wrong-id', 'zeroed-rev1', 'dup-device', 'dup-game', 'unknown-rev', 'bad-json']) {
+for (const mode of ['missing-author', 'blank-description', 'gameplay-image', 'missing-picture', 'wrong-picture', 'oversize', 'missing-rev0', 'missing-file', 'wrong-id', 'zeroed-rev1', 'dup-device', 'dup-game', 'unknown-rev', 'bad-json']) {
   test(`verify_cart.py rejects ${mode} cart`, (t) => {
     const dest = path.join(tmpDir(t), 'bad.chgame');
     makeCart(dest, mode);
@@ -130,4 +133,14 @@ test('refresh_cart.py fails clearly when firmware bins missing', (t) => {
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /missing or empty firmware binary/);
   assert.equal(fs.existsSync(path.join(dir, 'x.chgame')), false);
+});
+
+test('release builds before publishing the generated cart', () => {
+  const workflow = fs.readFileSync(path.join(REPO, '.github/workflows/release.yml'), 'utf8');
+  const build = workflow.indexOf('uses: ./.github/actions/build-cart');
+  assert.ok(build >= 0);
+  for (const command of ['upload', 'create']) {
+    assert.ok(workflow.indexOf(`gh release ${command} "$TAG" CHCrystalJam/dist/coreward.chgame`) > build);
+  }
+  assert.equal(fs.existsSync(path.join(WEB, 'public', 'coreward.chgame')), false);
 });

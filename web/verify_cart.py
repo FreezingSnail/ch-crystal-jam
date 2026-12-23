@@ -83,6 +83,11 @@ def verify(cart_path, root=None):
         if len(coreward) != 1:
             return fail(f"expected exactly one game with id '{GAME_ID}', found {len(coreward)}")
         game = coreward[0]
+        for scope, entry in (("cart", info), ("game", game)):
+            for field in ("author", "description"):
+                value = entry.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    return fail(f"{scope} missing jam field {field}")
         binaries = game.get("binaries")
         if not isinstance(binaries, list) or not binaries:
             return fail(f"game '{GAME_ID}' missing binaries list")
@@ -121,18 +126,14 @@ def verify(cart_path, root=None):
             if len(data) > 50432:
                 return fail(f"{device} exceeds the 50,432-byte limit for games with saves")
             contents[device] = data
-        menu = info.get("menu")
-        if not isinstance(menu, dict):
-            return fail("missing menu with puzzle cover")
-        pictures = [
-            (game.get("cartImage"), "coreward/cart.png", "CHCrystalJam/docs/cart.png"),
-            (menu.get("cover"), "menu/puzzle.png", "web/cart-image.png"),
-        ]
-        for declared_path, expected, source in pictures:
-            if declared_path != expected or names.count(expected) != 1:
-                return fail(f"expected one declared picture at {expected}")
-            if archive.read(expected) != (root / source).read_bytes():
-                return fail(f"{expected} differs from {source}")
+        menu = info.get("menu", {})
+        if not isinstance(menu, dict) or "cover" in menu or "menu/puzzle.png" in names:
+            return fail("unexpected menu cover or gameplay image")
+        expected = "coreward/cart.png"
+        if game.get("cartImage") != expected or names.count(expected) != 1:
+            return fail(f"expected one declared picture at {expected}")
+        if archive.read(expected) != (root / "CHCrystalJam/docs/cart.png").read_bytes():
+            return fail("cart image differs from Coreward box art")
     try:
         pack = expected_pack(root)
     except RuntimeError as exc:

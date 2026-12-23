@@ -77,6 +77,7 @@ make size BOARD=rev0
 Web release build from the repository root:
 
 ```sh
+make -C CHCrystalJam release-cart
 node --test web/test/*.test.js
 node web/build.js
 ```
