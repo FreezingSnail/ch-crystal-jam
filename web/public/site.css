@@ -193,6 +193,10 @@ a.is-disabled { opacity: 0.5; }
 .bit-row span:nth-child(3) { background: var(--cyan); }
 
 .play-intro { display: flex; gap: 1.25rem; align-items: center; }
+.crystal-tutorial figure { margin: 1rem 0; background: #08081a; padding: .75rem; }
+.crystal-tutorial img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; image-rendering: pixelated; }
+.crystal-tutorial figcaption { font-size: .875rem; margin-top: .75rem; text-align: center; }
+.crystal-tutorial strong { color: var(--cyan); }
 .play-intro h1 { margin: 0; }
 .play-intro p { margin: .5rem 0 0; }
 .cover-link { flex: 0 0 clamp(88px, 22vw, 160px); }

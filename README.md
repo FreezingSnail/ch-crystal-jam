@@ -7,6 +7,29 @@ zoom and completion-only progress. The browser campaign and earlier prototypes
 remain in `CHCrystalJam/prototypes/` as the playable reference; shared campaign
 rules, generated boards and host exporters live in `shared/campaign/`.
 
+## Crystal tutorial
+
+Clear every crystal, then reach the exit. Walking through open tunnels is free;
+drilling costs energy, and the gold preview shows the whole chain before you
+commit. Only the first cut is paid: triggered crystals fire for free, once per
+cut.
+
+- **Sapphire** costs 1 energy to drill directly. It clears every sapphire joined
+  along shared edges; diagonal neighbours stay put. A cleared seam also passes
+  the strike direction to any crystal touching its edge.
+- **Ruby** costs 1 energy to drill directly. It clears a 3×3 square around
+  itself, including diagonal gems and terrain; crystals caught in the blast
+  trigger too.
+- **Emerald** costs 1 energy to drill directly. It fires a straight ray in the
+  strike direction, triggering crystals along the ray. Bedrock and the board
+  edge block it.
+- **Amethyst** costs 1 energy to drill directly. It turns a beam 90° clockwise;
+  the incoming beam stops at the amethyst.
+
+Topaz, Rose Quartz and Aquamarine appear later in the campaign.
+
+![Sapphire, Ruby, Emerald and Amethyst crystal tutorial](web/public/assets/crystal-tutorial.svg)
+
 ## Device controls
 
 | Device input | Action |

@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { spawnSync } = require('node:child_process');
 const root = path.join(__dirname, '..');
 const pub = path.join(root, 'public');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -199,6 +200,27 @@ test('css focus, responsive, player height and reduced motion', () => {
   assert.ok(css.includes('@media (prefers-reduced-motion: no-preference)'));
   assert.doesNotMatch(css, /\.player-frame\s*\{[^}]*max-height/);
   assert.match(css, /flex-direction:\s*column/);
+});
+
+test('crystal tutorial uses shipped tile sprites', () => {
+  const svgPath = path.join(pub, 'assets', 'crystal-tutorial.svg');
+  assert.ok(fs.existsSync(svgPath), 'tutorial asset exists');
+  const svg = read(svgPath);
+  assert.match(indexHtml, /id="crystal-tutorial"/);
+  assert.match(indexHtml, /src="\.\/assets\/crystal-tutorial\.svg"/);
+  for (const id of ['spr-rig', 'spr-s', 'spr-r', 'spr-g', 'spr-a']) {
+    assert.ok(svg.includes(`<g id="${id}">`), `sprite group ${id}`);
+  }
+  for (const name of ['SAPPHIRE', 'RUBY', 'EMERALD', 'AMETHYST']) {
+    assert.ok(svg.includes(name), `tutorial explains ${name}`);
+  }
+  for (const other of ['Topaz', 'Rose Quartz', 'Aquamarine']) {
+    assert.ok(!svg.includes(other), `tutorial leaves ${other} unexplained`);
+  }
+  assert.doesNotMatch(svg, /<script|https?:\/\/(?!www\.w3\.org)/);
+  const script = path.join(root, '..', 'CHCrystalJam', 'tools', 'art', 'crystal-tutorial.js');
+  const check = spawnSync(process.execPath, [script, '--check'], { encoding: 'utf8' });
+  assert.equal(check.status, 0, check.stderr || check.stdout);
 });
 
 test('fixture player reads decoded rom/board', () => {
